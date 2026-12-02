@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b120e">
+<title>FIELD NOTES // STATION 07</title>
+<style>
+:root{color-scheme:dark;--bg:#080e0a;--panel:#101a13;--panel2:#0c140f;--line:#294331;--green:#a5e8b2;--muted:#789581;--bright:#dcebe0;--accent:#6ac985;--amber:#d7bd78}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17281c 0%,#080e0a 62%);color:var(--bright);font:14px/1.5 "Courier New",monospace;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;background:#183321;border:1px solid #477a55;color:var(--green);padding:9px 12px;border-radius:5px}button:hover{background:#21452d}button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}button.danger{border-color:#744747;color:#e5aaaa;background:#281515}
+input,textarea,select{width:100%;background:#080e0a;color:var(--bright);border:1px solid var(--line);border-radius:5px;padding:10px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:100px}
+header{border-bottom:1px solid var(--line);padding:15px clamp(14px,4vw,34px);display:flex;justify-content:space-between;align-items:center;gap:15px;background:#09110cdd;position:sticky;top:0;z-index:3;backdrop-filter:blur(8px)}
+.brand{color:var(--green);font-weight:bold;letter-spacing:.12em}.sub{color:var(--muted);font-size:10px;letter-spacing:.08em}
+.wrap{width:min(1120px,100%);margin:auto;padding:24px clamp(14px,3vw,28px) 50px}
+.hero{border:1px solid var(--line);border-radius:8px;padding:20px;background:linear-gradient(120deg,#132219,#0b130e);margin-bottom:18px}
+.kicker{font-size:10px;color:var(--muted);letter-spacing:.14em}.hero h1{font-size:clamp(22px,4vw,34px);margin:6px 0;color:var(--green);letter-spacing:.05em}.hero p{color:#a6b9aa;margin:0;max-width:700px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}.stat{border:1px solid var(--line);background:#09110c;padding:10px;border-radius:5px}.stat b{display:block;color:var(--green);font-size:20px}.stat span{font-size:10px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px}.nav{border:1px solid var(--line);background:#0b130e;border-radius:7px;padding:8px;height:max-content;position:sticky;top:82px}.nav button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);margin:2px 0}.nav button.active,.nav button:hover{background:#17271b;color:var(--green)}.nav small{display:block;color:#587361;font-size:9px;padding:10px 9px 3px;letter-spacing:.1em}
+.content{min-width:0}.section{display:none}.section.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.sectionhead h2{margin:0;color:var(--green);font-size:18px}.panel{background:#0d160f;border:1px solid var(--line);border-radius:7px;padding:15px;margin-bottom:12px}.panel h3{font-size:14px;color:var(--green);margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:11px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:10px;margin:0 0 5px;letter-spacing:.08em}.field.full{grid-column:1/-1}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);background:#0a120d;padding:12px;border-radius:5px}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:start}.item h4{margin:0;color:#cce4d1;font-size:13px}.item p{white-space:pre-wrap;color:#9eb2a2;margin:7px 0 0}.tag{font-size:9px;color:var(--amber);border:1px solid #645535;border-radius:3px;padding:2px 5px;white-space:nowrap}.item-actions{display:flex;gap:6px;margin-top:9px}.item-actions button{font-size:10px;padding:5px 8px}.checkrow{display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid #1b2c20}.checkrow:last-child{border:0}.checkrow input{width:auto;margin-top:4px;accent-color:var(--accent)}.checkrow.done .tasktitle{text-decoration:line-through;color:#718879}.empty{border:1px dashed var(--line);border-radius:6px;padding:22px;text-align:center;color:var(--muted);font-size:12px}
+.progress{height:6px;background:#1b2b20;border-radius:8px;overflow:hidden;margin:8px 0}.progress>div{height:100%;background:var(--accent);width:0}
+footer{border-top:1px solid var(--line);margin-top:25px;padding-top:13px;color:#607b68;font-size:10px;display:flex;justify-content:space-between;gap:10px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#203b28;border:1px solid #477a55;color:var(--green);padding:9px 14px;border-radius:5px;display:none;z-index:5}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.nav small{grid-column:1/-1}.nav button{text-align:center;font-size:11px;padding:8px 3px}.stats{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:flex-start;flex-direction:column}header{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">STATION 07 // FIELD NOTES</div><div class="sub">PERSONAL INVESTIGATION TERMINAL</div></div>
+  <div class="sub" id="saveStatus">LOCAL FILE · READY</div>
+</header>
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">DEPARTMENT OF SIGNAL ANOMALIES · CASE 07-19</div>
+    <h1>INVESTIGATION LOG</h1>
+    <p>A place to collect evidence, record theories, track leads and make sense of the transmissions. Keep your notes close. Some details may matter later.</p>
+    <div class="stats">
+      <div class="stat"><b id="statEvidence">0</b><span>EVIDENCE FILES</span></div>
+      <div class="stat"><b id="statTasks">0/0</b><span>LEADS COMPLETED</span></div>
+      <div class="stat"><b id="statNotes">0</b><span>FIELD NOTES</span></div>
+      <div class="stat"><b id="statTheory">0</b><span>THEORIES</span></div>
+    </div>
+  </section>
+  <div class="layout">
+    <nav class="nav" aria-label="Notebook sections">
+      <small>INVESTIGATION TOOLS</small>
+      <button class="active" data-tab="overview">▣ Overview</button>
+      <button data-tab="evidence">▤ Evidence locker</button>
+      <button data-tab="notes">✎ Field notes</button>
+      <button data-tab="leads">☷ Lead tracker</button>
+      <button data-tab="theories">◇ Theory board</button>
+      <button data-tab="timeline">◷ Timeline</button>
+      <small>CASE MANAGEMENT</small>
+      <button data-tab="export">⇩ Export / backup</button>
+    </nav>
+    <main class="content">
+      <section class="section active" id="overview">
+        <div class="sectionhead"><h2>CASE OVERVIEW</h2><span class="tag">ACTIVE INVESTIGATION</span></div>
+        <div class="panel">
+          <h3>Current objective</h3>
+          <p class="muted">Determine what happened at Station 07, identify E. Voss, and establish the origin of the recurring signal.</p>
+          <div class="field" style="margin-top:12px"><label for="objective">YOUR CURRENT FOCUS</label><input id="objective" placeholder="e.g. Compare the timestamps in transmissions 01–03"></div>
+          <button id="saveObjective" style="margin-top:9px">SAVE OBJECTIVE</button>
+        </div>
+        <div class="panel">
+          <h3>Investigation progress</h3><div class="row"><span class="muted small">Completed leads</span><b id="progressText" style="text-align:right;color:var(--green)">0%</b></div>
+          <div class="progress"><div id="progressBar"></div></div>
+          <p class="small muted">Your progress is based on the leads you mark complete.</p>
+        </div>
+        <div class="panel">
+          <h3>Recent activity</h3><div id="recentActivity" class="list"><div class="empty">No entries yet. Start by adding evidence or a field note.</div></div>
+        </div>
+        <div class="panel">
+          <h3>Notebook protocol</h3>
+          <p class="small muted">Record where each clue came from. Separate confirmed facts from guesses. If two files disagree, note the contradiction instead of choosing one immediately.</p>
+        </div>
+      </section>
+
+      <section class="section" id="evidence">
+        <div class="sectionhead"><h2>EVIDENCE LOCKER</h2><button id="addEvidenceToggle">+ ADD EVIDENCE</button></div>
+        <div class="panel" id="evidenceForm" hidden>
+          <h3>Register recovered item</h3>
+          <div class="formgrid">
+            <div class="field"><label for="evTitle">ITEM NAME</label><input id="evTitle" placeholder="transmission_01.wav"></div>
+            <div class="field"><label for="evType">TYPE</label><select id="evType"><option>Audio</option><option>Document</option><option>Image</option><option>Video</option><option>Website</option><option>Minecraft</option><option>Other</option></select></div>
+            <div class="field"><label for="evSource">SOURCE / LOCATION</label><input id="evSource" placeholder="Day 1 archive folder"></div>
+            <div class="field"><label for="evStatus">STATUS</label><select id="evStatus"><option>Unexamined</option><option>In progress</option><option>Decoded</option><option>Contradictory</option></select></div>
+            <div class="field full"><label for="evDetails">OBSERVATIONS</label><textarea id="evDetails" placeholder="What does it contain? Any strange details?"></textarea></div>
+          </div><div class="actions"><button id="saveEvidence">SAVE ITEM</button><button class="ghost" id="cancelEvidence">CANCEL</button></div>
+        </div>
+        <div id="evidenceList" class="list"></div>
+      </section>
+
+      <section class="section" id="notes">
+        <div class="sectionhead"><h2>FIELD NOTES</h2><button id="addNoteToggle">+ NEW NOTE</button></div>
+        <div class="panel" id="noteForm" hidden>
+          <h3>New field note</h3>
+          <div class="formgrid">
+            <div class="field"><label for="noteTitle">TITLE</label><input id="noteTitle" placeholder="The repeated timestamp"></div>
+            <div class="field"><label for="noteCategory">CATEGORY</label><select id="noteCategory"><option>Observation</option><option>Question</option><option>Decoded message</option><option>Contradiction</option><option>Personal reminder</option></select></div>
+            <div class="field full"><label for="noteBody">NOTE</label><textarea id="noteBody" placeholder="Write everything down. Small details can matter."></textarea></div>
+          </div><div class="actions"><button id="saveNote">SAVE NOTE</button><button class="ghost" id="cancelNote">CANCEL</button></div>
+        </div>
+        <div id="notesList" class="list"></div>
+      </section>
+
+      <section class="section" id="leads">
+        <div class="sectionhead"><h2>LEAD TRACKER</h2><button id="addLeadToggle">+ ADD LEAD</button></div>
+        <div class="panel" id="leadForm" hidden>
+          <h3>Register a lead</h3>
+          <div class="field"><label for="leadTitle">TASK / QUESTION</label><input id="leadTitle" placeholder="Find the correct order of the recordings"></div>
+          <div class="field" style="margin-top:9px"><label for="leadSource">RELATED FILE / SOURCE</label><input id="leadSource" placeholder="transmission_01.wav, manifest.txt"></div>
+          <div class="actions"><button id="saveLead">ADD TO TRACKER</button><button class="ghost" id="cancelLead">CANCEL</button></div>
+        </div>
+        <div class="panel"><div class="row"><span class="small muted">LEADS COMPLETED</span><b id="leadCount" style="text-align:right;color:var(--green)">0 / 0</b></div><div class="progress"><div id="leadProgress"></div></div></div>
+        <div id="leadsList" class="list"></div>
+      </section>
+
+      <section class="section" id="theories">
+        <div class="sectionhead"><h2>THEORY BOARD</h2><button id="addTheoryToggle">+ NEW THEORY</button></div>
+        <div class="panel" id="theoryForm" hidden>
+          <h3>Record a hypothesis</h3>
+          <div class="field"><label for="theoryTitle">THEORY</label><input id="theoryTitle" placeholder="Voss is an alias, not a person"></div>
+          <div class="field" style="margin-top:9px"><label for="theoryConfidence">CONFIDENCE</label><select id="theoryConfidence"><option>Speculation</option><option>Possible</option><option>Likely</option><option>Strong evidence</option><option>Confirmed</option></select></div>
+          <div class="field" style="margin-top:9px"><label for="theoryReason">SUPPORTING / CONTRADICTING EVIDENCE</label><textarea id="theoryReason" placeholder="List what supports this theory and what doesn't fit."></textarea></div>
+          <div class="actions"><button id="saveTheory">SAVE THEORY</button><button class="ghost" id="cancelTheory">CANCEL</button></div>
+        </div>
+        <div id="theoriesList" class="list"></div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="sectionhead"><h2>EVENT TIMELINE</h2><button id="addEventToggle">+ ADD EVENT</button></div>
+        <div class="panel" id="eventForm" hidden>
+          <h3>Record an event</h3>
+          <div class="formgrid">
+            <div class="field"><label for="eventDate">DATE / TIME</label><input id="eventDate" placeholder="19 July 1994 / 07:19"></div>
+            <div class="field"><label for="eventTitle">EVENT</label><input id="eventTitle" placeholder="Final transmission received"></div>
+            <div class="field full"><label for="eventDetails">DETAILS / SOURCE</label><textarea id="eventDetails" placeholder="Where did this date come from?"></textarea></div>
+          </div><div class="actions"><button id="saveEvent">SAVE EVENT</button><button class="ghost" id="cancelEvent">CANCEL</button></div>
+        </div>
+        <div id="timelineList" class="list"></div>
+      </section>
+
+      <section class="section" id="export">
+        <div class="sectionhead"><h2>CASE BACKUP</h2></div>
+        <div class="panel">
+          <h3>Export your investigation</h3>
+          <p class="small muted">Download all notes, evidence, leads, theories and timeline entries as a JSON backup. Keep it somewhere safe so your notebook can be restored if you change devices.</p>
+          <button id="exportBtn">DOWNLOAD BACKUP</button>
+        </div>
+        <div class="panel">
+          <h3>Restore a backup</h3>
+          <p class="small muted">Choose a backup JSON file previously exported from this notebook. Restoring replaces the current notebook contents.</p>
+          <input type="file" id="importFile" accept=".json,application/json">
+          <button id="importBtn" style="margin-top:10px">RESTORE BACKUP</button>
+        </div>
+        <div class="panel">
+          <h3>Reset notebook</h3>
+          <p class="small muted">Permanently clear all locally saved investigation data from this browser.</p>
+          <button class="danger" id="resetBtn">CLEAR ALL DATA</button>
+        </div>
+        <div class="notice small">Privacy / storage: entries are saved in this browser on this device using local storage. They do not automatically sync to another device or to the ARG operator. Export a backup regularly. Anyone using this same browser profile may be able to open this notebook.</div>
+      </section>
+    </main>
+  </div>
+  <footer><span>FIELD NOTES ARE STORED LOCALLY</span><span>STATION 07 · KEEP YOUR RECORDS</span></footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const KEY="station07_fieldnotes_v1";
+const blank=()=>({objective:"",evidence:[],notes:[],leads:[],theories:[],events:[]});
+let data=load();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));document.querySelector("#saveStatus").textContent="LOCAL FILE · SAVED"}
+function toast(s){const t=document.querySelector("#toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function empty(el,msg){el.innerHTML=`<div class="empty">${msg}</div>`}
+function card(title,sub,body,actions=""){return `<article class="item"><div class="itemtop"><div><h4>${esc(title)}</h4><div class="small muted">${esc(sub)}</div></div></div>${body?`<p>${esc(body)}</p>`:""}${actions?`<div class="item-actions">${actions}</div>`:""}</article>`}
+function delButton(type,key){return `<button class="danger" data-delete="${type}" data-id="${key}">DELETE</button>`}
+function render(){
+ document.querySelector("#objective").value=data.objective||"";
+ document.querySelector("#statEvidence").textContent=data.evidence.length;
+ document.querySelector("#statNotes").textContent=data.notes.length;
+ document.querySelector("#statTheory").textContent=data.theories.length;
+ const completed=data.leads.filter(x=>x.done).length,total=data.leads.length,pct=total?Math.round(completed/total*100):0;
+ document.querySelector("#statTasks").textContent=`${completed}/${total}`;
+ document.querySelector("#leadCount").textContent=`${completed} / ${total}`;
+ document.querySelector("#progressText").textContent=pct+"%";
+ document.querySelector("#progressBar").style.width=pct+"%";
+ document.querySelector("#leadProgress").style.width=pct+"%";
+ const ev=document.querySelector("#evidenceList");
+ if(!data.evidence.length)empty(ev,"No evidence registered. Add recovered files as you find them.");
+ else ev.innerHTML=data.evidence.map(x=>card(x.title,`${x.type} · ${x.source||"Source unknown"} · ${x.status}`,x.details,delButton("evidence",x.id))).join("");
+ const no=document.querySelector("#notesList");
+ if(!data.notes.length)empty(no,"Your field notes will appear here.");
+ else no.innerHTML=[...data.notes].reverse().map(x=>card(x.title,`${x.category} · ${new Date(x.created).toLocaleString()}`,x.body,delButton("notes",x.id))).join("");
+ const ll=document.querySelector("#leadsList");
+ if(!data.leads.length)empty(ll,"No leads yet. Add questions, tasks or things to investigate.");
+ else ll.innerHTML=data.leads.map(x=>`<article class="item"><label class="checkrow ${x.done?"done":""}"><input type="checkbox" data-done="${x.id}" ${x.done?"checked":""}><span><span class="tasktitle">${esc(x.title)}</span><span class="small muted" style="display:block">${esc(x.source||"No source linked")}</span></span></label><div class="item-actions">${delButton("leads",x.id)}</div></article>`).join("");
+ const th=document.querySelector("#theoriesList");
+ if(!data.theories.length)empty(th,"No theories recorded. Keep hypotheses separate from confirmed facts.");
+ else th.innerHTML=[...data.theories].reverse().map(x=>card(x.title,x.confidence,x.reason,delButton("theories",x.id))).join("");
+ const tl=document.querySelector("#timelineList");
+ if(!data.events.length)empty(tl,"No events recorded. Build a timeline as dates emerge.");
+ else tl.innerHTML=[...data.events].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>card(x.date+" — "+x.title,"TIMELINE ENTRY",x.details,delButton("events",x.id))).join("");
+ const recent=[...data.notes.map(x=>({title:x.title,kind:"NOTE",time:x.created})),...data.evidence.map(x=>({title:x.title,kind:"EVIDENCE",time:x.created})),...data.events.map(x=>({title:x.title,kind:"EVENT",time:x.created}))].sort((a,b)=>b.time-a.time).slice(0,5);
+ const ra=document.querySelector("#recentActivity");
+ if(!recent.length)empty(ra,"No entries yet. Start by adding evidence or a field note.");
+ else ra.innerHTML=recent.map(x=>`<div class="item"><div class="itemtop"><h4>${esc(x.title)}</h4><span class="tag">${x.kind}</span></div><div class="small muted">${new Date(x.time).toLocaleString()}</div></div>`).join("");
+}
+document.querySelectorAll(".nav button[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
+function toggle(id){const el=document.getElementById(id);el.hidden=!el.hidden}
+for(const [btn,form] of [["addEvidenceToggle","evidenceForm"],["addNoteToggle","noteForm"],["addLeadToggle","leadForm"],["addTheoryToggle","theoryForm"],["addEventToggle","eventForm"]])document.getElementById(btn).onclick=()=>toggle(form);
+for(const [btn,form] of [["cancelEvidence","evidenceForm"],["cancelNote","noteForm"],["cancelLead","leadForm"],["cancelTheory","theoryForm"],["cancelEvent","eventForm"]])document.getElementById(btn).onclick=()=>{document.getElementById(form).hidden=true};
+document.querySelector("#saveObjective").onclick=()=>{data.objective=document.querySelector("#objective").value.trim();save();toast("Objective saved");};
+document.querySelector("#saveEvidence").onclick=()=>{const title=document.querySelector("#evTitle").value.trim();if(!title)return toast("Add an item name first");data.evidence.push({id:id(),title,type:evType.value,source:evSource.value.trim(),status:evStatus.value,details:evDetails.value.trim(),created:Date.now()});["evTitle","evSource","evDetails"].forEach(x=>document.getElementById(x).value="");evidenceForm.hidden=true;save();render();toast("Evidence registered");};
+document.querySelector("#saveNote").onclick=()=>{const title=noteTitle.value.trim(),body=noteBody.value.trim();if(!title||!body)return toast("Add a title and note");data.notes.push({id:id(),title,category:noteCategory.value,body,created:Date.now()});noteTitle.value="";noteBody.value="";noteForm.hidden=true;save();render();toast("Note saved");};
+document.querySelector("#saveLead").onclick=()=>{const title=leadTitle.value.trim();if(!title)return toast("Describe the lead first");data.leads.push({id:id(),title,source:leadSource.value.trim(),done:false});leadTitle.value="";leadSource.value="";leadForm.hidden=true;save();render();toast("Lead added");};
+document.querySelector("#saveTheory").onclick=()=>{const title=theoryTitle.value.trim();if(!title)return toast("Give your theory a title");data.theories.push({id:id(),title,confidence:theoryConfidence.value,reason:theoryReason.value.trim(),created:Date.now()});theoryTitle.value="";theoryReason.value="";theoryForm.hidden=true;save();render();toast("Theory recorded");};
+document.querySelector("#saveEvent").onclick=()=>{const date=eventDate.value.trim(),title=eventTitle.value.trim();if(!date||!title)return toast("Add a date and event");data.events.push({id:id(),date,title,details:eventDetails.value.trim(),created:Date.now()});eventDate.value="";eventTitle.value="";eventDetails.value="";eventForm.hidden=true;save();render();toast("Timeline updated");};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-delete]");if(!b)return;if(!confirm("Delete this entry?"))return;const k=b.dataset.delete;data[k]=data[k].filter(x=>x.id!==b.dataset.id);save();render();toast("Entry deleted");});
+document.addEventListener("change",e=>{const id=e.target.dataset.done;if(!id)return;const lead=data.leads.find(x=>x.id===id);if(lead){lead.done=e.target.checked;save();render();}});
+document.querySelector("#exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="station07-investigation-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded");};
+document.querySelector("#importBtn").onclick=async()=>{const f=importFile.files[0];if(!f)return toast("Choose a backup file first");try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.notes)||!Array.isArray(parsed.evidence)||!Array.isArray(parsed.leads))throw Error();if(!confirm("This replaces the current notebook. Continue?"))return;data={...blank(),...parsed};save();render();toast("Backup restored");}catch{toast("That backup file is not valid")}};
+document.querySelector("#resetBtn").onclick=()=>{if(!confirm("Clear ALL notebook data from this browser? This cannot be undone unless you exported a backup."))return;data=blank();save();render();toast("Notebook cleared");};
+render();
+</script>
+</body>
+</html>

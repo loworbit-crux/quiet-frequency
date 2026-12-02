@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO-0 // Secure Line</title>
+<style>
+:root{color-scheme:dark;--bg:#080d0a;--panel:#101a13;--line:#294331;--green:#a5e8b2;--muted:#789581;--accent:#69c982}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#14251a 0%,#080d0a 58%);color:#d9e8dc;font:15px/1.5 "Courier New",monospace;display:grid;place-items:center;padding:18px}
+.shell{width:min(760px,100%);border:1px solid var(--line);background:rgba(10,17,12,.96);box-shadow:0 20px 80px #0009;border-radius:12px;overflow:hidden}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{color:var(--green);font-weight:bold;letter-spacing:.12em}.status{font-size:11px;color:var(--muted)}
+main{padding:20px}
+.notice{border:1px solid var(--line);background:#0d160f;padding:12px;border-radius:8px;color:var(--muted);font-size:12px;margin-bottom:16px}
+h1{font-size:18px;color:var(--green);margin:0 0 8px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}
+input{width:100%;background:#080e0a;color:#e4f2e7;border:1px solid var(--line);border-radius:6px;padding:12px;font:inherit;outline:none}
+input:focus{border-color:var(--accent)}
+button{background:#183321;border:1px solid #477a55;color:var(--green);padding:10px 14px;border-radius:6px;font:inherit;cursor:pointer}
+button:hover{background:#21452d}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#error{color:#ffaaaa;font-size:12px;min-height:20px;margin-top:10px}
+#chat{display:none}
+.chathead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+#messages{height:min(55vh,480px);min-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#080e0a;padding:14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#101b13;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:#14271a;border-color:#42694b}
+.meta{font-size:10px;color:var(--muted);margin-bottom:4px}.body{white-space:pre-wrap}
+#composer{display:flex;gap:8px;margin-top:12px}#message{flex:1;min-width:0}
+footer{padding:12px 20px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.hidden{display:none!important}
+@media(max-width:520px){header,main{padding:14px}#composer{flex-direction:column}#composer button{width:100%}.msg{max-width:95%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="brand">ECHO-0 // SECURE LINE</div><div class="status">DEPARTMENT OF SIGNAL ANOMALIES · PRIVATE CHANNEL</div></div><div class="status" id="connection">OFFLINE</div></header>
+<main>
+<div class="notice">FICTIONAL ARG CHAT CHANNEL. Messages are visible to the two people using this Firebase project. Don't use this chat for passwords or sensitive personal information.</div>
+<section id="auth">
+<h1>Establish connection</h1>
+<div class="status">Sign in with your account, or create one for this private chat.</div>
+<label for="email">EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com">
+<label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+<div class="actions"><button id="signin">SIGN IN</button><button id="signup">CREATE ACCOUNT</button></div>
+<div id="error" role="status"></div>
+</section>
+<section id="chat">
+<div class="chathead"><div><h1>Transmission channel</h1><div class="status" id="who"></div></div><button id="logout">DISCONNECT</button></div>
+<div id="messages" aria-live="polite"></div>
+<form id="composer"><input id="message" maxlength="1200" autocomplete="off" placeholder="Type a message…" aria-label="Message"><button id="send" type="submit">TRANSMIT</button></form>
+<div id="errorChat" role="status" class="status" style="color:#ffaaaa;margin-top:8px"></div>
+</section>
+</main>
+<footer><span>CONNECTION ENCRYPTION: PROVIDED BY HTTPS</span><span>ARCHIVE NODE 07</span></footer>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Replace these placeholder values with your Firebase project's web-app config.
+const firebaseConfig = {
+   apiKey: "AIzaSyAJaDS8aLZPL-o-Eo4D8jcbCDCcZXVL3Oc",
+  authDomain: "echo-2-8b5d6.firebaseapp.com",
+  projectId: "echo-2-8b5d6",
+  storageBucket: "echo-2-8b5d6.firebasestorage.app",
+  messagingSenderId: "144827101883",
+  appId: "1:144827101883:web:34bb2c7a3196d622deaf9e"
+};
+
+const authPanel=document.querySelector("#auth"), chatPanel=document.querySelector("#chat");
+const errorBox=document.querySelector("#error"), chatError=document.querySelector("#errorChat");
+const connection=document.querySelector("#connection"), messagesBox=document.querySelector("#messages");
+const emailInput=document.querySelector("#email"), passwordInput=document.querySelector("#password");
+let db, auth, stopMessages=null;
+
+function showError(message){errorBox.textContent=message}
+function friendlyError(e){
+  const known={
+    "auth/invalid-email":"That email address doesn't look valid.",
+    "auth/weak-password":"Use a password with at least 6 characters.",
+    "auth/email-already-in-use":"An account already exists for that email.",
+    "auth/invalid-credential":"Email or password is incorrect.",
+    "auth/too-many-requests":"Too many attempts. Try again later."
+  };
+  return known[e.code] || "Connection error: "+e.message;
+}
+function requireConfig(){
+  return firebaseConfig.apiKey!=="PASTE_API_KEY" &&
+    firebaseConfig.projectId!=="PASTE_PROJECT_ID" &&
+    firebaseConfig.appId!=="PASTE_APP_ID";
+}
+if(!requireConfig()){
+  showError("Setup needed: add your Firebase web-app config in this file before using the chat.");
+  document.querySelector("#signin").disabled=true;
+  document.querySelector("#signup").disabled=true;
+} else {
+  const app=initializeApp(firebaseConfig);
+  auth=getAuth(app); db=getFirestore(app);
+  connection.textContent="READY";
+  document.querySelector("#signup").addEventListener("click",async()=>{
+    showError("");
+    try{await createUserWithEmailAndPassword(auth,emailInput.value.trim(),passwordInput.value)}
+    catch(e){showError(friendlyError(e))}
+  });
+  document.querySelector("#signin").addEventListener("click",async()=>{
+    showError("");
+    try{await signInWithEmailAndPassword(auth,emailInput.value.trim(),passwordInput.value)}
+    catch(e){showError(friendlyError(e))}
+  });
+  document.querySelector("#logout").addEventListener("click",()=>signOut(auth));
+  onAuthStateChanged(auth,user=>{
+    if(stopMessages){stopMessages();stopMessages=null}
+    if(user){
+      authPanel.style.display="none";chatPanel.style.display="block";
+      document.querySelector("#who").textContent="CONNECTED AS "+(user.email||"AUTHORISED USER");
+      connection.textContent="CONNECTED";
+      const q=query(collection(db,"messages"),orderBy("createdAt"));
+      stopMessages=onSnapshot(q,snapshot=>{
+        messagesBox.replaceChildren();
+        snapshot.forEach(doc=>{
+          const data=doc.data(), item=document.createElement("div");
+          item.className="msg"+(data.uid===user.uid?" mine":"");
+          const meta=document.createElement("div");meta.className="meta";
+          meta.textContent=(data.name||"UNKNOWN")+" · "+(data.createdAt?.toDate?.().toLocaleString()||"JUST NOW");
+          const body=document.createElement("div");body.className="body";body.textContent=data.text||"";
+          item.append(meta,body);messagesBox.append(item);
+        });
+        messagesBox.scrollTop=messagesBox.scrollHeight;
+      },e=>{chatError.textContent="Could not load messages: "+e.message});
+    }else{
+      authPanel.style.display="block";chatPanel.style.display="none";
+      connection.textContent="DISCONNECTED";messagesBox.replaceChildren();
+    }
+  });
+  document.querySelector("#composer").addEventListener("submit",async e=>{
+    e.preventDefault();chatError.textContent="";
+    const field=document.querySelector("#message"), value=field.value.trim();
+    if(!value||!auth.currentUser)return;
+    const send=document.querySelector("#send");send.disabled=true;
+    try{
+      await addDoc(collection(db,"messages"),{
+        text:value,uid:auth.currentUser.uid,
+        name:auth.currentUser.email?.split("@")[0]||"USER",
+        createdAt:serverTimestamp()
+      });
+      field.value="";
+    }catch(err){chatError.textContent="Message not sent: "+err.message}
+    finally{send.disabled=false}
+  });
+}
+</script>
+</body>
+</html>
