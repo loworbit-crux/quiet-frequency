@@ -6,6 +6,42 @@
 <meta name="theme-color" content="#0b120e">
 <title>FIELD NOTES // STATION 07</title>
 <style>
+.dsa-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #31533e;
+  background: rgba(10, 20, 15, 0.95);
+  font-family: monospace;
+}
+
+.dsa-brand {
+  color: #9be6ad;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.dsa-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dsa-links a {
+  color: #91b99b;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.dsa-links a:hover {
+  color: #c5ffcf;
+  text-shadow: 0 0 8px #65c985;
+}
 :root{color-scheme:dark;--bg:#080e0a;--panel:#101a13;--panel2:#0c140f;--line:#294331;--green:#a5e8b2;--muted:#789581;--bright:#dcebe0;--accent:#6ac985;--amber:#d7bd78}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17281c 0%,#080e0a 62%);color:var(--bright);font:14px/1.5 "Courier New",monospace;min-height:100vh}
 button,input,textarea,select{font:inherit}button{cursor:pointer;background:#183321;border:1px solid #477a55;color:var(--green);padding:9px 12px;border-radius:5px}button:hover{background:#21452d}button.ghost{background:transparent;border-color:var(--line);color:var(--muted)}button.danger{border-color:#744747;color:#e5aaaa;background:#281515}
@@ -26,6 +62,16 @@ footer{border-top:1px solid var(--line);margin-top:25px;padding-top:13px;color:#
 </style>
 </head>
 <body>
+<nav class="dsa-nav">
+  <div class="dsa-brand">
+    DSA // STATION 07
+  </div>
+
+  <div class="dsa-links">
+    <a href="index.html">INVESTIGATION</a>
+    <a href="echo0.html">ECHO-0 SECURE LINE</a>
+  </div>
+</nav>
 <header>
   <div><div class="brand">STATION 07 // FIELD NOTES</div><div class="sub">PERSONAL INVESTIGATION TERMINAL</div></div>
   <div class="sub" id="saveStatus">LOCAL FILE · READY</div>
