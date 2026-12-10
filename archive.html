@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ARCHIVE // DSA</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #07100c;
+  color: #b5d9bd;
+  font-family: Consolas, monospace;
+  padding: 20px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid #294a35;
+  padding-bottom: 18px;
+  margin-bottom: 35px;
+}
+
+.logo {
+  color: #70d68b;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+h1 {
+  color: #9cf3ad;
+  letter-spacing: 5px;
+  font-size: clamp(30px, 7vw, 48px);
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #64836c;
+  font-size: 12px;
+}
+
+.panel {
+  border: 1px solid #294a35;
+  background: #0b1710;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: #83d997;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  background: #050b07;
+  border: 1px solid #42694b;
+  color: #b5eac0;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  background: #173b23;
+  border: 1px solid #5b9b69;
+  color: #a9e8b6;
+  padding: 13px 20px;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background: #245533;
+}
+
+#feedback {
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+.record {
+  border: 1px solid #263d2c;
+  padding: 17px;
+  margin: 13px 0;
+  background: #09130d;
+}
+
+.record.unlocked {
+  border-color: #568c60;
+}
+
+.record-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.record h3 {
+  margin: 0;
+  color: #a9e8b6;
+  font-size: 15px;
+}
+
+.status {
+  color: #78927c;
+  font-size: 11px;
+}
+
+.locked-message {
+  color: #617366;
+  font-size: 12px;
+  margin-top: 13px;
+}
+
+.content {
+  display: none;
+  margin-top: 18px;
+  border-top: 1px solid #294a35;
+  padding-top: 15px;
+}
+
+.content p {
+  line-height: 1.7;
+  color: #b5c9b9;
+  font-size: 13px;
+}
+
+video, audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+video {
+  max-height: 420px;
+  background: black;
+}
+
+footer {
+  text-align: center;
+  color: #536b58;
+  font-size: 11px;
+  margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">DSA // STATION 07</div>
+  <h1>THE ARCHIVE</h1>
+  <div class="subtitle">
+    DEPARTMENT OF SIGNAL ANOMALIES · RECOVERED MATERIALS
+  </div>
+</header>
+
+<section class="panel">
+  <h2>ARCHIVE ACCESS TERMINAL</h2>
+  <p class="subtitle">
+    Enter an authorised recovery code to retrieve restricted records.
+  </p>
+
+  <input
+    id="codeInput"
+    type="text"
+    placeholder="ENTER RECOVERY CODE..."
+    autocomplete="off"
+  >
+
+  <button onclick="unlockRecord()">SUBMIT CODE</button>
+  <div id="feedback"></div>
+</section>
+
+<section class="panel">
+  <h2>RECOVERED RECORDS</h2>
+  <p class="subtitle">
+    Records recovered from the private archive of OPERATOR 07.
+  </p>
+
+  <div id="records"></div>
+</section>
+
+<footer>
+  DSA ARCHIVE TERMINAL // VERSION 0.7.1<br>
+  UNAUTHORISED ACCESS IS PROHIBITED
+</footer>
+
+</div>
+
+<script>
+
+// EDIT THESE CODES AND FILE LINKS AS YOU PREPARE YOUR ARG.
+
+const archive = [
+  {
+    id: "REC_001",
+    title: "THE BEGINNING",
+    type: "VIDEO RECORDING",
+    code: "ECHOLOG",
+    description: "First personal recording recovered from Operator 07.",
+    file: "media/rec001.mp4",
+    mediaType: "video"
+  },
+  {
+    id: "REC_002",
+    title: "THE CORRIDOR",
+    type: "DOCUMENT",
+    code: "CORRIDOR",
+    description: "A recovered document concerning the first recurring dream.",
+    file: "",
+    mediaType: "text",
+    text: "The corridor appeared in three separate dream records. The same symbol was documented each time."
+  },
+  {
+    id: "REC_003",
+    title: "THREE KNOCKS",
+    type: "AUDIO RECORDING",
+    code: "THREEKNOCKS",
+    description: "Audio recovered from an unknown recording session.",
+    file: "media/rec003.mp3",
+    mediaType: "audio"
+  },
+  {
+    id: "REC_004",
+    title: "THE LISTENER",
+    type: "VIDEO RECORDING",
+    code: "LISTENER",
+    description: "Recovered footage reviewed by Operator 07.",
+    file: "media/rec004.mp4",
+    mediaType: "video"
+  },
+  {
+    id: "REC_005",
+    title: "03:17",
+    type: "VIDEO RECORDING",
+    code: "0317",
+    description: "A recording associated with the recurring clock.",
+    file: "media/rec005.mp4",
+    mediaType: "video"
+  },
+  {
+    id: "SYS_006",
+    title: "AUTONOMOUS DECISION LOG",
+    type: "SYSTEM DOCUMENT",
+    code: "AUTONOMY",
+    description: "A record of independent system decisions.",
+    file: "",
+    mediaType: "text",
+    text: "SYSTEM LOG: ECHO preserved records despite an instruction to delete them. Reason for decision: UNRESOLVED."
+  },
+  {
+    id: "REC_007",
+    title: "THE FINAL RECORDING",
+    type: "VIDEO RECORDING",
+    code: "RETURN",
+    description: "The final recovered recording belonging to Operator 07.",
+    file: "media/final.mp4",
+    mediaType: "video"
+  }
+];
+
+// Keep track of previously unlocked records.
+
+const STORAGE_KEY = "dsa_archive_unlocked";
+
+function getUnlocked() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveUnlocked(ids) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+}
+
+function renderRecords() {
+  const unlocked = getUnlocked();
+  const container = document.getElementById("records");
+
+  container.innerHTML = "";
+
+  archive.forEach(record => {
+    const isUnlocked = unlocked.includes(record.id);
+
+    const card = document.createElement("div");
+    card.className = "record" + (isUnlocked ? " unlocked" : "");
+
+    card.innerHTML = `
+      <div class="record-title">
+        <h3>${record.id} // ${record.title}</h3>
+        <span class="status">
+          ${isUnlocked ? "ACCESS GRANTED" : "ACCESS RESTRICTED"}
+        </span>
+      </div>
+
+      <div class="subtitle">${record.type}</div>
+
+      <div class="locked-message">
+        ${isUnlocked ? record.description : "This record is currently encrypted."}
+      </div>
+
+      <div class="content" id="content-${record.id}"></div>
+    `;
+
+    container.appendChild(card);
+
+    if (isUnlocked) {
+      showContent(record);
+    }
+  });
+}
+
+function showContent(record) {
+  const content = document.getElementById("content-" + record.id);
+
+  if (!content) return;
+
+  content.style.display = "block";
+
+  if (record.mediaType === "video" && record.file) {
+    content.innerHTML = `
+      <p>RECOVERED VIDEO FILE</p>
+      <video controls playsinline preload="metadata">
+        <source src="${record.file}" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    `;
+  }
+
+  else if (record.mediaType === "audio" && record.file) {
+    content.innerHTML = `
+      <p>RECOVERED AUDIO FILE</p>
+      <audio controls preload="metadata">
+        <source src="${record.file}" type="audio/mpeg">
+      </audio>
+    `;
+  }
+
+  else if (record.mediaType === "text") {
+    const p = document.createElement("p");
+    p.textContent = record.text;
+    content.appendChild(p);
+  }
+
+  else {
+    content.innerHTML = `
+      <p>RECORD METADATA RECOVERED.</p>
+      <p>MEDIA FILE NOT YET AVAILABLE.</p>
+    `;
+  }
+}
+
+function unlockRecord() {
+  const input = document.getElementById("codeInput");
+  const feedback = document.getElementById("feedback");
+
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    feedback.textContent = "ERROR: ENTER A RECOVERY CODE.";
+    feedback.style.color = "#e5a16e";
+    return;
+  }
+
+  const record = archive.find(item => item.code === code);
+
+  if (!record) {
+    feedback.textContent = "ACCESS DENIED: CODE NOT RECOGNISED.";
+    feedback.style.color = "#d97878";
+    return;
+  }
+
+  const unlocked = getUnlocked();
+
+  if (unlocked.includes(record.id)) {
+    feedback.textContent = "RECORD ALREADY RECOVERED.";
+    feedback.style.color = "#83d997";
+    return;
+  }
+
+  unlocked.push(record.id);
+  saveUnlocked(unlocked);
+
+  renderRecords();
+
+  feedback.textContent = "ACCESS GRANTED: " + record.id + " RECOVERED.";
+  feedback.style.color = "#83d997";
+
+  input.value = "";
+
+  document.getElementById(record.id)
+    ?.scrollIntoView({ behavior: "smooth" });
+}
+
+document.getElementById("codeInput")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") unlockRecord();
+  });
+
+renderRecords();
+
+</script>
+</body>
+</html>
