@@ -452,9 +452,11 @@ function showContent(record) {
   }
 
   else if (record.mediaType === "text") {
-    const p = document.createElement("p");
-    p.textContent = record.text;
-    content.appendChild(p);
+  const p = document.createElement("p");
+p.textContent = record.text;
+p.style.whiteSpace = "pre-wrap";
+p.style.lineHeight = "1.7";
+content.appendChild(p);
   }
 
   else {
