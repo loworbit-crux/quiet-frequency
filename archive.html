@@ -216,8 +216,8 @@ const archive = [
     type: "VIDEO RECORDING",
     code: "ECHOLOG",
     description: "First personal recording recovered from Operator 07.",
-    file: "media/rec001.mp4",
-    mediaType: "video"
+    file: "https://drive.google.com/file/d/1nt-ktCgmPpZVhyeKFMXgM84aJs44RxP7/preview",
+    mediaType: "drive"
   },
   
 {
@@ -331,11 +331,11 @@ https://drive.google.com/file/d/1T5NRnvmYJAN2UTT4XiuRFriavonk3cht/view?usp=shari
   {
     id: "REC_003",
     title: "SOUNDS?",
-    type: "AUDIO RECORDING",
+    type: "VIDEO RECORDING",
     code: "THREEKNOCKS",
-    description: "Audio recovered from an unknown recording session.",
-    file: "media/rec003.mp3",
-    mediaType: "audio"
+    description: "A recovered recording containing further observations of the unidentified figure.",
+    file: "https://drive.google.com/file/d/1_UtGcpasbHNqqEFyqrELJDU-EgYIlWZg/preview",
+    mediaType: "drive"
   },
   {
    
@@ -411,10 +411,10 @@ I think I simply wasn't looking carefully enough.
     id: "REC_005",
     title: "Preservation.",
     type: "RECORDING",
-    code: "safety",
+    code: "PRESERVE",
     description: "A recording associated with ECHO's only mistake.",
-    file: "media/rec005.mp4",
-    mediaType: "video"
+    file: "https://drive.google.com/file/d/1cbIbF2DSVafjuwPDSNGShuTnDBS6sWEP/preview",
+    mediaType: "drive"
   },
   {
     id: "SYS_006",
@@ -432,8 +432,8 @@ I think I simply wasn't looking carefully enough.
     type: "VIDEO RECORDING",
     code: "RETURN",
     description: "The final recovered recording belonging to Operator 07.",
-    file: "media/final.mp4",
-    mediaType: "video"
+    file: "https://drive.google.com/file/d/1zOCcUemySQCvtJYeLuV1uXz_VkJeptsM/preview",
+    mediaType: "drive"
   }
 ];
 
@@ -496,8 +496,30 @@ function showContent(record) {
   if (!content) return;
 
   content.style.display = "block";
+  content.innerHTML = "";
 
-  if (record.mediaType === "video" && record.file) {
+  if (record.mediaType === "drive" && record.file) {
+    const label = document.createElement("p");
+    label.textContent = "RECOVERED MEDIA FILE";
+    content.appendChild(label);
+
+    const frame = document.createElement("iframe");
+    frame.src = record.file;
+    frame.title = record.id + " recovered media";
+    frame.width = "100%";
+    frame.height = "420";
+    frame.allow = "autoplay";
+    frame.allowFullscreen = true;
+    frame.loading = "lazy";
+    frame.referrerPolicy = "no-referrer";
+    frame.style.border = "1px solid #294a35";
+    frame.style.background = "#000";
+    frame.style.display = "block";
+    frame.style.maxWidth = "100%";
+    content.appendChild(frame);
+  }
+
+  else if (record.mediaType === "video" && record.file) {
     content.innerHTML = `
       <p>RECOVERED VIDEO FILE</p>
       <video controls playsinline preload="metadata">
@@ -517,11 +539,11 @@ function showContent(record) {
   }
 
   else if (record.mediaType === "text") {
-  const p = document.createElement("p");
-p.textContent = record.text;
-p.style.whiteSpace = "pre-wrap";
-p.style.lineHeight = "1.7";
-content.appendChild(p);
+    const p = document.createElement("p");
+    p.textContent = record.text;
+    p.style.whiteSpace = "pre-wrap";
+    p.style.lineHeight = "1.7";
+    content.appendChild(p);
   }
 
   else {
