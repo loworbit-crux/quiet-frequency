@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>FINAL INSTANCE // SIMULATION_01</title>
+<style>
+:root{--bg:#090d13;--panel:#111a23;--line:#334554;--text:#d8e2df;--muted:#82949a;--accent:#8ac7b1;--danger:#d17c7c}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Consolas,Monaco,monospace}
+body{display:flex;justify-content:center;padding:14px}.shell{width:min(100%,980px)}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);background:#0d141c;padding:12px 14px;margin-bottom:10px}
+.brand{font-weight:bold;letter-spacing:2px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.status{font-size:11px;color:var(--accent);text-align:right}
+.frame{border:1px solid var(--line);background:#05080c;padding:8px;box-shadow:0 12px 35px #0008}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#111923;touch-action:none}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 2px;color:var(--muted);font-size:12px}.hud strong{color:var(--text)}
+.bottom{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:10px}.log,.controls{border:1px solid var(--line);background:var(--panel);padding:12px}.log-title{color:var(--accent);font-size:11px;letter-spacing:1px;margin-bottom:7px}.log-text{font-size:13px;line-height:1.5;min-height:38px}.controls{display:flex;align-items:center;gap:12px}
+.pad{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:34px 34px 34px;gap:3px}.pad button,.interact{background:#1c2a34;color:var(--text);border:1px solid #49606c;border-radius:4px;font: bold 16px monospace;touch-action:none}.pad button:active,.interact:active{background:#38544f}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.interact{height:70px;padding:0 13px;font-size:12px;letter-spacing:1px}
+.note{color:var(--muted);font-size:11px;line-height:1.5;margin:10px 2px}.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.dialog{width:min(100%,520px);border:1px solid #55736f;background:#0d171b;padding:18px;box-shadow:0 0 35px #000}.dialog h2{font-size:14px;color:var(--accent);letter-spacing:2px;margin:0 0 12px}.dialog p{font-size:14px;line-height:1.65;white-space:pre-line}.dialog button{background:#203b38;color:var(--text);border:1px solid #6b9d8d;padding:10px 16px;font:inherit;cursor:pointer}
+@media(max-width:560px){body{padding:7px}.bottom{grid-template-columns:1fr}.controls{justify-content:space-between}.brand{font-size:13px}.sub{font-size:9px}.status{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="brand">FINAL INSTANCE <span style="color:var(--accent)">//</span> SIMULATION_01</div><div class="sub">DEPARTMENT OF SIGNAL ANOMALIES · RECOVERED BUILD 0.1</div></div><div class="status">● INSTANCE ACTIVE<br><span style="color:var(--muted)">CONNECTION: UNVERIFIED</span></div></header>
+<div class="frame"><canvas id="game" width="640" height="360" aria-label="Top-down pixel art research facility game"></canvas></div>
+<div class="hud"><span>LOCATION: <strong>THE ARRIVAL</strong></span><span>OBJECTIVE: <strong>Inspect the terminal</strong></span><span>WASD / ARROWS · E / SPACE</span></div>
+<div class="bottom"><div class="log"><div class="log-title">FIELD NOTE // LIVE</div><div class="log-text" id="log">You are in an unfamiliar facility. A terminal is humming nearby.</div></div><div class="controls"><div class="pad" aria-label="Touch movement controls"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div><button class="interact" id="interact">INTERACT<br>[E]</button></div></div>
+<div class="note">Prototype 0.1 · Progress is not yet saved. Use the arrow keys or WASD, approach the terminal, then press E or INTERACT. On a tablet, use the directional pad.</div>
+</div>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="dialogTitle">UNKNOWN TERMINAL</h2><p id="dialogText"></p><button id="closeDialog">CONTINUE</button></div></div>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+const TILE=32, W=20,H=11;
+// 0 floor, 1 wall, 2 terminal, 3 desk, 4 doorway
+const map=[
+[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+];
+map[2][14]=3;map[3][14]=3;map[4][14]=2;map[8][9]=4;
+const player={x:3*TILE+8,y:7*TILE+8,w:16,h:20,speed:2.15};
+const keys={};let touch={x:0,y:0};let terminalRead=false;let lastTime=0;
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function drawTile(x,y,t){const px=x*TILE,py=y*TILE;
+ if(t===1){rect(px,py,32,32,'#26333b');rect(px+2,py+2,28,28,'#1b252e');rect(px,py,32,3,'#40515a');rect(px+5,py+8,4,2,'#53616a');}
+ else {rect(px,py,32,32,'#18232b');rect(px,py+30,32,2,'#202e36');if((x+y)%3===0)rect(px+8,py+12,2,2,'#26343b');}
+ if(t===2){rect(px+5,py+4,22,19,'#46565b');rect(px+8,py+7,16,11,'#8ac7b1');rect(px+10,py+10,5,2,'#1d3936');rect(px+14,py+25,4,5,'#64747a');rect(px+7,py+29,18,2,'#64747a');}
+ if(t===3){rect(px+2,py+7,28,19,'#493d35');rect(px+4,py+9,24,14,'#705747');rect(px+3,py+25,4,6,'#302b2a');rect(px+25,py+25,4,6,'#302b2a');}
+ if(t===4){rect(px+7,py,18,32,'#0a1117');rect(px+10,py+4,12,28,'#344a4a');rect(px+13,py+7,6,22,'#17272a');}
+}
+function blocked(x,y){const pts=[[x+3,y+3],[x+player.w-3,y+3],[x+3,y+player.h-2],[x+player.w-3,y+player.h-2]];return pts.some(([a,b])=>{let tx=Math.floor(a/TILE),ty=Math.floor(b/TILE);return !map[ty]||map[ty][tx]===1||map[ty][tx]===3;});}
+function drawPlayer(){const x=Math.round(player.x),y=Math.round(player.y);rect(x+3,y+15,11,4,'#0b1115');rect(x+3,y+5,11,12,'#8b9d9b');rect(x+2,y+1,13,9,'#c3a28c');rect(x+2,y,13,4,'#29343a');rect(x+4,y+7,2,2,'#182126');rect(x+10,y+7,2,2,'#182126');rect(x+4,y+17,4,3,'#39474d');rect(x+10,y+17,4,3,'#39474d');}
+function render(){ctx.clearRect(0,0,640,360);for(let y=0;y<H;y++)for(let x=0;x<W;x++)drawTile(x,y,map[y][x]);
+ // ambient light pool around terminal
+ const g=ctx.createRadialGradient(14.5*TILE,4.5*TILE,4,14.5*TILE,4.5*TILE,110);g.addColorStop(0,'#8ac7b115');g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(0,0,640,360);
+ drawPlayer();
+ // small interaction indicator
+ const d=Math.hypot((player.x+8)-(14.5*TILE),(player.y+10)-(4.5*TILE));if(d<62){rect(14*TILE+8,4*TILE-13,16,10,'#0b1519');ctx.fillStyle='#a9d7c8';ctx.font='9px monospace';ctx.fillText('E',14*TILE+13,4*TILE-5);}
+ // subtle scanlines
+ ctx.fillStyle='#00000012';for(let y=0;y<360;y+=4)ctx.fillRect(0,y,640,1);
+}
+function nearTerminal(){const cx=14.5*TILE,cy=4.5*TILE;return Math.hypot((player.x+8)-cx,(player.y+10)-cy)<62;}
+function openDialog(title,text){document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=text;document.getElementById('overlay').style.display='flex';}
+function interact(){if(document.getElementById('overlay').style.display==='flex')return;if(nearTerminal()){if(!terminalRead){terminalRead=true;document.getElementById('log').textContent='A terminal has been added to your investigation.';openDialog('ECHO-0 // LOCAL TERMINAL','BOOT SEQUENCE COMPLETE.\n\nWelcome, Investigator. I am ECHO-0, the facility assistance system.\n\nI apologise for the state of this place. Some records have become inaccessible.\n\nIf you are looking for Operator 07, I may be able to help.');}else{openDialog('ECHO-0 // LOCAL TERMINAL','There is nothing else I can provide from this terminal.\n\nFor now, please continue exploring. I will contact you when I have more information.');}}else{document.getElementById('log').textContent='Nothing close enough to interact with. Look for the terminal near the upper-right side of the room.';}}
+document.getElementById('closeDialog').addEventListener('click',()=>document.getElementById('overlay').style.display='none');
+document.getElementById('interact').addEventListener('click',interact);
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'||k===' ')interact();});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;const set=(v)=>{if(dir==='up')touch.y=v?-1:0;if(dir==='down')touch.y=v?1:0;if(dir==='left')touch.x=v?-1:0;if(dir==='right')touch.x=v?1:0;};btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);set(true);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>set(false)));});
+function loop(t){const dt=Math.min((t-lastTime)/16.67||1,2);lastTime=t;let dx=0,dy=0;if(keys['arrowup']||keys.w)dy--;if(keys['arrowdown']||keys.s)dy++;if(keys['arrowleft']||keys.a)dx--;if(keys['arrowright']||keys.d)dx++;dx+=touch.x;dy+=touch.y;const mag=Math.hypot(dx,dy)||1;dx=dx/mag*player.speed*dt;dy=dy/mag*player.speed*dt;let nx=player.x+dx;if(!blocked(nx,player.y))player.x=nx;let ny=player.y+dy;if(!blocked(player.x,ny))player.y=ny;player.x=Math.max(TILE+2,Math.min(640- TILE-player.w-2,player.x));player.y=Math.max(TILE+2,Math.min(360-TILE-player.h-2,player.y));render();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
