@@ -750,30 +750,108 @@ function watchManifestationMessages(){
  if(manifestationUnsub)manifestationUnsub();
  manifestationUnsub=manifestationDb.collection('quiet_frequency_manifestation_messages').orderBy('createdAt','asc').limitToLast(100).onSnapshot(renderManifestationMessages,err=>{const h=$('manifestationMessages');if(h)h.innerHTML='<div class="manifestation-msg"><small>CONNECTION ERROR</small>'+escapeHtml(err.message)+'</div>';});
 }
-async function sendManifestationMessage(){
- const input=$('manifestationInput');if(!input)return;const value=input.value.trim();if(!value)return;
- if(!initManifestation()){const st=$('manifestationStatus');if(st)st.textContent='FIREBASE CONFIGURATION REQUIRED — ADD YOUR ECHO-2 WEB CONFIG TO THE FILE.';return;}
- try{
-  if(!manifestationAuth.currentUser){await manifestationAuth.signInAnonymously();}
-  await manifestationDb.collection('quiet_frequency_manifestation_messages').add({text:value,sender:manifestationOperatorMode?'THE MANIFESTATION':'INVESTIGATOR',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  input.value='';input.focus();
- }catch(e){const st=$('manifestationStatus');if(st)st.textContent='MESSAGE NOT SENT: '+e.message;}
-}
-function renderManifestationPanel(){
- const content=$('panelContent');if(!content)return;
 
- const user=manifestationAuth&&manifestationAuth.currentUser;
+async function sendManifestationMessage(){
+ const input=$('manifestationInput');
+ if(!input)return;
+
+ const value=input.value.trim();
+ if(!value)return;
+
+ if(!initManifestation())return;
+
+ try{
+  if(!manifestationAuth.currentUser){
+   throw new Error('Authentication required.');
+  }
+
+  await manifestationDb.collection('quiet_frequency_manifestation_messages').add({
+   text:value,
+   sender:manifestationOperatorMode?'THE MANIFESTATION':'INVESTIGATOR',
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  input.value='';
+  input.focus();
+
+ }catch(e){
+  const st=$('manifestationStatus');
+  if(st)st.textContent='MESSAGE NOT SENT: '+e.message;
+ }
+}
+
+
+function renderManifestationPanel(){
+ const content=$('panelContent');
+ if(!content)return;
+
+ if(!initManifestation()){
+  content.innerHTML='<div class="manifestation-status" id="manifestationStatus">FIREBASE CONFIGURATION REQUIRED.</div>';
+  return;
+ }
+
+ const user=manifestationAuth.currentUser;
 
  if(!user||user.isAnonymous){
-  }
+  content.innerHTML=
+   '<div class="manifestation-operator">'+
+   '<div class="manifestation-status" id="manifestationStatus">AUTHENTICATION REQUIRED</div>'+
+   '<p>'+(manifestationOperatorMode
+    ?'Sign in to operate THE MANIFESTATION terminal.'
+    :'Authenticate using your existing ECHO-0 account.')+'</p>'+
+   '<input id="manifestationEmail" type="email" autocomplete="username" placeholder="EMAIL">'+
+   '<input id="manifestationPassword" type="password" autocomplete="current-password" placeholder="PASSWORD">'+
+   '<button id="manifestationLogin" type="button">AUTHENTICATE</button>'+
+   '</div>';
+
+  $('manifestationLogin').onclick=async()=>{
+   const st=$('manifestationStatus');
+   try{
+    const email=$('manifestationEmail').value.trim();
+    const password=$('manifestationPassword').value;
+    if(!email||!password)throw new Error('Enter email and password.');
+
+    await manifestationAuth.signInWithEmailAndPassword(email,password);
+    renderManifestationPanel();
+   }catch(e){
+    st.textContent='AUTHENTICATION FAILED: '+e.message;
+   }
+  };
+  return;
  }
- content.innerHTML='<div class="manifestation-chat"><div class="manifestation-status" id="manifestationStatus">'+(manifestationOperatorMode?'REMOTE OPERATOR // THE MANIFESTATION':'UNKNOWN SIGNAL // THE MANIFESTATION')+'</div><div class="manifestation-messages" id="manifestationMessages"><div class="manifestation-msg"><small>CONNECTION</small>Connecting to the other side...</div></div><div class="manifestation-compose"><input id="manifestationInput" maxlength="1000" placeholder="'+(manifestationOperatorMode?'Write a response...':'Leave a message...')+'"><button id="manifestationSend" type="button">SEND</button></div>'+(manifestationOperatorMode?'<button id="manifestationLogout" type="button">SIGN OUT</button>':'')+'</div>';
- $('manifestationSend').onclick=sendManifestationMessage;$('manifestationInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendManifestationMessage();}});
- if(manifestationOperatorMode&&$('manifestationLogout'))$('manifestationLogout').onclick=()=>manifestationAuth.signOut();
- if(!initManifestation())$('manifestationStatus').textContent='FIREBASE CONFIGURATION REQUIRED — ADD YOUR ECHO-2 WEB CONFIG TO THE FILE.';
- else if(manifestationOperatorMode){watchManifestationMessages();}
- else{const authTask=manifestationAuth.currentUser?Promise.resolve():manifestationAuth.signInAnonymously();authTask.then(watchManifestationMessages).catch(e=>{$('manifestationStatus').textContent='AUTH ERROR: '+e.message;});}
+
+ content.innerHTML=
+  '<div class="manifestation-chat">'+
+  '<div class="manifestation-status" id="manifestationStatus">'+
+  (manifestationOperatorMode?'REMOTE OPERATOR // THE MANIFESTATION':'UNKNOWN SIGNAL // THE MANIFESTATION')+
+  '</div>'+
+  '<div class="manifestation-messages" id="manifestationMessages">'+
+  '<div class="manifestation-msg"><small>CONNECTION</small>Connecting to the other side...</div>'+
+  '</div>'+
+  '<div class="manifestation-compose">'+
+  '<input id="manifestationInput" maxlength="1000" placeholder="'+
+  (manifestationOperatorMode?'Write a response...':'Leave a message...')+'">'+
+  '<button id="manifestationSend" type="button">SEND</button>'+
+  '</div>'+
+  (manifestationOperatorMode?'<button id="manifestationLogout" type="button">SIGN OUT</button>':'')+
+  '</div>';
+
+ $('manifestationSend').onclick=sendManifestationMessage;
+
+ $('manifestationInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+   e.preventDefault();
+   sendManifestationMessage();
+  }
+ });
+
+ if(manifestationOperatorMode&&$('manifestationLogout')){
+  $('manifestationLogout').onclick=()=>manifestationAuth.signOut();
+ }
+
+ watchManifestationMessages();
 }
+
 function showManifestationTerminal(){
  state.manifestationSeen=true;persist();
  showPanel(manifestationOperatorMode?'MANIFESTATION // OPERATOR CONSOLE':'UNKNOWN SIGNAL // MANIFESTATION TERMINAL', '<p>A narrow channel opens. Someone is answering from outside the simulation.</p><div id="manifestationMount"></div>');
