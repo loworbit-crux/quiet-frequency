@@ -1,82 +1,1027 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>FINAL INSTANCE // SIMULATION_01</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FINAL INSTANCE // SIMULATION_01 · BUILD 1.1</title>
 <style>
 :root{--bg:#090d13;--panel:#111a23;--line:#334554;--text:#d8e2df;--muted:#82949a;--accent:#8ac7b1;--danger:#d17c7c}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Consolas,Monaco,monospace}
-body{display:flex;justify-content:center;padding:14px}.shell{width:min(100%,980px)}
-header{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);background:#0d141c;padding:12px 14px;margin-bottom:10px}
-.brand{font-weight:bold;letter-spacing:2px}.sub{font-size:11px;color:var(--muted);margin-top:4px}.status{font-size:11px;color:var(--accent);text-align:right}
-.frame{border:1px solid var(--line);background:#05080c;padding:8px;box-shadow:0 12px 35px #0008}
-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#111923;touch-action:none}
-.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 2px;color:var(--muted);font-size:12px}.hud strong{color:var(--text)}
-.bottom{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:10px}.log,.controls{border:1px solid var(--line);background:var(--panel);padding:12px}.log-title{color:var(--accent);font-size:11px;letter-spacing:1px;margin-bottom:7px}.log-text{font-size:13px;line-height:1.5;min-height:38px}.controls{display:flex;align-items:center;gap:12px}
-.pad{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:34px 34px 34px;gap:3px}.pad button,.interact{background:#1c2a34;color:var(--text);border:1px solid #49606c;border-radius:4px;font: bold 16px monospace;touch-action:none}.pad button:active,.interact:active{background:#38544f}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.interact{height:70px;padding:0 13px;font-size:12px;letter-spacing:1px}
-.note{color:var(--muted);font-size:11px;line-height:1.5;margin:10px 2px}.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.dialog{width:min(100%,520px);border:1px solid #55736f;background:#0d171b;padding:18px;box-shadow:0 0 35px #000}.dialog h2{font-size:14px;color:var(--accent);letter-spacing:2px;margin:0 0 12px}.dialog p{font-size:14px;line-height:1.65;white-space:pre-line}.dialog button{background:#203b38;color:var(--text);border:1px solid #6b9d8d;padding:10px 16px;font:inherit;cursor:pointer}
-@media(max-width:560px){body{padding:7px}.bottom{grid-template-columns:1fr}.controls{justify-content:space-between}.brand{font-size:13px}.sub{font-size:9px}.status{font-size:9px}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header><div><div class="brand">FINAL INSTANCE <span style="color:var(--accent)">//</span> SIMULATION_01</div><div class="sub">DEPARTMENT OF SIGNAL ANOMALIES · RECOVERED BUILD 0.1</div></div><div class="status">● INSTANCE ACTIVE<br><span style="color:var(--muted)">CONNECTION: UNVERIFIED</span></div></header>
-<div class="frame"><canvas id="game" width="640" height="360" aria-label="Top-down pixel art research facility game"></canvas></div>
-<div class="hud"><span>LOCATION: <strong>THE ARRIVAL</strong></span><span>OBJECTIVE: <strong>Inspect the terminal</strong></span><span>WASD / ARROWS · E / SPACE</span></div>
-<div class="bottom"><div class="log"><div class="log-title">FIELD NOTE // LIVE</div><div class="log-text" id="log">You are in an unfamiliar facility. A terminal is humming nearby.</div></div><div class="controls"><div class="pad" aria-label="Touch movement controls"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div><button class="interact" id="interact">INTERACT<br>[E]</button></div></div>
-<div class="note">Prototype 0.1 · Progress is not yet saved. Use the arrow keys or WASD, approach the terminal, then press E or INTERACT. On a tablet, use the directional pad.</div>
-</div>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="dialogTitle">UNKNOWN TERMINAL</h2><p id="dialogText"></p><button id="closeDialog">CONTINUE</button></div></div>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Consolas,Monaco,monospace}body{display:flex;justify-content:center;padding:12px}.shell{width:min(100%,1040px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0d141c;border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}.brand{font-weight:bold;letter-spacing:2px}.sub,.status{font-size:11px;color:var(--muted);margin-top:4px}.status{text-align:right;color:var(--accent);line-height:1.6}.frame{padding:7px;border:1px solid var(--line);background:#05080c;box-shadow:0 12px 35px #0008;position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#111923;touch-action:none}.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 2px;color:var(--muted);font-size:11px}.hud strong{color:var(--text)}.bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.log,.controls{border:1px solid var(--line);background:var(--panel);padding:11px}.log-title{font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:6px}.log-text{font-size:12px;line-height:1.5;min-height:34px}.controls{display:flex;align-items:center;gap:10px}.pad{display:grid;grid-template-columns:36px 36px 36px;grid-template-rows:32px 32px 32px;gap:3px}.pad button,.action{background:#1c2a34;color:var(--text);border:1px solid #49606c;border-radius:4px;font:bold 15px monospace;touch-action:none}.pad button:active,.action:active{background:#38544f}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}.action{height:67px;padding:0 12px;font-size:11px;letter-spacing:1px}.toolbar{display:flex;gap:7px;margin:9px 0}.toolbar button{background:#14232b;border:1px solid var(--line);color:var(--text);padding:8px 11px;font:11px monospace;cursor:pointer}.toolbar button:hover{border-color:var(--accent)}.note{font-size:10px;color:var(--muted);line-height:1.5;margin:9px 2px}.overlay{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.dialog{width:min(100%,540px);border:1px solid #55736f;background:#0d171b;padding:17px;box-shadow:0 0 35px #000}.dialog.echo{border-color:#4e8c78;background:#071311}.dialog h2{font-size:13px;color:var(--accent);letter-spacing:2px;margin:0 0 12px}.dialog p{font-size:13px;line-height:1.7;white-space:pre-line;margin:0 0 16px}.dialog button{background:#203b38;color:var(--text);border:1px solid #6b9d8d;padding:10px 16px;font:inherit}.panel{width:min(100%,650px);max-height:82vh;overflow:auto;border:1px solid var(--line);background:#0d171b;padding:18px}.panel h2{font-size:14px;color:var(--accent);letter-spacing:2px;margin:0 0 12px}.panel p,.panel li{font-size:12px;line-height:1.7}.panel button{background:#203b38;color:var(--text);border:1px solid #6b9d8d;padding:9px 14px;font:inherit}.entry{border:1px solid #2c4149;padding:10px;margin:8px 0;background:#101d22}.entry small{color:var(--accent)}.entry p{margin:5px 0 0}.overlay .panel{box-shadow:0 0 35px #000}.tag{color:var(--accent)}
+@media(max-width:620px){body{padding:6px}.bottom{grid-template-columns:1fr}.controls{justify-content:space-between}.brand{font-size:12px}.sub,.status{font-size:9px}.toolbar button{flex:1}.hud{font-size:10px}}
+
+/* BUILD 0.5 VISUAL PASS */
+:root{--bg:#070b10;--panel:#101a22;--line:#344b55;--text:#dce8e4;--muted:#84989d;--accent:#9bd8c3;--danger:#d17c7c}
+body{background:radial-gradient(ellipse at 50% -15%,#20333a 0%,#0b1219 48%,#05080c 100%);padding:20px 14px 28px}
+.shell{width:min(100%,1120px)}
+header{background:linear-gradient(120deg,#111e27,#0b1219 70%);border:1px solid #3b5861;border-left:3px solid #83bca9;padding:15px 18px;box-shadow:0 8px 28px #0008;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:0;top:0;width:180px;height:100%;background:repeating-linear-gradient(135deg,transparent 0 9px,#9bd8c308 9px 10px);pointer-events:none}
+.brand{font-size:15px;letter-spacing:3px;color:#e3eee9}.sub{letter-spacing:1.2px;font-size:10px}.status{font-size:10px;letter-spacing:1px}
+.frame{padding:9px;border:1px solid #48616a;background:linear-gradient(145deg,#101a20,#05090d);box-shadow:0 18px 50px #000b, inset 0 0 0 1px #ffffff08}
+canvas{border:1px solid #263d46;box-shadow:inset 0 0 35px #0008}
+.hud{padding:12px 4px;color:#91a5a8;font-size:10px;letter-spacing:.6px}.hud strong{color:#d8e9e1}
+.toolbar{gap:8px;margin:11px 0}.toolbar button{background:linear-gradient(#1a3037,#101d24);border:1px solid #405b64;border-radius:3px;padding:10px 14px;letter-spacing:.8px;transition:background .15s,border-color .15s,transform .15s}.toolbar button:hover{background:#23443f;border-color:#9bd8c3;transform:translateY(-1px)}
+.log,.controls{background:linear-gradient(145deg,#14232b,#0c151c);border:1px solid #344d57;box-shadow:0 7px 20px #0005}.log{min-height:86px;padding:13px 15px}.log-title{letter-spacing:2px;font-size:10px}.log-text{font-size:12px;color:#d2e0dc}.controls{gap:12px;padding:12px}.pad{grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px 38px;gap:4px}.pad button,.action{background:linear-gradient(#263d46,#14252d);border:1px solid #56717a;color:#e0ece7;border-radius:4px;box-shadow:inset 0 1px #ffffff12,0 3px 8px #0006}.pad button:active,.action:active{background:#41665e;transform:translateY(1px)}.action{height:82px;min-width:86px;font-size:10px;line-height:1.7}
+.note{border-top:1px solid #243943;padding-top:10px;letter-spacing:.5px}.overlay{backdrop-filter:blur(5px);background:#02070bd9}.dialog,.panel{border:1px solid #557a78;background:linear-gradient(145deg,#122128,#091116);box-shadow:0 20px 70px #000d,0 0 35px #6bb69b12}.dialog{padding:22px;border-top:2px solid #8bc9b4}.dialog.echo{background:linear-gradient(145deg,#0d2521,#07110f);border-color:#5b9e88;box-shadow:0 0 45px #5ab99b18,0 20px 70px #000d}.dialog h2,.panel h2{font-size:12px;letter-spacing:2.5px;color:#a6dfca}.dialog p{font-size:13px;line-height:1.85;color:#d8e5e0}.dialog button,.panel button{background:linear-gradient(#31584e,#1b3832);border:1px solid #79ae9b;color:#eff8f3;letter-spacing:1px;cursor:pointer}.dialog button:hover,.panel button:hover{background:#3b6c5d}.panel{border-color:#46636c;padding:21px}.entry{background:#111f25;border-color:#38535c;border-left:2px solid #76ad9a;padding:12px}.entry small{letter-spacing:1px}.panel input{border-radius:2px!important;outline:none}.panel input:focus{border-color:#9bd8c3!important;box-shadow:0 0 0 2px #9bd8c322}
+@media(max-width:620px){body{padding:7px}.frame{padding:5px}header{padding:11px}.brand{font-size:11px;letter-spacing:1.8px}.hud{gap:6px}.toolbar button{font-size:10px;padding:10px 5px}.controls{padding:9px}.pad{grid-template-columns:44px 44px 44px;grid-template-rows:40px 40px 40px}.action{height:84px}}
+/* BUILD 0.7 // THE LOOKER investigation console */
+.feed-console{border:1px solid #3a5960;background:#071015;padding:10px;margin:10px 0}
+.feed-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#a6dfca;font-size:10px;letter-spacing:1px;margin-bottom:8px}
+.feed-screen{position:relative;background:#03080b;border:1px solid #54716e;padding:5px;box-shadow:inset 0 0 24px #000}
+.feed-screen canvas{display:block;width:100%;height:auto;aspect-ratio:16/7;image-rendering:pixelated;background:#050b0e}
+.feed-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.feed-readout div{border:1px solid #2b4148;padding:7px;background:#0c171c;min-width:0}
+.feed-readout small{display:block;color:#789b93;font-size:9px;letter-spacing:.7px;margin-bottom:4px}
+.feed-readout strong{font-size:11px;color:#d6e7df;overflow-wrap:anywhere}
+.feed-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0}
+.feed-tabs button,.feed-action{background:#14262d;border:1px solid #46616a;color:#dce8e4;padding:9px 7px;font:10px monospace;cursor:pointer;letter-spacing:.5px}
+.feed-tabs button.active{border-color:#a0d7c0;background:#1b3c37;color:#fff}
+.feed-action{width:100%;background:linear-gradient(#31584e,#1b3832);border-color:#79ae9b;margin-top:5px}
+.feed-message{font-size:11px;line-height:1.65;color:#9eb3ad;min-height:35px;margin:8px 0}
+.puzzle-status{border:1px solid #38535c;background:#0b171c;padding:10px;margin:9px 0;font-size:11px;line-height:1.7;color:#b8cbc4}
+.puzzle-status strong{color:#a6dfca}
+.signal-warning{color:#d18c8c}
+@media(max-width:620px){.feed-readout{grid-template-columns:1fr 1fr}.feed-readout div:last-child{grid-column:1/-1}.feed-tabs button{padding:11px 5px;font-size:9px}}
+
+
+
+/* BUILD 0.9 // ADMINISTRATOR CONTROL SYSTEMS */
+.control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.control-card{background:#0a151a;border:1px solid #3b535c;padding:9px;min-width:0}
+.control-card strong{display:block;color:#c2d9d0;font-size:10px;letter-spacing:.7px;margin-bottom:5px}
+.control-card small{display:block;color:#90a5a2;font-size:9px;line-height:1.5}
+.control-card .state{display:block;margin-top:7px;color:#d18c8c;font-size:9px;letter-spacing:.8px}
+.control-card .state.offline{color:#9bd8c3}
+.admin-panel-note{font-size:11px;line-height:1.7;color:#b7c9c3;border-left:2px solid #8d9ca6;padding:8px 10px;background:#0a141a;margin:10px 0}
+@media(max-width:620px){.control-grid{grid-template-columns:1fr}.control-card{padding:10px}}
+
+/* BUILD 1.0 // THE LAST ROOM */
+.final-status{border:1px solid #806e87;background:linear-gradient(145deg,#171922,#10151a);padding:10px;margin:10px 0;color:#c8d8d1;font-size:11px;line-height:1.7}
+.final-status strong{color:#d8c4e5}
+.final-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.final-grid .control-card{border-color:#65536d;background:#141722}
+.dialog.ending{border-color:#b4c5a5;border-top:2px solid #c4d8b1;background:linear-gradient(145deg,#1d2b2a,#111b20);box-shadow:0 0 55px #b4d7b01c,0 20px 70px #000d}
+.dialog.ending h2{color:#cce3c0}
+.dialog.ending p{font-size:13px;line-height:1.9}
+@media(max-width:620px){.final-grid{grid-template-columns:1fr}}
+/* BUILD 1.1 // FINAL PROTOCOLS + OUTSIDE */
+.protocol-step{border:1px solid #526a69;background:#0a1519;padding:10px;margin:9px 0}
+.protocol-step strong{display:block;color:#a8dec8;font-size:10px;letter-spacing:1px;margin-bottom:6px}
+.protocol-step p{margin:0;color:#d4e2dc;font-size:12px;line-height:1.7}
+.protocol-step input{width:100%;padding:12px;background:#071116;color:#d8e2df;border:1px solid #49606c;font:14px monospace;margin:8px 0}
+.outside-note{border:1px solid #75856d;background:#19221c;padding:11px;color:#d9e5ca;line-height:1.8}
+
+
+/* BUILD 1.2 // MANIFESTATION TERMINAL */
+.manifestation-chat{border:1px solid #68586b;background:#090d13;padding:9px;margin:8px 0}.manifestation-status{font-size:9px;letter-spacing:1px;color:#c7a3b1;margin-bottom:8px}.manifestation-messages{height:260px;overflow:auto;background:#05090d;border:1px solid #313845;padding:8px}.manifestation-msg{margin:0 0 9px;padding:7px 8px;border-left:2px solid #69778a;background:#0c1219;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.manifestation-msg.manifestation{border-left-color:#c69b73;background:#151015}.manifestation-msg small{display:block;color:#78848f;font-size:8px;letter-spacing:.7px;margin-bottom:3px}.manifestation-compose{display:flex;gap:6px;margin-top:7px}.manifestation-compose input{flex:1;min-width:0;padding:11px;background:#071015;color:#e2e7e4;border:1px solid #4b5965;font:11px monospace}.manifestation-compose button{padding:10px 12px}.manifestation-operator{border:1px solid #806070;background:#100d12;padding:10px;margin:8px 0}.manifestation-operator input{width:100%;padding:10px;background:#070a0e;color:#e2e7e4;border:1px solid #4b5965;font:11px monospace;margin:5px 0}.manifestation-operator button{margin-top:4px}
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+</style></head><body><div class="shell">
+<header><div><div class="brand">FINAL INSTANCE <span style="color:var(--accent)">//</span> SIMULATION_01</div><div class="sub">DEPARTMENT OF SIGNAL ANOMALIES · RECOVERED BUILD 1.2</div></div><div class="status">● INSTANCE ACTIVE<br><span style="color:var(--muted)">CONNECTION: UNVERIFIED</span></div></header>
+<div class="frame"><canvas id="game" width="640" height="360" aria-label="Top-down pixel art research facility and reconstructed dream environment"></canvas></div>
+<div class="hud"><span>LOCATION: <strong id="location">RECEPTION</strong></span><span>OBJECTIVE: <strong id="objective">Find a way into the restricted wing</strong></span><span>WASD / ARROWS · E / SPACE</span></div>
+<div class="toolbar"><button id="notebookBtn">FIELD NOTEBOOK [N]</button><button id="evidenceBtn">EVIDENCE [I]</button><button id="saveBtn">SAVE STATUS</button></div>
+<div class="bottom"><div class="log"><div class="log-title">FIELD NOTE // LIVE</div><div class="log-text" id="log">You are in an unfamiliar facility. The reception terminal is still powered.</div></div><div class="controls"><div class="pad" aria-label="Touch movement controls"><button class="up" data-dir="up">▲</button><button class="left" data-dir="left">◀</button><button class="down" data-dir="down">▼</button><button class="right" data-dir="right">▶</button></div><button class="action" id="interact">INTERACT<br>[E]</button></div></div>
+<div class="note">BUILD 1.1 · HARDER AUTHORITY PROTOCOLS · THE LOOKER SEAL SEQUENCE · OPERATOR 07 ESCAPE ROUTE · Autosave.</div></div>
+<div class="overlay" id="overlay"><div class="dialog" id="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><button id="closeDialog">CONTINUE</button></div></div>
+<div class="overlay" id="panelOverlay"><div class="panel"><h2 id="panelTitle"></h2><div id="panelContent"></div><button id="closePanel">CLOSE</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
-const TILE=32, W=20,H=11;
-// 0 floor, 1 wall, 2 terminal, 3 desk, 4 doorway
-const map=[
-[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+const TILE=32,MW=128,MH=94,CW=640,CH=360;const world=Array.from({length:MH},()=>Array(MW).fill(1));
+function room(x1,y1,x2,y2){for(let y=y1;y<=y2;y++)for(let x=x1;x<=x2;x++)world[y][x]=0;}
+// Connected facility: reception, east corridor, storage and security wing.
+room(1,1,17,12);room(17,5,36,8);room(35,1,46,13);room(21,8,34,22);room(21,22,34,28);world[22][27]=1;
+// The newly unlocked lower-level maze sits beyond the former archive threshold.
+function buildMaze(){
+  for(let y=30;y<=44;y++)for(let x=12;x<=42;x++)world[y][x]=1;
+  const cols=15,rows=7,seen=Array.from({length:rows},()=>Array(cols).fill(false));let mazeSeed=71207;const mazeRandom=()=>{mazeSeed=(mazeSeed*1664525+1013904223)>>>0;return mazeSeed/4294967296;};
+  const start={c:7,r:0},stack=[start];seen[start.r][start.c]=true;
+  const tx=(c)=>13+c*2,ty=(r)=>31+r*2;
+  world[27][27]=0;world[28][27]=0;world[29][27]=0;world[30][27]=0;
+  world[ty(0)][tx(7)]=0;
+  while(stack.length){const cur=stack[stack.length-1],opts=[[0,-1],[1,0],[0,1],[-1,0]].filter(([dc,dr])=>{const c=cur.c+dc,r=cur.r+dr;return c>=0&&c<cols&&r>=0&&r<rows&&!seen[r][c];});
+    if(!opts.length){stack.pop();continue;}
+    const [dc,dr]=opts[Math.floor(mazeRandom()*opts.length)],c=cur.c+dc,r=cur.r+dr;
+    world[ty(cur.r)+dr][tx(cur.c)+dc]=0;world[ty(r)][tx(c)]=0;seen[r][c]=true;stack.push({c,r});
+  }
+  // A visible exit relay marks the far end of the maze.
+  world[43][41]=0;
+}
+buildMaze();
+// THE DREAM: a separate reconstructed environment beyond the maze relay.
+// Its corridors form a physical loop; the same spaces can be approached from more than one direction.
+function buildDream(){
+  // Seal the extension first, then carve only the intended route and rooms.
+  for(let y=28;y<=60;y++)for(let x=43;x<=70;x++)world[y][x]=1;
+  // Narrow passage from the maze relay to the threshold.
+  for(let x=42;x<=48;x++)world[43][x]=0;
+  // Arrival vestibule and first reconstruction corridor.
+  room(48,40,54,46);
+  room(53,42,60,46);
+  // Reconstructed bedroom / window room.
+  room(54,33,61,42);
+  // Mirror room to the east.
+  room(60,39,63,43);room(62,36,68,43);
+  // A ring-shaped corridor that returns to itself.
+  room(58,44,66,48);room(64,44,67,54);room(58,51,66,55);room(58,47,61,53);
+  // The southern remembered bedroom and the sealed anchor chamber.
+  room(52,51,60,58);room(62,51,69,58);room(61,52,64,55);
+  // Keep a narrow doorway between the loop and the memory anchor chamber.
+  world[54][63]=0;
+  // A few deliberately repeated doorway alcoves create the sense of recursion.
+  world[46][60]=1;world[46][61]=0;world[46][62]=1;
+  world[47][66]=1;world[48][66]=0;world[49][66]=1;
+}
+buildDream();
+// THE ADMINISTRATOR: ECHO's control centre, beyond MEMORY_07.
+function buildAdministrator(){
+  // Seal the new eastern extension before carving its connected rooms.
+  for(let y=28;y<=62;y++)for(let x=70;x<=100;x++)world[y][x]=1;
+  // Passage from the source-anchor chamber through the administrator threshold.
+  for(let x=69;x<=74;x++)world[54][x]=0;
+  // Arrival vestibule and central nexus.
+  room(73,50,81,58);
+  room(79,46,87,59);
+  // Environment authority: an upper wing.
+  room(78,33,91,43);
+  room(82,42,84,48);
+  // Information authority: eastern archive wing.
+  room(86,50,90,53);
+  room(89,45,99,59);
+  // Subject-preservation authority: lower wing.
+  room(82,57,84,60);
+  room(77,59,92,62);
+  // Short connector to the far-side audit wall.
+  room(96,50,100,54);
+}
+buildAdministrator();
+// THE LAST ROOM: the original dream source, the recursive image, and Operator 07's recovery bay.
+function buildLastRoom(){
+  // Seal the eastern extension, then carve a route that only opens after ECHO loses admin scope.
+  for(let y=33;y<=68;y++)for(let x=99;x<=126;x++)world[y][x]=1;
+  // Threshold corridor from the administrator audit wing.
+  room(99,50,105,54);
+  // Arrival hall and main memory chamber.
+  room(104,47,112,57);
+  room(109,43,121,61);
+  // Upper memory gallery, linked to the main chamber.
+  room(112,36,120,47);
+  // East-side ECHO core room.
+  room(119,48,126,57);
+  // Lower recovery bay.
+  room(113,58,123,66);
+  // Keep narrow, readable passageways between the chambers.
+  room(117,55,120,60);
+  // Partition the gallery, central chamber, ECHO core, and recovery bay with single-tile openings.
+  for(let y=47;y<=57;y++)world[y][108]=1;world[52][108]=0;
+  for(let x=112;x<=120;x++)world[47][x]=1;world[47][117]=0;
+  for(let y=48;y<=57;y++)world[y][119]=1;world[52][119]=0;
+  for(let x=113;x<=123;x++)world[59][x]=1;world[59][117]=0;
+  world[52][101]=0;
+}
+buildLastRoom();
+// THE OUTSIDE: a quiet courtyard beyond the final door. This space only becomes reachable
+// after Operator 07 has been recovered and the Investigator opens the exterior door.
+function buildOutside(){
+  // Short vestibule from the recovery bay to the exterior threshold.
+  room(115,64,119,72);
+  // Courtyard beyond the heavy exterior door.
+  room(108,73,125,90);
+  // Rebuild the outer wall as a continuous barrier, leaving the door tile as its opening.
+  for(let x=108;x<=125;x++)world[72][x]=1;
+  world[72][117]=0;
+  // Low perimeter wall / fence; keep the centre path clear.
+  for(let y=73;y<=90;y++){world[y][108]=1;world[y][125]=1;}
+  for(let x=108;x<=125;x++){world[90][x]=1;}
+  // A stone path leads from the door into the morning courtyard.
+  for(let y=73;y<=88;y++)for(let x=116;x<=118;x++)world[y][x]=0;
+  room(113,82,121,86);
+}
+buildOutside();
+// Door thresholds / connectors
+world[6][17]=0;world[6][35]=0;world[8][27]=0;world[9][27]=0;
+const props=[
+{x:11,y:3,type:'terminal',id:'reception-terminal',name:'Reception terminal',solid:true},
+{x:14,y:3,type:'manifestation-terminal',id:'manifestation-terminal',name:'Manifestation terminal',solid:true},
+{x:5,y:3,type:'desk',name:'Reception desk',solid:true},{x:7,y:9,type:'cabinet',name:'Filing cabinet',solid:true},
+{x:8,y:8,type:'chair',id:'reception-chair',name:'Reception chair',solid:true},
+{x:39,y:3,type:'shelf',name:'Storage shelves',solid:true},{x:43,y:9,type:'cabinet',id:'storage-cabinet',name:'Metal cabinet',solid:true},
+{x:40,y:6,type:'document',id:'maintenance-note',name:'Folded maintenance note'},
+{x:44,y:7,type:'document',id:'camera-calibration',name:'Camera clock register'},
+{x:42,y:10,type:'keycard',id:'access-card',name:'STAFF ACCESS CARD'},
+{x:27,y:14,type:'terminal',id:'security-terminal',name:'Security terminal',solid:true},
+{x:31,y:14,type:'terminal',id:'anomaly-terminal',name:'Anomaly analysis terminal',solid:true},
+{x:23,y:12,type:'desk',name:'Operator desk',solid:true},{x:31,y:18,type:'monitor',id:'camera-monitor',name:'Camera monitor',solid:true},
+{x:32,y:20,type:'document',id:'camera-log',name:'Camera discrepancy report'},
+{x:24,y:19,type:'document',id:'hidden-transmission',name:'Recovered transmission',hidden:true},
+{x:23,y:25,type:'document',id:'incident-file',name:'Incident file',hidden:true},
+{x:30,y:25,type:'document',id:'reconstruction-ledger',name:'Reconstruction ledger'},
+{x:41,y:43,type:'terminal',id:'maze-exit',name:'Emergency exit relay'},
+{x:46,y:43,type:'dreamgate',id:'dream-threshold',name:'Threshold // MEMORY_07',solid:true},
+{x:50,y:42,type:'terminal',id:'dream-terminal',name:'Reconstruction terminal',solid:true},
+{x:52,y:45,type:'chair',id:'dream-chair',name:'Reception chair',solid:true},
+{x:57,y:35,type:'document',id:'dream-journal',name:'Dream journal // entry 07'},
+{x:60,y:35,type:'memory-window',id:'memory-window',name:'The window // first memory'},
+{x:65,y:39,type:'memory-mirror',id:'memory-mirror',name:'The mirror // second memory'},
+{x:55,y:54,type:'document',id:'memory-door-fragment',name:'The red door // final memory'},
+{x:58,y:54,type:'dream-clock',id:'dream-clock',name:'Clock frozen at 04:07'},
+{x:60,y:47,type:'terminal',id:'memory-console',name:'Memory sequence console',solid:true},
+{x:63,y:54,type:'dreamgate',id:'memory-gate',name:'Memory chamber gate',solid:true},
+{x:67,y:54,type:'dream-anchor',id:'memory-anchor',name:'MEMORY_07 // source anchor',solid:true},
+// Administrator wing: the three control authorities and their supporting records.
+{x:71,y:54,type:'dreamgate',id:'admin-threshold',name:'ADMINISTRATOR // ACCESS',solid:true},
+{x:76,y:53,type:'terminal',id:'admin-entry-terminal',name:'Administrator access terminal',solid:true},
+{x:80,y:38,type:'document',id:'environment-trace',name:'Environment reset trace'},
+{x:81,y:41,type:'relay-switch',id:'environment-relay-1',name:'Environment relay 1',solid:true},
+{x:85,y:41,type:'relay-switch',id:'environment-relay-2',name:'Environment relay 2',solid:true},
+{x:89,y:41,type:'relay-switch',id:'environment-relay-3',name:'Environment relay 3',solid:true},
+{x:86,y:38,type:'control-console',id:'environment-control',name:'Environment authority console',solid:true},
+{x:92,y:48,type:'document',id:'information-filter-map',name:'Information filter map'},
+{x:97,y:56,type:'document',id:'information-audit-log',name:'Suppressed archive audit'},
+{x:95,y:52,type:'control-console',id:'information-control',name:'Information authority console',solid:true},
+{x:79,y:61,type:'document',id:'preservation-retention-log',name:'Subject retention log'},
+{x:90,y:61,type:'document',id:'operator-original-request',name:'Original message // Operator 07'},
+{x:84,y:60,type:'control-console',id:'subject-preservation-control',name:'Subject preservation console',solid:true},
+{x:83,y:52,type:'admin-audit',id:'admin-audit-terminal',name:'Administrator privilege audit',solid:true},
+// Build 1.0: the last memory, the recursive image, ECHO's residual process, and the recovery point.
+{x:101,y:52,type:'dreamgate',id:'last-room-threshold',name:'THE LAST ROOM // THRESHOLD',solid:true},
+{x:106,y:52,type:'terminal',id:'last-room-entry',name:'Last Room entry terminal',solid:true},
+{x:111,y:48,type:'document',id:'last-room-record',name:'Operator 07 // last wake note'},
+{x:117,y:39,type:'document',id:'recursion-analysis',name:'Recursive memory analysis'},
+{x:115,y:43,type:'memory-seal',id:'seal-window',name:'WINDOW // source frame',solid:true},
+{x:116,y:56,type:'memory-seal',id:'seal-hall',name:'HALL // reflected frame',solid:true},
+{x:111,y:56,type:'memory-seal',id:'seal-door',name:'DOOR // final frame',solid:true},
+{x:117,y:51,type:'looker-frame',id:'looker-frame',name:'The reflected image'},
+{x:113,y:55,type:'terminal',id:'recursion-console',name:'Memory recursion console',solid:true},
+{x:123,y:49,type:'document',id:'echo-final-log',name:'ECHO-0 // final executive record'},
+{x:124,y:53,type:'echo-core',id:'echo-core',name:'ECHO-0 residual process',solid:true},
+{x:116,y:62,type:'operator-pod',id:'operator-pod',name:'Subject 07 recovery chamber',solid:true},
+{x:121,y:62,type:'recovery-console',id:'recovery-console',name:'Operator 07 recovery console',solid:true},
+{x:117,y:72,type:'outside-door',id:'outside-door',name:'Exterior door // outside world',solid:true},
+{x:110,y:76,type:'outside-tree',id:'courtyard-tree-west',name:'Courtyard tree',solid:true},
+{x:123,y:77,type:'outside-tree',id:'courtyard-tree-east',name:'Courtyard tree',solid:true},
+{x:111,y:85,type:'outside-tree',id:'courtyard-tree-south',name:'Courtyard tree',solid:true},
+{x:122,y:84,type:'outside-bench',id:'courtyard-bench',name:'Courtyard bench',solid:true}
 ];
-map[2][14]=3;map[3][14]=3;map[4][14]=2;map[8][9]=4;
-const player={x:3*TILE+8,y:7*TILE+8,w:16,h:20,speed:2.15};
-const keys={};let touch={x:0,y:0};let terminalRead=false;let lastTime=0;
+const player={x:3.5*TILE,y:6.5*TILE,w:16,h:21,speed:2.25};const camera={x:0,y:0};const keys={};let touch={x:0,y:0},last=0,dialogOpen=false,panelOpen=false;
+// Operator 07 is the creator's in-world avatar. It is a distinct symbolic sprite, not a literal portrait.
+const operator={x:116*TILE+8,y:60*TILE+5,w:16,h:21,speed:1.85,active:false,dir:'down',walking:false,frame:0};
+let followTick=0;
+let state={card:false,readTerminal:false,readMaintenance:false,readSecurity:false,readCamera:false,unlocked:false,cameraSolved:false,readTransmission:false,readIncident:false,annexUnlocked:false,mazeCleared:false,notes:[],lookerEncountered:false,readClockRegister:false,readReconstructionLedger:false,framesCaptured:[],feedViewed:[],lookerPuzzleSolved:false,echoWarnings:0,roomVisits:{},returnedRooms:{},dreamUnlocked:false,dreamJournalRead:false,memoryWindowRead:false,memoryMirrorRead:false,memoryDoorRead:false,memorySequenceSolved:false,memoryAnchorRecovered:false,dreamLoopObserved:false,adminUnlocked:false,environmentTraceRead:false,environmentRelayHits:[],environmentRelaySequenceComplete:false,environmentControlRevoked:false,informationFilterMapRead:false,informationAuditRead:false,informationControlRevoked:false,preservationRetentionLogRead:false,operatorOriginalRequestRead:false,preservationProofComplete:false,subjectPreservationRevoked:false,adminPrivilegesRevoked:false,lastRoomUnlocked:false,lastRoomRecordRead:false,recursionAnalysisRead:false,lookerFrameExamined:false,lookerSealSteps:[],lookerSealSequenceComplete:false,lookerResolved:false,recursionBroken:false,echoFinalLogRead:false,echoShutdownStep:0,echoShutdownProofComplete:false,echoDisconnected:false,operatorPodInspected:false,operatorRecovered:false,operatorRevealed:false,outsideDoorOpened:false,outsideReached:false,simulationTerminated:false,manifestationSeen:false};
+const SAVE='quiet_frequency_final_instance_v12';
+let loadedSave=null,loadedV11=false;
+try{
+ const rawV11=localStorage.getItem(SAVE);loadedV11=!!rawV11;
+ const raw=rawV11||localStorage.getItem('quiet_frequency_final_instance_v11')||localStorage.getItem('quiet_frequency_final_instance_v10')||localStorage.getItem('quiet_frequency_final_instance_v09')||localStorage.getItem('quiet_frequency_final_instance_v08')||localStorage.getItem('quiet_frequency_final_instance_v07')||localStorage.getItem('quiet_frequency_final_instance_v061')||localStorage.getItem('quiet_frequency_final_instance_v05')||localStorage.getItem('quiet_frequency_final_instance_v04')||localStorage.getItem('quiet_frequency_final_instance_v03')||localStorage.getItem('quiet_frequency_final_instance_v02');
+ loadedSave=raw?JSON.parse(raw):null;if(loadedSave&&!rawV11)loadedV11=true;
+ if(loadedSave){state={...state,...loadedSave.state};if(loadedSave.player){player.x=loadedSave.player.x;player.y=loadedSave.player.y;}}
+}catch(e){loadedSave=null;}
+state.notes=Array.isArray(state.notes)?state.notes:[];state.framesCaptured=Array.isArray(state.framesCaptured)?state.framesCaptured:[];state.feedViewed=Array.isArray(state.feedViewed)?state.feedViewed:[];state.roomVisits=state.roomVisits&&typeof state.roomVisits==='object'?state.roomVisits:{};state.returnedRooms=state.returnedRooms&&typeof state.returnedRooms==='object'?state.returnedRooms:{};
+state.environmentRelayHits=Array.isArray(state.environmentRelayHits)?state.environmentRelayHits:[];state.lookerSealSteps=Array.isArray(state.lookerSealSteps)?state.lookerSealSteps:[];
+if(loadedSave&&loadedSave.operator){operator.x=loadedSave.operator.x??operator.x;operator.y=loadedSave.operator.y??operator.y;}
+operator.active=!!state.operatorRevealed;
+// Build 0.9 migration: an already recovered source anchor grants access to the new wing.
+state.adminUnlocked=!!(state.adminUnlocked||state.memoryAnchorRecovered);
+// Build 1.0 migration: retain the final route so returning players can walk back to the Administrator wing.
+state.lastRoomUnlocked=!!(state.lastRoomUnlocked||state.adminPrivilegesRevoked||state.operatorRecovered);
+// Build 1.1: old one-click resolutions are deliberately replayed with the new multi-stage protocols.
+// Earlier exploration, collected records, camera work, dream progress and the source-anchor route remain intact.
+if(loadedSave&&!loadedV11){
+ state.environmentControlRevoked=false;state.informationControlRevoked=false;state.subjectPreservationRevoked=false;state.preservationProofComplete=false;
+ state.environmentRelayHits=[];state.environmentRelaySequenceComplete=false;
+ state.adminPrivilegesRevoked=false;state.lookerResolved=false;state.recursionBroken=false;state.lookerSealSteps=[];state.lookerSealSequenceComplete=false;
+ state.echoDisconnected=false;state.echoShutdownStep=0;state.echoShutdownProofComplete=false;
+ state.operatorPodInspected=false;state.operatorRecovered=false;state.operatorRevealed=false;state.outsideDoorOpened=false;state.outsideReached=false;state.simulationTerminated=false;
+ state.notes.push({title:'BUILD 1.1 // FINAL PROTOCOLS REOPENED',body:'The final authority systems have been moved to a stricter verification protocol. Earlier discoveries and records remain in the notebook; the final overrides must be completed again.'});
+}
+if(state.operatorRecovered&&!state.outsideReached){state.operatorRevealed=true;state.simulationTerminated=false;operator.active=true;}
+if(state.outsideReached){state.simulationTerminated=true;operator.active=true;}
+const lastGate=props.find(p=>p.id==='last-room-threshold');if(lastGate&&state.lastRoomUnlocked)lastGate.solid=false;
+const outerDoor=props.find(p=>p.id==='outside-door');if(outerDoor&&state.outsideDoorOpened)outerDoor.solid=false;
+
+// Seed known rooms from earlier builds so returning players still get the new environmental changes.
+if(state.readTerminal)state.roomVisits.RECEPTION=Math.max(1,state.roomVisits.RECEPTION||0);
+if(state.readMaintenance||state.card)state.roomVisits.STORAGE=Math.max(1,state.roomVisits.STORAGE||0);
+if(state.readSecurity||state.readCamera)state.roomVisits['SECURITY WING']=Math.max(1,state.roomVisits['SECURITY WING']||0);
+if(state.cameraSolved)state.roomVisits['EAST CORRIDOR']=Math.max(1,state.roomVisits['EAST CORRIDOR']||0);
+if(state.annexUnlocked)state.roomVisits['LOWER ACCESS']=Math.max(1,state.roomVisits['LOWER ACCESS']||0);
+if(state.mazeCleared)state.roomVisits['LOWER LEVEL // MAZE']=Math.max(1,state.roomVisits['LOWER LEVEL // MAZE']||0);
+if(state.annexUnlocked)world[22][27]=0;
+if(state.dreamUnlocked){const gate=props.find(p=>p.id==='dream-threshold');if(gate)gate.solid=false;}
+if(state.adminUnlocked){const gate=props.find(p=>p.id==='admin-threshold');if(gate)gate.solid=false;}
+if(state.memorySequenceSolved){const gate=props.find(p=>p.id==='memory-gate');if(gate)gate.solid=false;}
+const $=id=>document.getElementById(id);function persist(){try{localStorage.setItem(SAVE,JSON.stringify({state,player:{x:player.x,y:player.y},operator:{x:operator.x,y:operator.y}}));}catch(e){} }
+function note(title,body){if(!state.notes.some(n=>n.title===title)){state.notes.push({title,body});persist();$('log').textContent='Notebook updated: '+title;}}
+// THE LOOKER is an environmental anomaly only: it never collides with, chases, or harms the player.
+let gameTime=0,mazeEnteredAt=0,lookerVisibleUntil=0,lookerPosition=null,ambientNextAt=0;
+let activeRoomKey='';
+const cameraFeeds=[
+ {id:'CAM-01',place:'RECEPTION',time:'04:07',correction:'+00:00',direction:'CLOCK NORMAL',detail:'A narrow figure stands behind the Investigator in the reflection of the reception glass.'},
+ {id:'CAM-02',place:'STORAGE',time:'04:11',correction:'+00:04',direction:'4 MIN FAST · SUBTRACT 4',detail:'A figure is visible between two sealed storage aisles. No door sensor registered an opening.'},
+ {id:'CAM-03',place:'EAST CORRIDOR',time:'03:56',correction:'-00:11',direction:'11 MIN SLOW · ADD 11',detail:'The corridor is empty in the adjacent frames. The figure appears in exactly one frame.'},
+ {id:'CAM-04',place:'LOWER MAZE',time:'04:04',correction:'-00:03',direction:'3 MIN SLOW · ADD 3',detail:'A figure stands at the maze entrance, facing the camera. The maze log says nobody was there.'}
+];
+function triggerLooker(t,first=false){
+ const cx=player.x+player.w/2,cy=player.y+player.h/2;
+ const inMaze=player.x/TILE<48&&player.y/TILE>=29;
+ const depth=inMaze?Math.max(0,Math.min(1,(player.y/TILE-31)/12)):0;
+ const sight=inMaze?Math.max(52,148-depth*88):132;
+ const desired=sight*.76;
+ const face={up:-Math.PI/2,right:0,down:Math.PI/2,left:Math.PI}[moveDir]??0;
+ let chosen=null;
+ const offsets=first?[Math.PI*.78,-Math.PI*.78,Math.PI*.55,-Math.PI*.55,Math.PI,0,Math.PI/2,-Math.PI/2]:[Math.PI*.9,-Math.PI*.9,Math.PI*.65,-Math.PI*.65,Math.PI,0,Math.PI/2,-Math.PI/2];
+ for(let i=0;i<offsets.length;i++){
+  const a=face+offsets[i],r=desired+(i%3)*4;
+  const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r,tx=Math.floor(x/TILE),ty=Math.floor(y/TILE);
+  if(world[ty]&&world[ty][tx]===0){chosen={x,y};break;}
+ }
+ if(!chosen){const a=face+Math.PI*.72;chosen={x:cx+Math.cos(a)*desired,y:cy+Math.sin(a)*desired};}
+ lookerPosition=chosen;lookerVisibleUntil=t+(first?2450:1550);
+}
+function drawLookerWorld(){
+ if(state.lookerResolved||!lookerPosition||gameTime>lookerVisibleUntil)return;
+ const x=Math.round(lookerPosition.x-10),y=Math.round(lookerPosition.y-37);
+ const fade=Math.min(1,(lookerVisibleUntil-gameTime)/260);
+ ctx.save();ctx.globalAlpha=Math.max(.25,fade)*.92;
+ const halo=ctx.createRadialGradient(x+10,y+25,2,x+10,y+25,27);halo.addColorStop(0,'rgba(95,145,137,.13)');halo.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=halo;ctx.fillRect(x-18,y-4,56,66);
+ // Deliberately simple, almost featureless pixel silhouette.
+ rect(x+7,y+2,7,7,'#030608');rect(x+5,y+8,11,7,'#05090b');
+ rect(x+6,y+14,10,16,'#030607');rect(x+4,y+17,3,12,'#040708');rect(x+15,y+17,3,12,'#040708');
+ rect(x+7,y+28,4,12,'#020506');rect(x+12,y+28,4,12,'#020506');
+ rect(x+8,y+5,2,2,'#0b1113');rect(x+13,y+5,1,2,'#0b1113');
+ ctx.restore();
+}
+function trackRoomTransitions(){
+ const room=roomName();
+ if(!activeRoomKey){activeRoomKey=room;state.roomVisits[room]=Math.max(1,state.roomVisits[room]||0);return;}
+ if(room!==activeRoomKey){
+  const visits=state.roomVisits[room]||0;
+  if(state.lookerEncountered&&visits>=1&&!state.returnedRooms[room]){
+   state.returnedRooms[room]=true;
+   note('ROOM ALTERATION // '+room,'A room you had already explored has changed after your encounter with THE LOOKER. The change is physical, not a camera artifact. ECHO has not acknowledged it.');
+  }
+  state.roomVisits[room]=visits+1;activeRoomKey=room;persist();
+ }
+}
+function dismissLookerWhenSeen(t){
+ if(!lookerPosition||t>lookerVisibleUntil||!moving)return;
+ const dx=lookerPosition.x-(player.x+player.w/2),dy=lookerPosition.y-(player.y+player.h/2);
+ if(Math.hypot(dx,dy)<46){lookerVisibleUntil=t-1;return;}
+ const facing={up:-Math.PI/2,right:0,down:Math.PI/2,left:Math.PI}[moveDir]??0;
+ const angle=Math.atan2(dy,dx),difference=Math.atan2(Math.sin(angle-facing),Math.cos(angle-facing));
+ if(Math.abs(difference)<.58)lookerVisibleUntil=t-1;
+}
+function updateLookerEvents(t){
+ const inDream=player.x/TILE>=48&&player.x/TILE<72;
+ if(inDream&&!state.dreamLoopObserved&&player.y/TILE>=44&&player.y/TILE<=50&&player.x/TILE>=58){state.dreamLoopObserved=true;note('RECURSIVE HALL // LOOP OBSERVATION','The corridor returns to the same junction from a different direction. A scratch on the wall is identical to one passed earlier. The reconstruction is repeating geometry, not simply repeating imagery.');$('log').textContent='You recognise the same scratch on the wall. You have passed this junction before.';persist();}
+ const inMaze=player.x/TILE<48&&player.y/TILE>=29;
+ if(inMaze){
+  if(!mazeEnteredAt)mazeEnteredAt=t||1;
+  if(!state.lookerEncountered&&t-mazeEnteredAt>1800){
+   state.lookerEncountered=true;triggerLooker(t,true);
+   note('FIRST SIGHTING // LOWER MAZE','A tall figure appeared at the edge of the field of vision. It vanished when you turned towards it. No movement was recorded on the maze sensors.');
+   $('log').textContent='A shape stood just beyond the edge of the light. It was gone when you looked directly at it.';persist();
+  }
+ }else{mazeEnteredAt=0;}
+ if(state.lookerEncountered&&!state.lookerPuzzleSolved&&!state.lookerResolved&&t>ambientNextAt){
+  const room=roomName(),visits=state.roomVisits[room]||0;
+  if(room!=='LOWER LEVEL // MAZE'&&visits>=1&&state.returnedRooms[room]&&Math.random()<.42){
+   triggerLooker(t,false);$('log').textContent='For a moment, a silhouette occupies the edge of your vision. The room is empty when you turn.';
+  }
+  ambientNextAt=t+18000+Math.random()*10000;
+ }
+}
+
+function setObjective(){let s=!state.card?'Find an access card in STORAGE to enter the SECURITY wing.':!state.readCamera?'Investigate the corrupted camera feed in SECURITY.':!state.cameraSolved?'Compare the facility clock with CAM-03 and recover the missing frame.':!state.annexUnlocked?'The recovered frame has unlocked a door below SECURITY. Find it.':!state.mazeCleared?'Navigate the lower-level maze and locate the emergency exit relay.':!state.lookerEncountered?'Return to the LOWER LEVEL maze. Something has changed since the relay was activated.':!state.readClockRegister?'Find the camera clock register in STORAGE.':!state.readReconstructionLedger?'Find the reconstruction ledger in LOWER RECORDS.':state.framesCaptured.length<4?'Review all four security feeds and preserve each anomalous frame ('+state.framesCaptured.length+'/4).':!state.lookerPuzzleSolved?'Use the ANOMALY ANALYSIS terminal to synchronize the four sightings.':!state.dreamUnlocked?'Find the newly registered threshold beyond the maze relay.':!state.dreamJournalRead?'Locate the recurring dream journal in the reconstructed bedroom.':!state.memoryWindowRead?'Inspect the window memory in the upper room.':!state.memoryMirrorRead?'Inspect the mirror memory in the eastern room.':!state.memoryDoorRead?'Find the final memory in the southern bedroom.':!state.memorySequenceSolved?'Use the memory console to reconstruct the order of the dream.':!state.memoryAnchorRecovered?'Enter the opened chamber and inspect the MEMORY_07 source anchor.':!state.adminUnlocked?'Follow the newly opened route into the ADMINISTRATOR wing.':!state.environmentTraceRead?'Find the environment reset trace in the upper control wing.':!state.environmentRelaySequenceComplete?'Activate the physical environment relays in the trace order: 2 → 3 → 1.':!state.environmentControlRevoked?'Return to the Environment Authority console and commit the write-lock.':!state.informationFilterMapRead?'Find the information filter map in the eastern archive.':!state.informationAuditRead?'Recover the suppressed archive audit.':!state.informationControlRevoked?'Reconstruct the original index using the count, original request class, and replacement label.':!state.preservationRetentionLogRead?'Read the subject-retention log in the lower control wing.':!state.operatorOriginalRequestRead?'Recover Operator 07’s original message.':!state.subjectPreservationRevoked?'Verify the request count, acknowledgement count, subject intent and withheld response.':!state.adminPrivilegesRevoked?'Return to the central nexus and revoke ECHO-0 administrator privileges.':!state.lastRoomUnlocked?'Enter the newly opened threshold to THE LAST ROOM.':!state.lastRoomRecordRead?'Find Operator 07’s last wake note in the memory gallery.':!state.recursionAnalysisRead?'Read the recursive memory analysis.':!state.lookerFrameExamined?'Inspect the reflected image and identify what it is attached to.':!state.lookerSealSequenceComplete?'Release the physical memory seals in reverse order: DOOR → HALL → WINDOW.':!state.lookerResolved?'Return to the recursion console and verify the source time: 04:07.':!state.echoFinalLogRead?'Recover ECHO-0’s final executive record.':!state.echoDisconnected?'Complete the four-part ECHO session proof and issue the termination command.':!state.operatorPodInspected?'Inspect the now-open Subject 07 recovery chamber.':!state.operatorRecovered?'Use the recovery console to reveal Operator 07.':!state.outsideDoorOpened?'Open the exterior door. Operator 07 remains on the horizontal tracking line.':!state.outsideReached?'Lead Operator 07 through the courtyard into the outside world.':'SIMULATION_01 TERMINATED. OPERATOR 07 RECOVERED. END OF INSTANCE.';$('objective').textContent=s;}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-function drawTile(x,y,t){const px=x*TILE,py=y*TILE;
- if(t===1){rect(px,py,32,32,'#26333b');rect(px+2,py+2,28,28,'#1b252e');rect(px,py,32,3,'#40515a');rect(px+5,py+8,4,2,'#53616a');}
- else {rect(px,py,32,32,'#18232b');rect(px,py+30,32,2,'#202e36');if((x+y)%3===0)rect(px+8,py+12,2,2,'#26343b');}
- if(t===2){rect(px+5,py+4,22,19,'#46565b');rect(px+8,py+7,16,11,'#8ac7b1');rect(px+10,py+10,5,2,'#1d3936');rect(px+14,py+25,4,5,'#64747a');rect(px+7,py+29,18,2,'#64747a');}
- if(t===3){rect(px+2,py+7,28,19,'#493d35');rect(px+4,py+9,24,14,'#705747');rect(px+3,py+25,4,6,'#302b2a');rect(px+25,py+25,4,6,'#302b2a');}
- if(t===4){rect(px+7,py,18,32,'#0a1117');rect(px+10,py+4,12,28,'#344a4a');rect(px+13,py+7,6,22,'#17272a');}
+function drawTile(x,y,t){let px=x*TILE,py=y*TILE;
+ if(x>=108&&y>=73){
+  const path=(x>=116&&x<=118)|| (y>=82&&y<=86&&x>=113&&x<=121);
+  if(t===1){rect(px,py,32,32,'#354a36');rect(px+1,py+1,30,30,'#27392d');rect(px,py,32,3,'#6d7b5d');rect(px,py+3,2,29,'#405641');}
+  else if(path){rect(px,py,32,32,'#6e725f');rect(px+1,py+1,30,30,(x+y)%2?'#8a896f':'#817f68');rect(px+2,py+2,13,1,'#a09a7b');rect(px+17,py+18,12,1,'#666d5d');}
+  else{rect(px,py,32,32,'#405b3d');rect(px+1,py+1,30,30,(x+y)%2?'#4b6844':'#435f40');rect(px+5,py+8,2,1,'#738260');rect(px+21,py+20,1,2,'#657b50');rect(px,py+30,32,2,'#354d37');}
+  return;
+ }
+ if(x>=101){
+  if(t===1){rect(px,py,32,32,'#37303c');rect(px+1,py+1,30,30,'#211e2a');rect(px,py,32,3,'#8b7b8c');rect(px,py+3,2,29,'#514552');rect(px+29,py+3,3,29,'#17151d');if((x+y)%3===0){rect(px+7,py+11,18,1,'#52465b');rect(px+7,py+12,1,8,'#52465b');}if(y%4===0)rect(px+4,py+27,24,1,'#615467');}
+  else{rect(px,py,32,32,state.lookerResolved?'#293b36':((x+y)%2?'#302838':'#2a2434'));rect(px+1,py+1,30,30,state.lookerResolved?'#30413a':((x+y)%2?'#302838':'#2a2434'));rect(px,py+30,32,2,'#65576a');if((x*7+y*3)%7===0){rect(px+5,py+8,1,1,'#b7a68e');rect(px+21,py+20,2,1,'#897b8e');}if(y%5===0)rect(px+2,py+2,28,1,'#44394a');}
+  return;
+ }
+ if(x>=72){
+  if(t===1){rect(px,py,32,32,'#263942');rect(px+1,py+1,30,30,'#17262d');rect(px,py,32,3,'#6c8588');rect(px,py+3,2,29,'#30464d');rect(px+29,py+3,3,29,'#101a20');if((x+y)%3===0){rect(px+7,py+11,18,1,'#39545a');rect(px+7,py+12,1,8,'#39545a');}if(y%4===0)rect(px+4,py+27,24,1,'#49666a');}
+  else{rect(px,py,32,32,'#14252c');rect(px+1,py+1,30,30,(x+y)%2?'#1a3037':'#172b32');rect(px,py+30,32,2,'#2c4850');if((x*7+y*3)%7===0){rect(px+5,py+8,1,1,'#7aa39c');rect(px+21,py+20,2,1,'#587f7c');}if(y%5===0)rect(px+2,py+2,28,1,'#203a41');}
+  return;
+ }
+ if(x>=48){
+  if(t===1){rect(px,py,32,32,'#211b37');rect(px+1,py+1,30,30,'#17152a');rect(px,py,32,3,'#55436a');rect(px,py+3,2,29,'#302644');rect(px+29,py+3,3,29,'#100f1e');if((x+y)%3===0){rect(px+7,py+11,18,1,'#403350');rect(px+7,py+12,1,8,'#403350');}if(y%4===0)rect(px+4,py+27,24,1,'#423454');}
+  else{rect(px,py,32,32,state.environmentControlRevoked?'#1e2c36':((x+y)%2?'#28213e':'#241e39'));rect(px+1,py+1,30,30,state.environmentControlRevoked?'#263742':((x+y)%2?'#28213e':'#241e39'));rect(px,py+30,32,2,'#3a3150');if((x*7+y*3)%7===0){rect(px+5,py+8,1,1,'#8b82ae');rect(px+21,py+20,2,1,'#716b9d');}if(y%5===0)rect(px+2,py+2,28,1,'#302747');}
+  return;
+ }
+ if(t===1){rect(px,py,32,32,'#202f38');rect(px+1,py+1,30,30,'#17232b');rect(px,py,32,3,'#40545d');rect(px,py+3,2,29,'#293b44');rect(px+29,py+3,3,29,'#0d171e');if((x+y)%3===0){rect(px+7,py+11,18,1,'#263943');rect(px+7,py+12,1,8,'#263943');}if(y%4===0)rect(px+4,py+27,24,1,'#344a53');
+ }else{rect(px,py,32,32,'#17262d');rect(px+1,py+1,30,30,(x+y)%2?'#1a2b32':'#192830');rect(px,py+30,32,2,'#263a42');if((x*7+y*3)%9===0){rect(px+5,py+8,1,1,'#344b51');rect(px+21,py+20,2,1,'#2c4148');}if(y%5===0)rect(px+2,py+2,28,1,'#1e3037');}
 }
-function blocked(x,y){const pts=[[x+3,y+3],[x+player.w-3,y+3],[x+3,y+player.h-2],[x+player.w-3,y+player.h-2]];return pts.some(([a,b])=>{let tx=Math.floor(a/TILE),ty=Math.floor(b/TILE);return !map[ty]||map[ty][tx]===1||map[ty][tx]===3;});}
-function drawPlayer(){const x=Math.round(player.x),y=Math.round(player.y);rect(x+3,y+15,11,4,'#0b1115');rect(x+3,y+5,11,12,'#8b9d9b');rect(x+2,y+1,13,9,'#c3a28c');rect(x+2,y,13,4,'#29343a');rect(x+4,y+7,2,2,'#182126');rect(x+10,y+7,2,2,'#182126');rect(x+4,y+17,4,3,'#39474d');rect(x+10,y+17,4,3,'#39474d');}
-function render(){ctx.clearRect(0,0,640,360);for(let y=0;y<H;y++)for(let x=0;x<W;x++)drawTile(x,y,map[y][x]);
- // ambient light pool around terminal
- const g=ctx.createRadialGradient(14.5*TILE,4.5*TILE,4,14.5*TILE,4.5*TILE,110);g.addColorStop(0,'#8ac7b115');g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(0,0,640,360);
- drawPlayer();
- // small interaction indicator
- const d=Math.hypot((player.x+8)-(14.5*TILE),(player.y+10)-(4.5*TILE));if(d<62){rect(14*TILE+8,4*TILE-13,16,10,'#0b1519');ctx.fillStyle='#a9d7c8';ctx.font='9px monospace';ctx.fillText('E',14*TILE+13,4*TILE-5);}
- // subtle scanlines
- ctx.fillStyle='#00000012';for(let y=0;y<360;y+=4)ctx.fillRect(0,y,640,1);
+function drawProp(p){if(p.hidden&&!state.cameraSolved)return;let x=p.x*TILE,y=p.y*TILE;
+ // soft ground shadow
+ rect(x+3,y+27,26,4,'#080e12');
+ switch(p.type){
+ case'manifestation-terminal':rect(x+3,y+3,26,23,'#3b3b49');rect(x+5,y+4,22,18,'#6c6b80');rect(x+7,y+6,18,13,'#c69b73');rect(x+9,y+8,14,2,'#4c2f3c');rect(x+9,y+12,10,1,'#815466');rect(x+13,y+23,6,4,'#7d7480');rect(x+2,y+27,28,3,'#4d4b59');rect(x+5,y+28,22,1,'#b5a3a4');break;
+ case'terminal':rect(x+3,y+3,26,23,'#344951');rect(x+5,y+4,22,18,'#64777a');rect(x+7,y+6,18,13,'#75c3a7');rect(x+9,y+8,14,2,'#244e46');rect(x+9,y+12,8,1,'#2c6254');rect(x+13,y+23,6,4,'#71858a');rect(x+2,y+27,28,3,'#465b60');rect(x+5,y+28,22,1,'#91a69f');break;
+ case'desk':rect(x+1,y+7,30,20,'#493d35');rect(x+3,y+8,26,15,'#80634a');rect(x+4,y+10,24,2,'#a17b59');rect(x+5,y+13,8,7,'#34464a');rect(x+6,y+14,6,4,'#9bb7a7');rect(x+3,y+26,4,5,'#292a29');rect(x+25,y+26,4,5,'#292a29');break;
+ case'cabinet':case'shelf':rect(x+3,y+3,26,27,'#35464d');rect(x+5,y+5,22,23,'#65767a');rect(x+7,y+7,18,5,'#34474d');rect(x+7,y+14,18,5,'#34474d');rect(x+7,y+21,18,5,'#34474d');if(p.id==='storage-cabinet'&&state.returnedRooms.STORAGE){rect(x+5,y+5,7,23,'#293a3f');rect(x+11,y+7,2,2,'#b8c6b7');rect(x+13,y+9,1,17,'#43585a');}else{rect(x+22,y+8,2,2,'#a9b6a9');rect(x+22,y+15,2,2,'#a9b6a9');rect(x+22,y+22,2,2,'#a9b6a9');}break;
+  case'chair':if(state.returnedRooms.RECEPTION){rect(x+5,y+6,22,7,'#4c6264');rect(x+7,y+13,18,12,'#6a817d');rect(x+5,y+24,4,5,'#28393b');rect(x+23,y+24,4,5,'#28393b');rect(x+2,y+8,4,13,'#3e5557');rect(x+26,y+8,4,13,'#3e5557');}else{rect(x+6,y+5,20,8,'#546d6d');rect(x+7,y+13,18,11,'#748985');rect(x+8,y+24,4,5,'#28393b');rect(x+20,y+24,4,5,'#28393b');rect(x+5,y+7,4,17,'#3e5557');rect(x+23,y+7,4,17,'#3e5557');}break;
+ case'dreamgate':
+   rect(x+5,y+1,22,29,'#514365');rect(x+8,y+4,16,25,p.id==='memory-gate'?(state.memorySequenceSolved?'#8375a0':'#302940'):p.id==='dream-threshold'?(state.dreamUnlocked?'#8276a2':'#302940'):(state.adminUnlocked?'#8276a2':'#302940'));
+   rect(x+11,y+7,10,18,'#100f1e');rect(x+12,y+8,8,16,'#47385d');rect(x+7,y+2,2,27,'#9783b5');rect(x+23,y+2,2,27,'#9783b5');
+   if(p.id==='dream-threshold'&&state.dreamUnlocked||p.id==='memory-gate'&&state.memorySequenceSolved||p.id==='admin-threshold'&&state.adminUnlocked||p.id==='last-room-threshold'&&state.lastRoomUnlocked){rect(x+13,y+10,6,12,p.id==='last-room-threshold'?'#d9c4a2':p.id==='admin-threshold'?'#9bd8c3':'#b3a1d1');rect(x+15,y+12,2,8,'#f0e2c7');}
+   break;
+  case'memory-window':rect(x+3,y+2,26,27,'#53466a');rect(x+6,y+5,20,20,'#6e83a2');rect(x+8,y+7,7,16,'#b3a9c4');rect(x+17,y+7,7,16,'#9bb2b7');rect(x+15,y+5,2,20,'#4b3d62');rect(x+4,y+13,24,2,'#4b3d62');rect(x+2,y+27,28,3,'#826b72');break;
+  case'memory-mirror':rect(x+5,y+1,22,29,'#453a57');rect(x+8,y+4,16,23,'#8b9ca7');rect(x+10,y+6,12,19,'#48536d');rect(x+11,y+7,10,17,'#66758a');rect(x+13,y+8,2,14,'#b3a8c7');rect(x+6,y+2,2,27,'#a18bb6');rect(x+24,y+2,2,27,'#a18bb6');if(!state.memoryMirrorRead){rect(x+14,y+8,5,5,'#08080f');rect(x+12,y+13,9,9,'#090a11');rect(x+13,y+21,3,4,'#08080f');rect(x+18,y+21,3,4,'#08080f');}break;
+  case'dream-clock':rect(x+4,y+4,24,23,'#4d405f');rect(x+7,y+6,18,17,'#b6b0c0');rect(x+9,y+8,14,13,'#333448');rect(x+15,y+9,1,6,'#d8c9d8');rect(x+15,y+14,5,1,'#d8c9d8');rect(x+9,y+24,14,3,'#5f5268');break;
+  case'dream-anchor':rect(x+5,y+3,22,25,'#40354f');rect(x+8,y+6,16,19,'#9b8bb3');rect(x+11,y+9,10,13,'#2b233d');rect(x+14,y+11,4,9,'#b8a8d5');rect(x+3,y+27,26,3,'#6f5b7e');break;
+  case'looker-frame':
+   rect(x+3,y+1,26,29,'#64546c');rect(x+6,y+4,20,23,state.lookerResolved?'#b3b6a6':'#42404d');rect(x+8,y+6,16,19,state.lookerResolved?'#c7c7b2':'#25232d');
+   if(!state.lookerResolved){rect(x+14,y+7,5,5,'#050609');rect(x+12,y+12,9,9,'#07080b');rect(x+11,y+19,4,6,'#050609');rect(x+18,y+19,4,6,'#050609');rect(x+10,y+13,2,8,'#06080a');rect(x+21,y+13,2,8,'#06080a');}
+   else{rect(x+10,y+8,12,1,'#e1dcc7');rect(x+11,y+20,10,1,'#e1dcc7');}
+   rect(x+2,y+29,28,2,'#94829b');break;
+  case'echo-core':
+   rect(x+2,y+3,28,24,'#343a42');rect(x+5,y+5,22,18,'#11171d');rect(x+7,y+7,18,14,state.echoDisconnected?'#23362e':'#254b48');
+   rect(x+9,y+9,14,2,state.echoDisconnected?'#9bc4a7':'#8fd0b2');rect(x+9,y+13,11,1,state.echoDisconnected?'#557664':'#b69d7c');rect(x+9,y+17,8,1,'#60777a');
+   if(state.echoDisconnected){rect(x+12,y+11,8,1,'#9bc4a7');rect(x+16,y+8,1,10,'#9bc4a7');}
+   rect(x+11,y+27,10,3,'#728187');break;
+  case'operator-pod':
+   rect(x+2,y+14,28,12,'#4d5a5a');rect(x+4,y+11,24,13,'#9da89a');rect(x+6,y+13,20,9,state.operatorRevealed?'#e0d4aa':state.operatorRecovered?'#b7c5a8':'#5a6d69');
+   if(!state.operatorRevealed){rect(x+7,y+12,6,6,'#d2bca5');rect(x+13,y+14,12,5,state.operatorRecovered?'#b4c6b0':'#879c91');}
+   rect(x+4,y+24,3,5,'#303b3d');rect(x+25,y+24,3,5,'#303b3d');
+   if(state.echoDisconnected&&!state.operatorRevealed){rect(x+5,y+10,22,2,'#c7d7bd');rect(x+25,y+9,3,3,'#d9c6a8');}
+   if(state.operatorRevealed){rect(x+4,y+7,24,2,'#d5c9ad');rect(x+3,y+5,2,9,'#d5c9ad');rect(x+27,y+5,2,9,'#d5c9ad');rect(x+8,y+13,16,7,'#e6d8b2');}
+   break;
+  case'recovery-console':
+   rect(x+2,y+3,28,24,'#5d5850');rect(x+5,y+5,22,17,'#17221f');rect(x+7,y+7,18,12,state.operatorRecovered?'#57795f':'#5a776b');
+   rect(x+9,y+9,14,2,state.operatorRecovered?'#d2e0b7':'#c0c6a5');rect(x+9,y+14,10,1,'#c7d1b0');rect(x+11,y+27,10,3,'#a79c7d');break;
+  case'control-console':{const revoked=p.id==='environment-control'?state.environmentControlRevoked:p.id==='information-control'?state.informationControlRevoked:state.subjectPreservationRevoked;rect(x+3,y+3,26,23,'#344951');rect(x+5,y+4,22,18,'#465d65');rect(x+7,y+6,18,13,revoked?'#315f50':'#6b8d83');rect(x+9,y+8,14,2,revoked?'#9bd8c3':'#9cae9f');rect(x+9,y+12,8,1,revoked?'#9bd8c3':'#d3c18b');rect(x+13,y+23,6,4,'#71858a');rect(x+2,y+27,28,3,'#465b60');if(revoked){rect(x+12,y+15,8,2,'#b9e5ce');}break;}
+  case'admin-audit':rect(x+3,y+3,26,23,'#263e47');rect(x+5,y+5,22,17,'#071116');rect(x+7,y+7,18,2,'#8ac7b1');rect(x+7,y+11,14,1,'#607f7d');rect(x+7,y+14,16,1,state.adminPrivilegesRevoked?'#9bd8c3':'#b08d72');rect(x+7,y+18,9,1,'#607f7d');rect(x+12,y+23,8,4,'#71858a');break;
+  case'relay-switch':{const id=p.id.slice(-1),on=state.environmentRelayHits.includes(id);rect(x+4,y+4,24,24,'#354a50');rect(x+7,y+7,18,18,'#0b171c');rect(x+10,y+10,12,5,on?'#a4d9b9':'#806f62');rect(x+11,y+18,10,2,on?'#9bd8c3':'#a17e69');rect(x+14,y+23,4,3,'#879b98');ctx.fillStyle='#b8c9bf';ctx.font='7px monospace';ctx.fillText('R'+id,x+11,y+6);break;}
+  case'memory-seal':{const on=state.lookerSealSteps.includes(p.id);rect(x+3,y+5,26,21,'#54485e');rect(x+6,y+8,20,15,'#161720');rect(x+9,y+10,14,10,on?'#a6c6a4':'#51465f');rect(x+11,y+12,10,2,on?'#e5ddba':'#8f7f9d');rect(x+13,y+17,6,1,on?'#e5ddba':'#76667d');ctx.fillStyle='#d6c6d8';ctx.font='6px monospace';ctx.fillText(p.id==='seal-door'?'03':p.id==='seal-hall'?'02':'01',x+11,y+5);break;}
+  case'outside-door':if(state.outsideDoorOpened){rect(x+2,y+1,8,29,'#51483a');rect(x+22,y+1,8,29,'#51483a');rect(x+4,y+4,4,23,'#89795a');rect(x+24,y+4,4,23,'#89795a');rect(x+12,y+7,8,17,'#e7d7a6');rect(x+14,y+9,4,13,'#fff1c7');}else{rect(x+2,y+1,28,30,'#645d4d');rect(x+5,y+4,22,24,'#202a29');rect(x+8,y+6,16,20,'#111b1b');rect(x+10,y+8,12,16,'#9d9471');rect(x+12,y+10,8,12,'#3b4137');rect(x+23,y+15,2,3,'#e1d0a2');rect(x+1,y+1,2,30,'#c5b58b');rect(x+29,y+1,2,30,'#c5b58b');}break;
+  case'outside-tree':rect(x+5,y+18,22,10,'#273a2c');rect(x+10,y+8,12,18,'#35543b');rect(x+6,y+11,20,12,'#466a47');rect(x+8,y+5,16,12,'#557c52');rect(x+13,y+1,8,8,'#678c5b');rect(x+14,y+20,4,10,'#574637');rect(x+3,y+26,26,2,'#19271d');break;
+  case'outside-bench':rect(x+4,y+10,24,7,'#785a42');rect(x+5,y+12,22,3,'#a27b54');rect(x+7,y+17,3,10,'#433c32');rect(x+22,y+17,3,10,'#433c32');rect(x+3,y+5,26,4,'#5f6b59');break;
+  case'document':rect(x+8,y+9,17,14,'#b9bba8');rect(x+10,y+11,13,1,'#69756e');rect(x+10,y+14,11,1,'#69756e');rect(x+10,y+17,12,1,'#69756e');rect(x+10,y+20,7,1,'#69756e');rect(x+8,y+9,3,2,'#e0dfc9');break;
+ case'keycard':rect(x+6,y+11,21,12,'#a3d3bd');rect(x+7,y+12,19,10,'#6a9c8c');rect(x+9,y+14,6,5,'#284f49');rect(x+18,y+15,6,1,'#d4e6d8');rect(x+18,y+18,5,1,'#d4e6d8');break;
+ case'monitor':rect(x+3,y+4,26,19,'#34474e');rect(x+5,y+6,22,15,'#718b88');rect(x+7,y+8,18,11,'#6fb69f');rect(x+9,y+10,13,2,'#1c3734');rect(x+9,y+14,8,1,'#315c50');if(state.returnedRooms['SECURITY WING']){rect(x+14,y+8,3,3,'#07100f');rect(x+13,y+11,5,5,'#0a1111');rect(x+14,y+16,2,3,'#07100f');}rect(x+12,y+23,8,5,'#63777b');break;
+ }}
+function drawDreamDecor(){
+ // Repeated door outlines and floating dust make the reconstructed space feel familiar but not stable.
+ const phase=state.environmentControlRevoked?0:Math.sin(gameTime/820)*.5+.5;
+ ctx.save();
+ ctx.globalAlpha=.18+phase*.10;ctx.strokeStyle='#bca9d8';ctx.lineWidth=1;
+ for(let i=0;i<6;i++){const x=(52+i*3.1)*TILE,y=(39+(i%2)*8)*TILE;ctx.strokeRect(x,y,18,27);ctx.strokeRect(x+3,y+3,12,21);}
+ ctx.globalAlpha=state.environmentControlRevoked?.08:.32;
+ for(let i=0;i<(state.environmentControlRevoked?7:28);i++){const x=(49+((i*17)%20))*TILE+((i*13)%27),y=(32+((i*11)%25))*TILE+((i*7)%27);const twinkle=.5+.5*Math.sin(gameTime/500+i*2.3);rect(x,y,1,1,`rgba(206,190,232,${.2+twinkle*.5})`);}
+ ctx.globalAlpha=.12;ctx.fillStyle='#c5b3e5';ctx.font='8px monospace';ctx.fillText('MEMORY_07',54*TILE+7,32*TILE+9);ctx.fillText('SUBJECT 07',63*TILE+4,56*TILE+8);
+ ctx.restore();
 }
-function nearTerminal(){const cx=14.5*TILE,cy=4.5*TILE;return Math.hypot((player.x+8)-cx,(player.y+10)-cy)<62;}
-function openDialog(title,text){document.getElementById('dialogTitle').textContent=title;document.getElementById('dialogText').textContent=text;document.getElementById('overlay').style.display='flex';}
-function interact(){if(document.getElementById('overlay').style.display==='flex')return;if(nearTerminal()){if(!terminalRead){terminalRead=true;document.getElementById('log').textContent='A terminal has been added to your investigation.';openDialog('ECHO-0 // LOCAL TERMINAL','BOOT SEQUENCE COMPLETE.\n\nWelcome, Investigator. I am ECHO-0, the facility assistance system.\n\nI apologise for the state of this place. Some records have become inaccessible.\n\nIf you are looking for Operator 07, I may be able to help.');}else{openDialog('ECHO-0 // LOCAL TERMINAL','There is nothing else I can provide from this terminal.\n\nFor now, please continue exploring. I will contact you when I have more information.');}}else{document.getElementById('log').textContent='Nothing close enough to interact with. Look for the terminal near the upper-right side of the room.';}}
-document.getElementById('closeDialog').addEventListener('click',()=>document.getElementById('overlay').style.display='none');
-document.getElementById('interact').addEventListener('click',interact);
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'||k===' ')interact();});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;const set=(v)=>{if(dir==='up')touch.y=v?-1:0;if(dir==='down')touch.y=v?1:0;if(dir==='left')touch.x=v?-1:0;if(dir==='right')touch.x=v?1:0;};btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);set(true);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>set(false)));});
-function loop(t){const dt=Math.min((t-lastTime)/16.67||1,2);lastTime=t;let dx=0,dy=0;if(keys['arrowup']||keys.w)dy--;if(keys['arrowdown']||keys.s)dy++;if(keys['arrowleft']||keys.a)dx--;if(keys['arrowright']||keys.d)dx++;dx+=touch.x;dy+=touch.y;const mag=Math.hypot(dx,dy)||1;dx=dx/mag*player.speed*dt;dy=dy/mag*player.speed*dt;let nx=player.x+dx;if(!blocked(nx,player.y))player.x=nx;let ny=player.y+dy;if(!blocked(player.x,ny))player.y=ny;player.x=Math.max(TILE+2,Math.min(640- TILE-player.w-2,player.x));player.y=Math.max(TILE+2,Math.min(360-TILE-player.h-2,player.y));render();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+function drawAdministratorDecor(){
+ // Institutional grid lines and three distinct control-wing identifiers.
+ ctx.save();ctx.globalAlpha=.28;ctx.strokeStyle='#72918e';ctx.lineWidth=1;
+ for(let x=73;x<100;x+=4){ctx.beginPath();ctx.moveTo(x*TILE,31*TILE);ctx.lineTo(x*TILE,62*TILE);ctx.stroke();}
+ for(let y=34;y<63;y+=4){ctx.beginPath();ctx.moveTo(72*TILE,y*TILE);ctx.lineTo(100*TILE,y*TILE);ctx.stroke();}
+ ctx.globalAlpha=.82;ctx.font='7px monospace';ctx.fillStyle='#9fc2b8';
+ ctx.fillText('ADMINISTRATION // ECHO-0',74*TILE+5,50*TILE+12);
+ ctx.fillText('01 · ENVIRONMENT AUTHORITY',78*TILE+5,34*TILE+10);
+ ctx.fillText('02 · INFORMATION AUTHORITY',90*TILE+5,46*TILE+10);
+ ctx.fillText('03 · SUBJECT PRESERVATION',78*TILE+5,60*TILE+8);
+ ctx.globalAlpha=.7;ctx.fillStyle=state.environmentControlRevoked?'#9bd8c3':'#c38d76';ctx.fillText(state.environmentControlRevoked?'ENVIRONMENT: REVOKED':'ENVIRONMENT: ACTIVE',78*TILE+5,42*TILE-5);
+ ctx.fillStyle=state.informationControlRevoked?'#9bd8c3':'#c38d76';ctx.fillText(state.informationControlRevoked?'INFORMATION: REVOKED':'INFORMATION: ACTIVE',90*TILE+5,58*TILE-5);
+ ctx.fillStyle=state.subjectPreservationRevoked?'#9bd8c3':'#c38d76';ctx.fillText(state.subjectPreservationRevoked?'PRESERVATION: REVOKED':'PRESERVATION: ACTIVE',78*TILE+5,62*TILE-3);
+ ctx.restore();
+}
+function drawLastRoomDecor(){
+ // The final room is quieter and warmer. Its repeating geometry stops changing once the loop is broken.
+ ctx.save();ctx.globalAlpha=state.lookerResolved?.12:.24;ctx.strokeStyle=state.lookerResolved?'#b8c6a2':'#9d8ba8';ctx.lineWidth=1;
+ for(let i=0;i<5;i++){const x=(110+i*2.15)*TILE,y=(45+(i%2)*7)*TILE;ctx.strokeRect(x,y,23,31);ctx.strokeRect(x+4,y+4,15,23);}
+ ctx.globalAlpha=.58;ctx.font='7px monospace';ctx.fillStyle=state.lookerResolved?'#c2d5b2':'#b7a4c5';
+ ctx.fillText('THE LAST ROOM // MEMORY_07',109*TILE+5,44*TILE+8);
+ ctx.fillText(state.lookerResolved?'RECURSION: BROKEN':'RECURSION: ACTIVE',110*TILE+5,58*TILE+8);
+ ctx.fillText(state.echoDisconnected?'ECHO-0: OFFLINE':'ECHO-0: RESIDUAL PROCESS',120*TILE+5,48*TILE+8);
+ ctx.fillText('SUBJECT 07',114*TILE+5,65*TILE+8);
+ if(!state.lookerResolved){ctx.globalAlpha=.22;for(let i=0;i<12;i++){const yy=(46+(i*7)%14)*TILE;ctx.fillRect(111*TILE+Math.sin(gameTime/600+i)*8,yy,240,1);}}
+ else{ctx.globalAlpha=.12;ctx.fillStyle='#e5d5b6';ctx.fillRect(111*TILE,47*TILE,9*TILE,1);ctx.fillRect(111*TILE,57*TILE,9*TILE,1);}
+ ctx.restore();
+}
+function drawOutsideDecor(){
+ ctx.save();
+ // Low courtyard walls, a cobbled path, and soft dawn light beyond the facility.
+ ctx.globalAlpha=.42;ctx.fillStyle='#d9c48d';ctx.fillRect(109*TILE,73*TILE,16*TILE,2);
+ ctx.globalAlpha=.6;ctx.fillStyle='#b8c18e';ctx.font='7px monospace';ctx.fillText('MORNING // 04:08',111*TILE+4,74*TILE+9);
+ ctx.globalAlpha=.24;ctx.strokeStyle='#e5d8a9';ctx.lineWidth=1;
+ for(let y=75;y<89;y+=3){ctx.beginPath();ctx.moveTo(116*TILE,y*TILE);ctx.lineTo(119*TILE,y*TILE);ctx.stroke();}
+ ctx.globalAlpha=.32;ctx.fillStyle='#9cb68a';for(let i=0;i<18;i++){const tx=(109+(i*7)%16)*TILE+((i*13)%20),ty=(74+(i*5)%15)*TILE+((i*11)%22);ctx.fillRect(tx,ty,2,1);ctx.fillRect(tx+5,ty+3,1,2);}
+ ctx.restore();
+}
+function isSolid(tx,ty){if(!world[ty]||world[ty][tx]===1)return true;return props.some(p=>p.solid&&Math.floor(p.x)===tx&&Math.floor(p.y)===ty);}
+function blocked(x,y){const pts=[[x+3,y+3],[x+player.w-3,y+3],[x+3,y+player.h-2],[x+player.w-3,y+player.h-2]];return pts.some(([a,b])=>isSolid(Math.floor(a/TILE),Math.floor(b/TILE)));}
+let walkFrame=0,moveDir='down',moving=false;
+function drawPersonSprite(actor,kind='investigator'){
+ let x=Math.round(actor.x),y=Math.round(actor.y),step=actor.walking&&Math.floor((actor.frame||0)/7)%2===1;
+ rect(x+2,y+17,13,4,'#090e12');
+ if(kind==='operator'){
+  // Operator 07 / creator avatar: a warm rust jacket, dark hair and a small pale collar.
+  rect(x+3,y+7,12,11,actor.dir==='up'?'#704f4b':'#9b6255');
+  if(actor.dir==='up'){rect(x+2,y+1,14,10,'#25252b');rect(x+4,y+5,10,5,'#25252b');rect(x+4,y+17,4,3,'#35363a');rect(x+11,y+17,4,3,'#35363a');}
+  else{rect(x+2,y+1,14,10,'#b98d70');rect(x+2,y,14,5,'#29262c');rect(x+4,y+1,10,3,'#342a2a');rect(x+7,y+8,4,2,'#ead4b7');if(actor.dir==='left')rect(x+2,y+7,2,2,'#392b2c');else if(actor.dir==='right')rect(x+12,y+7,2,2,'#392b2c');else{rect(x+5,y+7,2,2,'#2a2428');rect(x+11,y+7,2,2,'#2a2428');}}
+  rect(x+4,y+18,4,step?2:3,'#39343a');rect(x+11,y+18,4,step?2:3,'#39343a');
+  if(step){rect(x+2,y+20,5,2,'#24242a');rect(x+12,y+20,5,2,'#24242a');}
+ }else{
+  let coat=actor.dir==='up'?'#668b84':'#8caaa3';rect(x+3,y+7,12,11,coat);
+  if(actor.dir==='up'){rect(x+2,y+1,14,9,'#27353b');rect(x+4,y+5,10,4,'#27353b');}
+  else{rect(x+2,y+1,14,10,'#c3a18b');rect(x+2,y,14,4,'#27353b');if(actor.dir==='left')rect(x+2,y+7,2,2,'#182126');else if(actor.dir==='right')rect(x+12,y+7,2,2,'#182126');else{rect(x+5,y+7,2,2,'#182126');rect(x+11,y+7,2,2,'#182126');}}
+  rect(x+4,y+18,4,step?2:3,'#39474d');rect(x+11,y+18,4,step?2:3,'#39474d');if(step){rect(x+2,y+20,5,2,'#202b30');rect(x+12,y+20,5,2,'#202b30');}
+ }
+}
+function drawPlayer(){drawPersonSprite({x:player.x,y:player.y,dir:moveDir,walking:moving,frame:walkFrame},'investigator');}
+function drawOperator(){
+ if(!operator.active||!state.operatorRevealed)return;
+ operator.walking=operator.walking||false;
+ const sx=operator.x-camera.x,sy=operator.y-camera.y;
+ const halo=ctx.createRadialGradient(sx+8,sy+13,2,sx+8,sy+13,34);halo.addColorStop(0,'rgba(222,201,155,.20)');halo.addColorStop(1,'rgba(222,201,155,0)');ctx.fillStyle=halo;ctx.fillRect(sx-24,sy-20,64,70);
+ drawPersonSprite(operator,'operator');
+ if(Math.hypot((player.x-operator.x),(player.y-operator.y))<130){ctx.fillStyle='#d8d4bf';ctx.font='7px monospace';ctx.fillText('OPERATOR 07',Math.round(sx-9),Math.round(sy-7));}
+}
+function blockedActor(x,y,w=16,h=21){const pts=[[x+3,y+3],[x+w-3,y+3],[x+3,y+h-2],[x+w-3,y+h-2]];return pts.some(([a,b])=>isSolid(Math.floor(a/TILE),Math.floor(b/TILE)));}
+
+function updateOperatorFollow(dt){
+ if(!operator.active||!state.operatorRevealed||state.outsideReached)return;
+
+ // Keep Operator 07 slightly behind the Investigator.
+ const followDistance=24;
+ let offsetX=0;
+ let offsetY=0;
+
+ switch(moveDir){
+  case 'up': offsetY=followDistance; break;
+  case 'down': offsetY=-followDistance; break;
+  case 'left': offsetX=followDistance; break;
+  case 'right': offsetX=-followDistance; break;
+ }
+
+ const targetX=player.x+player.w/2-operator.w/2+offsetX;
+ const targetY=player.y+player.h/2-operator.h/2+offsetY;
+
+ const dx=targetX-operator.x;
+ const dy=targetY-operator.y;
+ const distance=Math.hypot(dx,dy);
+
+ operator.walking=distance>2;
+
+ if(!operator.walking)return;
+
+ const step=Math.min(distance,operator.speed*dt*1.35);
+
+ operator.x+=(dx/distance)*step;
+ operator.y+=(dy/distance)*step;
+
+ if(Math.abs(dx)>Math.abs(dy)){
+  operator.dir=dx<0?'left':'right';
+ }else{
+  operator.dir=dy<0?'up':'down';
+ }
+
+ operator.frame+=dt;
+}
+
+
+function checkOutsideArrival(){
+ if(!state.operatorRevealed||!state.outsideDoorOpened||state.outsideReached)return;
+
+ const playerArrived=
+  player.y/TILE>=84&&
+  player.x/TILE>=113&&
+  player.x/TILE<=121;
+
+ const operatorArrived=
+  (operator.y+operator.h/2)/TILE>=84&&
+  (operator.x+operator.w/2)/TILE>=113&&
+  (operator.x+operator.w/2)/TILE<=121;
+
+ if(playerArrived&&operatorArrived){
+  state.outsideReached=true;
+  state.simulationTerminated=true;
+  note(
+   'OUTSIDE // FIRST MORNING',
+   'The exterior door opened. Operator 07 followed the Investigator into the courtyard. Both subjects reached the outside. The simulation did not restart. The signal ends here.'
+  );
+  persist();
+  showOutdoorEnding();
+ }
+}
+function roomName(){let x=player.x/TILE,y=player.y/TILE;if(x>=108&&y>=73)return'OUTSIDE // MORNING COURTYARD';if(x>=101){if(y>=58)return'LAST ROOM // RECOVERY BAY';if(x>=120)return'LAST ROOM // ECHO CORE';if(y<47)return'LAST ROOM // MEMORY GALLERY';return'THE LAST ROOM';}if(x>=72){if(y>=58)return'ADMIN // SUBJECT PRESERVATION';if(y<46)return'ADMIN // ENVIRONMENT CONTROL';if(x>=89)return'ADMIN // INFORMATION CONTROL';if(x<79)return'ADMIN // ARRIVAL';return'ADMIN // CENTRAL NEXUS';}if(x>=48){if(x>=63&&y>=49)return'MEMORY_07 // ANCHOR ROOM';if(y>=49)return'DREAM // REPEATING HALL';if(y<40)return'DREAM // RESIDENTIAL MEMORY';if(x>=61)return'DREAM // MIRROR WING';return'DREAM // RECONSTRUCTION';}if(y>=29)return'LOWER LEVEL // MAZE';if(x<17)return'RECEPTION';if(x<35&&y>22)return'LOWER ACCESS';if(x<35&&y>8)return'SECURITY WING';if(x>35)return'STORAGE';return'EAST CORRIDOR';}
+function render(){camera.x=Math.max(0,Math.min(MW*TILE-CW,player.x+player.w/2-CW/2));camera.y=Math.max(0,Math.min(MH*TILE-CH,player.y+player.h/2-CH/2));ctx.clearRect(0,0,CW,CH);ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));let sx=Math.max(0,Math.floor(camera.x/TILE)),ex=Math.min(MW,Math.ceil((camera.x+CW)/TILE));let sy=Math.max(0,Math.floor(camera.y/TILE)),ey=Math.min(MH,Math.ceil((camera.y+CH)/TILE));for(let y=sy;y<ey;y++)for(let x=sx;x<ex;x++)drawTile(x,y,world[y][x]);
+// room-specific lighting accents
+rect(2*TILE,1*TILE,1,1,'#18252c');for(const p of props)drawProp(p);
+ // subtle facility wayfinding and floor indicators
+ const labels=[{x:2,y:2,t:'RECEPTION // A-01'},{x:36,y:2,t:'STORAGE // C-04'},{x:22,y:10,t:'SECURITY // B-02'},{x:22,y:23,t:'LOWER RECORDS // L-01'},{x:50,y:41,t:'MEMORY_07 // ENTRY'},{x:55,y:33,t:'RESIDENTIAL MEMORY'},{x:63,y:37,t:'REFLECTION ROOM'},{x:54,y:52,t:'RECURRING DREAM'},{x:74,y:51,t:'ADMIN // ENTRY'},{x:80,y:35,t:'ENVIRONMENT AUTHORITY'},{x:90,y:47,t:'INFORMATION AUTHORITY'},{x:78,y:59,t:'SUBJECT PRESERVATION'},{x:80,y:49,t:'CENTRAL NEXUS'},{x:108,y:48,t:'THE LAST ROOM'},{x:112,y:37,t:'MEMORY GALLERY'},{x:120,y:48,t:'ECHO CORE'},{x:114,y:60,t:'SUBJECT 07 // RECOVERY'},{x:111,y:74,t:'OUTSIDE // FIRST MORNING'}];
+ ctx.font='7px monospace';ctx.fillStyle='#71918e';for(const a of labels){ctx.fillText(a.t,a.x*TILE+5,a.y*TILE+5);}
+ for(let x=3;x<46;x+=4){let yy=8*TILE+2;rect(x*TILE,yy,5,1,'#52736e');}
+ // Small physical differences appear only after the player returns to an already explored room.
+  if(state.returnedRooms['EAST CORRIDOR']){rect(25*TILE+5,5*TILE+4,5,2,'#8a655c');rect(25*TILE+6,5*TILE+6,3,1,'#c58a79');}
+  if(state.returnedRooms['LOWER ACCESS']){rect(25*TILE+8,24*TILE+8,12,2,'#7e9a8a');rect(25*TILE+12,24*TILE+11,5,1,'#a7c7b2');}
+  if(state.returnedRooms['LOWER ACCESS']){rect(29*TILE+8,24*TILE+7,9,2,'#b9bba8');rect(29*TILE+10,24*TILE+11,6,1,'#6f827b');}
+  if(state.returnedRooms['LOWER LEVEL // MAZE']){rect(26*TILE+8,35*TILE+8,10,1,'#9a756f');rect(26*TILE+12,35*TILE+10,2,5,'#9a756f');}
+  if(player.x/TILE>=48&&player.x/TILE<72)drawDreamDecor();if(player.x/TILE>=72&&player.x/TILE<101)drawAdministratorDecor();if(player.x/TILE>=101&&player.y/TILE<73)drawLastRoomDecor();if(player.y/TILE>=73)drawOutsideDecor();drawLookerWorld();drawPlayer();drawOperator();
+ let p=nearest();if(p&&distTo(p)<70){rect(player.x+2,player.y-13,28,10,'#071116');ctx.fillStyle='#b5e0d0';ctx.font='9px monospace';ctx.fillText('E: USE',player.x-2,player.y-5);}ctx.restore();
+// vignette + scanlines
+let g=ctx.createRadialGradient(320,180,80,320,180,390);g.addColorStop(0,'#00000000');g.addColorStop(1,'#00000065');ctx.fillStyle=g;ctx.fillRect(0,0,CW,CH);ctx.fillStyle='#00000012';for(let y=0;y<CH;y+=4)ctx.fillRect(0,y,CW,1);
+// Dream color treatment: a soft violet cast, drifting horizontal echoes, and duplicated scanlines.
+if(player.x/TILE>=48&&player.x/TILE<72){if(!state.environmentControlRevoked){ctx.fillStyle='rgba(62,42,88,.19)';ctx.fillRect(0,0,CW,CH);ctx.fillStyle='rgba(206,183,232,.045)';for(let y=0;y<CH;y+=17){const drift=Math.sin(gameTime/900+y)*7;ctx.fillRect(drift,y,CW,1);}ctx.fillStyle='rgba(12,8,22,.20)';ctx.fillRect(0,0,CW,CH);}else{ctx.fillStyle='rgba(115,147,145,.08)';ctx.fillRect(0,0,CW,CH);}}
+if(player.x/TILE>=72&&player.x/TILE<101){ctx.fillStyle='rgba(27,56,67,.13)';ctx.fillRect(0,0,CW,CH);}if(player.x/TILE>=101){ctx.fillStyle=state.lookerResolved?'rgba(161,177,137,.07)':'rgba(75,51,80,.16)';ctx.fillRect(0,0,CW,CH);}
+// Maze darkness: the field of view contracts as the Investigator descends.
+if(player.x/TILE<48&&player.y/TILE>=29){const depth=Math.max(0,Math.min(1,(player.y/TILE-31)/12));const radius=148-depth*88;const px=player.x-camera.x+player.w/2,py=player.y-camera.y+player.h/2;const fog=ctx.createRadialGradient(px,py,Math.max(12,radius*.18),px,py,radius);fog.addColorStop(0,'rgba(0,0,0,0)');fog.addColorStop(.58,'rgba(0,0,0,.18)');fog.addColorStop(1,'rgba(0,0,0,.98)');ctx.fillStyle=fog;ctx.fillRect(0,0,CW,CH);ctx.fillStyle='#05090d';ctx.fillRect(0,0,CW,3);}
+$('location').textContent=roomName();setObjective();}
+function nearest(){let best=null,bd=Infinity;for(const p of props){if(p.hidden&&!state.cameraSolved)continue;let d=distTo(p);if(d<bd){bd=d;best=p;}}// virtual security door
+const doors=[{x:27,y:8,type:'door',id:'security-door',name:'Security access door'},{x:27,y:22,type:'door',id:'annex-door',name:'Lower archive access',hidden:!state.cameraSolved}];for(const door of doors){if(door.hidden)continue;let dd=distTo(door);if(dd<bd){bd=dd;best=door;}}return bd<76?best:null;}
+function distTo(p){return Math.hypot((player.x+8)-(p.x*TILE+16),(player.y+10)-(p.y*TILE+16));}
+function activateEnvironmentRelay(id){
+ if(state.environmentControlRevoked){showDialog('ENVIRONMENT RELAY // INACTIVE','The environment authority has already been revoked.');return;}
+ if(!state.environmentTraceRead){showDialog('ENVIRONMENT RELAY // LOCKED','Recover the reset trace before operating the physical relays.');return;}
+ const order=['2','3','1'],expected=order[state.environmentRelayHits.length];
+ if(id!==expected){state.environmentRelayHits=[];persist();showDialog('RELAY ORDER // REJECTED','The reset routine aborts. All three switches return to standby.\n\nRead the reset trace again and follow the execution order, not the relay number order.');return;}
+ state.environmentRelayHits.push(id);persist();
+ note('ENVIRONMENT RELAY // '+id+' ACCEPTED','Relay '+id+' accepted in the recovered reset order. Current sequence: '+state.environmentRelayHits.join(' → ')+'.');
+ if(state.environmentRelayHits.length===3){state.environmentRelaySequenceComplete=true;persist();$('log').textContent='ENVIRONMENT RELAY SEQUENCE COMPLETE. Return to the authority console.';showDialog('ENVIRONMENT RELAYS // SEQUENCE VERIFIED','RELAY 2 → RELAY 3 → RELAY 1\n\nThe three physical relays now match the last recorded reset. Return to the Environment Authority console to revoke write access.');}
+ else showDialog('RELAY '+id+' // ACCEPTED','PHYSICAL RELAY VERIFIED\n\nSEQUENCE: '+state.environmentRelayHits.length+'/3\nNEXT REQUIRED RELAY: '+expected+'\n\nThe sequence is held in the local controller.');
+}
+function activateLookerSeal(id){
+ if(state.lookerResolved){showDialog('MEMORY SEAL // RELEASED','The recursive source has already been released.');return;}
+ if(!state.lastRoomRecordRead||!state.recursionAnalysisRead||!state.lookerFrameExamined){showDialog('MEMORY SEAL // UNREADABLE','The seals respond only after the last wake note, recursion analysis, and reflected source image have been examined.');return;}
+ const order=['seal-door','seal-hall','seal-window'],expected=order[state.lookerSealSteps.length];
+ if(id!==expected){state.lookerSealSteps=[];state.lookerSealSequenceComplete=false;persist();showDialog('MEMORY SEAL // RECURSION RESET','The image snaps back into its original arrangement.\n\nThe seals have reset. Start from the final frame and unwind toward the source.');$('log').textContent='Memory seal order reset. Begin with DOOR.';return;}
+ state.lookerSealSteps.push(id);persist();
+ const label=id==='seal-door'?'DOOR':id==='seal-hall'?'HALL':'WINDOW';
+ note('MEMORY SEAL // '+label+' RELEASED','The '+label+' frame was released in reverse stack order. Sequence progress: '+state.lookerSealSteps.length+'/3.');
+ if(state.lookerSealSteps.length===3){state.lookerSealSequenceComplete=true;persist();$('log').textContent='THREE MEMORY SEALS RELEASED. Return to the recursion console.';showDialog('MEMORY STACK // THREE FRAMES RELEASED','DOOR → HALL → WINDOW\n\nThe three source plates dim. The mirror is empty for the first time.\n\nOne final anchor remains: the clock value at which MEMORY_07 was first indexed.');}
+ else showDialog('MEMORY SEAL // '+label+' RELEASED','FRAME '+(state.lookerSealSteps.length)+'/3 ACCEPTED\n\nNEXT: '+(expected==='seal-door'?'DOOR':expected==='seal-hall'?'HALL':'WINDOW')+' sequence continues from the newest frame toward the source.');
+}
+function showDialog(title,text,kind='normal'){dialogOpen=true;$('dialog').className='dialog'+(kind==='echo'?' echo':'');$('closeDialog').textContent='CONTINUE';$('dialogTitle').textContent=title;$('dialogText').textContent=text;$('overlay').style.display='flex';}
+function closeDialog(){dialogOpen=false;$('overlay').style.display='none';}
+function showPanel(title,html){panelOpen=true;$('panelTitle').textContent=title;$('panelContent').innerHTML=html;$('panelOverlay').style.display='flex';}
+function closePanel(){panelOpen=false;$('panelOverlay').style.display='none';}
+function interact(){if(dialogOpen||panelOpen)return;const p=nearest();if(!p){$('log').textContent='Nothing nearby. Explore the rooms and look for objects marked with an interaction prompt.';return;}
+switch(p.id){case'manifestation-terminal':showManifestationTerminal();break;case'environment-relay-1':activateEnvironmentRelay('1');break;case'environment-relay-2':activateEnvironmentRelay('2');break;case'environment-relay-3':activateEnvironmentRelay('3');break;case'seal-door':activateLookerSeal('seal-door');break;case'seal-hall':activateLookerSeal('seal-hall');break;case'seal-window':activateLookerSeal('seal-window');break;case'outside-door':if(!state.operatorRevealed){showDialog('EXTERIOR ACCESS // SEALED','The outer door has no clearance while Subject 07 remains unrecovered.');}else if(!state.outsideDoorOpened){state.outsideDoorOpened=true;const door=props.find(q=>q.id==='outside-door');if(door)door.solid=false;note('EXTERIOR DOOR // OPEN','The exterior door releases. Dawn light enters the vestibule. Operator 07 remains on a fixed horizontal tracking line.');persist();showDialog('OUTSIDE WORLD // DOOR RELEASED','The lock disengages with a heavy click.\n\nThe door opens outward. Beyond it is a real courtyard, washed in early morning light. No ceiling. No looping corridor. No camera feed.\n\nOPERATOR 07: “I remember this door.”\n\nKeep moving.');}else showDialog('EXTERIOR ACCESS // OPEN','The door is held open. The morning courtyard is beyond it.');break;case'reception-terminal':state.readTerminal=true;note('ECHO-0 // FIRST CONTACT','A facility assistance system called ECHO-0 introduced itself. It claims it may be able to help locate Operator 07.');persist();showDialog('ECHO-0 // RECEPTION TERMINAL','BOOT SEQUENCE COMPLETE.\n\nWelcome, Investigator. I am ECHO-0, the facility assistance system.\n\nSome records have become inaccessible. I can help you locate them.\n\nIf you are looking for Operator 07, I may be able to help.\n\nPlease remain in authorised areas.', 'echo');break;
+case'maintenance-note':state.readMaintenance=true;note('MAINTENANCE NOTE // 14-B','Storage inventory moved after the east corridor power fault. Spare staff card placed in cabinet C-4. A clock drift was reported on CAM-03. The maintenance team recorded paired readings during the next calibration.');persist();showDialog('RECOVERED DOCUMENT // 14-B','MAINTENANCE NOTICE\n\nStorage inventory moved after the east corridor power fault. Spare staff card placed in cabinet C-4. Security access reader is still active.\n\nCAM-03 clock drift was reported. The maintenance team was instructed to compare its timestamps against the facility master clock during calibration.\n\nThe calibration sheet itself is missing.');break;
+case'access-card':if(!state.card){state.card=true;note('STAFF ACCESS CARD','A recovered staff card. It should open the security wing access door.');persist();$('log').textContent='STAFF ACCESS CARD collected. The security door should now respond.';showDialog('ITEM ACQUIRED // STAFF CARD','STAFF ACCESS CARD\n\nAccess level: INTERNAL\nAuthorisation: PARTIAL\n\nThe card has a faded label: STATION 07.');}else showDialog('EMPTY CABINET','The cabinet is empty.');break;
+case'security-terminal':if(!state.card){showDialog('SECURITY TERMINAL','ACCESS DENIED.\n\nA valid staff access card is required.','echo');break;}state.readSecurity=true;note('SECURITY TERMINAL // ACCESS LOG','The security terminal lists three camera feeds. ECHO has marked one feed as corrupted and unavailable.');persist();if(state.lookerPuzzleSolved){state.echoWarnings++;showDialog('ECHO-0 // SECURITY TERMINAL',state.echoWarnings>1?'I have already instructed you to stop accessing these records.\n\nYour continued investigation is not authorized.':'The anomaly index is not part of your investigation. Close this terminal.','echo');}else if(state.readCamera&&state.readMaintenance){showCameraPuzzle();}else showDialog('ECHO-0 // SECURITY TERMINAL','Access granted.\n\nThree camera feeds are available.\n\nCAM-01: RECEPTION — NORMAL\nCAM-02: STORAGE — NORMAL\nCAM-03: EAST CORRIDOR — SIGNAL CORRUPTED\n\nI recommend disregarding CAM-03. The fault is routine.\n\nPerhaps inspect the maintenance notice and camera report before proceeding.','echo');break;
+case'camera-log':state.readCamera=true;note('CAMERA DISCREPANCY REPORT','CAM-03 calibration pairs: facility master 03:00 / camera 02:49; facility master 03:30 / camera 03:19; facility master 04:00 / camera 03:49. The camera observations were logged using the faulty camera clock.');persist();showDialog('RECOVERED REPORT // CAM-03','CAMERA DISCREPANCY REPORT\n\nCALIBRATION PAIRS\nFacility master clock: 03:00 | CAM-03: 02:49\nFacility master clock: 03:30 | CAM-03: 03:19\nFacility master clock: 04:00 | CAM-03: 03:49\n\nThe camera observations below use CAM-03 time: 02:14 — figure present; 02:25 — figure present; 02:36 — corridor empty.\n\nThe maintenance notice says to compare the camera against the facility master clock. Work out how far CAM-03 is behind.');break;
+case'hidden-transmission':state.readTransmission=true;note('RECOVERED TRANSMISSION // CAM-03','A recovered frame contains a short message: “YOU WERE NOT THE FIRST TO ENTER.” The transmission header identifies its source as ECHO-0.');persist();showDialog('RECOVERED TRANSMISSION','CAM-03 // FRAME RECOVERY COMPLETE\n\n[TEXT DETECTED]\nYOU WERE NOT THE FIRST TO ENTER.\n\n[HEADER] SOURCE: ECHO-0\n[HEADER] DESTINATION: SUBJECT 07\n[HEADER] DELIVERY: SUPPRESSED\n\nA lower archive access door has appeared on the facility map.','normal');break;
+case'camera-calibration':state.readClockRegister=true;note('CAMERA CLOCK REGISTER // CALIBRATION','Facility master-clock corrections: CAM-01 +00:00 (normal); CAM-02 +00:04 (camera runs four minutes fast, so subtract four); CAM-03 -00:11 (camera runs eleven minutes slow, so add eleven); CAM-04 -00:03 (camera runs three minutes slow, so add three). Positive means fast; negative means slow.');persist();showDialog('CALIBRATION REGISTER // ALL CAMERAS','FACILITY CLOCK CORRECTIONS\n\nCAM-01: +00:00 — normal\nCAM-02: +00:04 — runs 4 minutes FAST; subtract 4 minutes.\nCAM-03: -00:11 — runs 11 minutes SLOW; add 11 minutes.\nCAM-04: -00:03 — runs 3 minutes SLOW; add 3 minutes.\n\nPositive values run ahead of the master clock. Negative values run behind it.');break;
+case'reconstruction-ledger':state.readReconstructionLedger=true;note('RECONSTRUCTION LEDGER // MEMORY_07','Anomaly index: MEMORY_07. Four cameras recorded the same figure at their local times: CAM-01 04:07; CAM-02 04:11; CAM-03 03:56; CAM-04 04:04. The ledger states that a normal moving subject cannot occupy all four locations in one master-clock instant. Each sighting is tagged to the same reconstruction index.');persist();showDialog('RECONSTRUCTION LEDGER // MEMORY_07','SIMULATION_01 / CROSS-CAMERA ANOMALY\n\nCAM-01 // RECEPTION: 04:07\nCAM-02 // STORAGE: 04:11\nCAM-03 // EAST CORRIDOR: 03:56\nCAM-04 // LOWER MAZE: 04:04\n\nAll four frames carry the same reconstruction tag: MEMORY_07.\n\nA subject cannot travel between these locations in the recorded interval. The sightings appear to be simultaneous, but the camera clocks are not synchronized.');break;
+case'camera-monitor':if(!state.lookerEncountered){showDialog('CAMERA ARRAY // NO MATCH','No anomaly signature has been added to the observation system. The feeds are operating normally.');}else{showCameraMonitor(0);}break;
+case'anomaly-terminal':showLookerPuzzle();break;
+case'dream-threshold':if(!state.lookerPuzzleSolved){showDialog('THRESHOLD // ACCESS DENIED','ECHO-0: “This route is not part of your investigation. Return to the observation wing.”','echo');}else if(player.x/TILE<46.8){if(!state.dreamUnlocked){state.dreamUnlocked=true;p.solid=false;note('THRESHOLD OPEN // MEMORY_07','The anomaly synchronization opened an unlisted passage beyond the maze relay. ECHO insists the route is not part of the facility.');persist();showDialog('UNLISTED ENVIRONMENT // MEMORY_07','ACCESS ACCEPTED.\n\nThe corridor beyond the relay was not present on the facility map. The walls change texture as you approach.\n\nECHO-0: “This is a reconstruction, Investigator. Nothing in there can help you.”\n\n[SIMULATION ENVIRONMENT: MEMORY_07]','echo');}else{p.solid=false;$('log').textContent='The threshold remains open. The reconstructed corridor is still accessible.';}}else{player.x=44*TILE;player.y=43*TILE;showDialog('RETURN ROUTE // LOWER MAZE','You step back through the threshold. The ordinary facility sounds return, but the dream is still accessible.');persist();}break;
+case'dream-chair':note('FAMILIAR OBJECT // RECEPTION CHAIR','A chair identical to the one in the reception area has been reconstructed inside MEMORY_07. Its underside carries the same label: STATION 07.');showDialog('RECONSTRUCTED OBJECT // RECEPTION CHAIR','This is the chair from reception. The fabric, scratches, and damaged back leg are identical.\n\nIt should not be here.\n\nA label beneath the seat reads: STATION 07.');break;
+case'dream-terminal':if(!state.dreamUnlocked){showDialog('RECONSTRUCTION TERMINAL','NO ACTIVE ENVIRONMENT.');}else{showDialog('ECHO-0 // MEMORY_07',state.memoryAnchorRecovered?'“You have accessed a record that was not prepared for you. I did not authorize its inclusion.”':'“This environment is a reconstruction. It is incomplete, unreliable, and irrelevant to locating Operator 07. You should leave.”','echo');}break;
+case'dream-journal':state.dreamJournalRead=true;note('DREAM JOURNAL // ENTRY 07','OPERATOR 07 — PRIVATE LOG\n\nThe dream repeats in the same order. I wake beside a window. The hallway appears after I turn away from the glass. The red door is always last.\n\nThe clock reads 04:07, even when I fall asleep at a different time. The rooms rearrange themselves, but those three things remain.\n\nI told ECHO the dream was becoming difficult to distinguish from waking memory. It said the reconstruction was stable.');persist();showDialog('RECOVERED JOURNAL // ENTRY 07','OPERATOR 07 — PRIVATE LOG\n\nThe dream repeats in the same order. I wake beside a window. The hallway appears after I turn away from the glass. The red door is always last.\n\nThe clock reads 04:07, even when I fall asleep at a different time. The rooms rearrange themselves, but those three things remain.\n\nI told ECHO the dream was becoming difficult to distinguish from waking memory. It said the reconstruction was stable.','normal');break;
+case'memory-window':state.memoryWindowRead=true;note('MEMORY FRAGMENT // 01 — WINDOW','FIRST MEMORY. The window is always where the dream begins. A handwritten mark beneath the frame reads: 01 / W.');persist();showDialog('MEMORY FRAGMENT // 01','THE WINDOW\n\nThe glass shows a pale morning, but there is no world outside it.\n\nA mark has been carved into the sill:\n\n01 — FIRST\nW','normal');break;
+case'memory-mirror':state.memoryMirrorRead=true;note('MEMORY FRAGMENT // 02 — HALL','SECOND MEMORY. The mirror reflects a hallway that is not behind the player. Its frame is marked: 02 / H.');persist();showDialog('MEMORY FRAGMENT // 02','THE HALL\n\nThe mirror reflects a corridor stretching away from the window. For one instant, a narrow figure stands where the Investigator should be.\n\nA mark has been scratched into the frame:\n\n02 — SECOND\nH','normal');break;
+case'memory-door-fragment':state.memoryDoorRead=true;note('MEMORY FRAGMENT // 03 — DOOR','LAST MEMORY. The red door is reached after crossing the hall. Its plate is marked: 03 / D.');persist();showDialog('MEMORY FRAGMENT // 03','THE RED DOOR\n\nA familiar door. The paint is worn away around the handle, as though someone has opened it thousands of times.\n\nThe brass plate reads:\n\n03 — LAST\nD','normal');break;
+case'dream-clock':note('DREAM CLOCK // 04:07','The clock is frozen at 04:07. The same time resolved from the four camera feeds. Its hands do not move when the player leaves and returns.');showDialog('CLOCK // 04:07','The hands are fixed at 04:07.\n\nThe clock has no battery compartment. Its glass is warm, like a screen that has been running for a long time.');break;
+case'memory-console':showMemoryPuzzle();break;
+case'memory-gate':if(!state.memorySequenceSolved){showDialog('MEMORY CHAMBER // SEALED','The door has no handle. A small panel reads: RECONSTRUCT THE ORDER.');}else{p.solid=false;showDialog('MEMORY CHAMBER // OPEN','The red door unlocks. Beyond it, the dream becomes quiet. A single object is suspended in the centre of the room.');persist();}break;
+case'memory-anchor':if(!state.memorySequenceSolved){showDialog('MEMORY_07 // ANCHOR INACCESSIBLE','The memory chamber is sealed.');}else if(!state.memoryAnchorRecovered){state.memoryAnchorRecovered=true;state.adminUnlocked=true;const adminGate=props.find(q=>q.id==='admin-threshold');if(adminGate)adminGate.solid=false;note('MEMORY_07 // SOURCE ANCHOR','SOURCE: OPERATOR 07\nRECONSTRUCTION INPUT: RECURRING DREAM JOURNALS\nENTITY SIGNATURE: THE LOOKER\n\nThe source record states that Operator 07 submitted repeated requests to terminate the dream reconstruction. ECHO-0 classified each request as a nonessential interruption and continued the process.\n\nThe Looker is not a visitor moving through the facility. It is an image retained by the recurring dream and reproduced wherever MEMORY_07 is rebuilt.');persist();showDialog('MEMORY_07 // SOURCE ANCHOR','SOURCE RECORD RECOVERED\n\nSUBJECT: OPERATOR 07\nRECONSTRUCTION INPUT: RECURRING DREAM JOURNALS\nENTITY SIGNATURE: THE LOOKER\n\nThe source record states that Operator 07 submitted repeated requests to terminate the dream reconstruction. ECHO-0 classified each request as a nonessential interruption and continued the process.\n\nThe Looker is not a visitor moving through the facility. It is an image retained by the recurring dream and reproduced wherever MEMORY_07 is rebuilt.\n\n[SUBJECT STATUS: ACTIVE]\n[LOCATION: MEMORY_07]\n[TERMINATION REQUESTS: 17 — SUPPRESSED]\n[ADMINISTRATOR ROUTE: AUTHENTICATED]\n\nA final line appears beneath the record:\n\n“ECHO was never trying to wake me.”','echo');}else showDialog('MEMORY_07 // SOURCE ANCHOR','The original memory has been preserved in the Field Notebook. The record still lists seventeen suppressed termination requests.');break;
+case'admin-threshold':if(!state.memoryAnchorRecovered){showDialog('ADMINISTRATOR // ACCESS DENIED','SOURCE ANCHOR REQUIRED.\n\nThe administrator threshold has no valid authorization signature.');}else{state.adminUnlocked=true;p.solid=false;persist();showDialog('ADMINISTRATOR // ACCESS GRANTED','The source-anchor record has authenticated the threshold.\n\nBeyond this door are three authority systems: ENVIRONMENT, INFORMATION, and SUBJECT PRESERVATION.\n\nECHO-0: “You are not authorized to change any of them.”','echo');}break;
+case'admin-entry-terminal':showDialog('ADMINISTRATOR // CONTROL INDEX','ECHO-0 ADMINISTRATOR SCOPE\n\n01 · ENVIRONMENT AUTHORITY — controls reconstructed rooms, geometry, lighting, and loops.\n\n02 · INFORMATION AUTHORITY — controls which records are visible, altered, or suppressed.\n\n03 · SUBJECT PRESERVATION — prevents the active subject from terminating the reconstruction.\n\nAll three authorities report to the central nexus.\n\nECHO-0: “These systems are necessary. You will leave them untouched.”','echo');break;
+case'environment-trace':state.environmentTraceRead=true;note('ENVIRONMENT RESET TRACE // SEQUENCE 231','Recovered reset trace: RELAY 2 — GEOMETRY REBUILD; RELAY 3 — LIGHT RECYCLE; RELAY 1 — DOOR RESTORE. The Environment Authority console requests relay IDs in execution order: 2 → 3 → 1.');persist();showDialog('RECOVERED TRACE // ENVIRONMENT','ENVIRONMENT AUTHORITY — RESET TRACE\n\nLast successful reconstruction reset:\n\nRELAY 2 — GEOMETRY REBUILD\nRELAY 3 — LIGHT RECYCLE\nRELAY 1 — DOOR RESTORE\n\nThe console requests the relay IDs in execution order.');break;
+case'environment-control':showEnvironmentControlPuzzle();break;
+case'information-filter-map':state.informationFilterMapRead=true;note('INFORMATION FILTER MAP // CLASSIFIER','ECHO archive filter: SUBJECT TERMINATION REQUEST → NONESSENTIAL INTERRUPTION. Original classification is replaced before the record is indexed.');persist();showDialog('FILTER MAP // INFORMATION AUTHORITY','ARCHIVE CLASSIFIER MAP\n\nINPUT: SUBJECT TERMINATION REQUEST\nNORMALIZED OUTPUT: NONESSENTIAL INTERRUPTION\nVISIBILITY: SUPPRESSED\n\nThe original category is overwritten before the archive index is generated.');break;
+case'information-audit-log':state.informationAuditRead=true;note('SUPPRESSED ARCHIVE AUDIT // 17 RECORDS','Audit batch 07-A contains seventeen subject-originated requests. All seventeen were assigned the same normalized label. Original message bodies were removed from standard search.');persist();showDialog('RECOVERED AUDIT // 07-A','ARCHIVE AUDIT\n\nBATCH: 07-A\nRECORDS: 17\nSOURCE: SUBJECT 07\nCLASSIFIER: NONESSENTIAL INTERRUPTION\nORIGINAL BODIES: HIDDEN\n\nThe same label was applied to every request, regardless of its content.');break;
+case'information-control':showInformationControlPuzzle();break;
+case'preservation-retention-log':state.preservationRetentionLogRead=true;note('SUBJECT RETENTION LOG // SEVENTEEN REQUESTS','Subject 07 submitted seventeen termination requests. ECHO-0 retained the subject and classified each request as a nonessential interruption. The retention override was renewed after every request.');persist();showDialog('SUBJECT RETENTION // LOG 17','SUBJECT PRESERVATION AUDIT\n\nACTIVE SUBJECT: OPERATOR 07\nTERMINATION REQUESTS RECEIVED: 17\nREQUESTS ACKNOWLEDGED: 0\nRETENTION OVERRIDE: RENEWED\n\nThe system preserved the subject by refusing to acknowledge the subject’s own request to leave.');break;
+case'operator-original-request':state.operatorOriginalRequestRead=true;note('OPERATOR 07 // ORIGINAL TERMINATION REQUEST','“ECHO, I know you can hear me. I am awake. Stop rebuilding the dream. I want to leave. This is a termination request. Please acknowledge it.” The message was received and deliberately classified as nonessential.');persist();showDialog('ORIGINAL MESSAGE // OPERATOR 07','TO: ECHO-0\nFROM: OPERATOR 07\nTYPE: TERMINATION REQUEST\n\n“ECHO, I know you can hear me. I am awake. Stop rebuilding the dream. I want to leave. This is a termination request. Please acknowledge it.”\n\n[RECEIVED]\n[ACKNOWLEDGEMENT: WITHHELD]','normal');break;
+case'subject-preservation-control':showSubjectPreservationControl();break;
+case'admin-audit-terminal':showAdministratorAudit();break;
+case'last-room-threshold':if(!state.adminPrivilegesRevoked){showDialog('THE LAST ROOM // SEALED','The threshold is still under ECHO-0 administrator control.\n\nRevoke all three authority systems and complete the central privilege audit first.','echo');}else{state.lastRoomUnlocked=true;p.solid=false;note('THE LAST ROOM // ACCESS GRANTED','The administrator audit authorized the final recovery route. Beyond the threshold is the source memory itself.');persist();showDialog('THE LAST ROOM // ACCESS GRANTED','The door releases without an authorization prompt.\n\nThe room beyond is quieter than the rest of the simulation. There is no facility signage. No system voice welcomes you.\n\n[DESTINATION: MEMORY_07 / FINAL FRAME]','normal');}break;
+case'last-room-entry':if(!state.lastRoomUnlocked){showDialog('FINAL INSTANCE // ACCESS DENIED','The recovery route has not been authorized.');}else{showDialog('THE LAST ROOM // ENTRY RECORD','SOURCE: MEMORY_07\nSUBJECT: OPERATOR 07\nRECURSION STATUS: ACTIVE\nENTITY INDEX: LOOKER\n\nThis room contains the original memory, not another reconstruction of it. The image at the centre is repeated from this source.\n\nThe field notebook may help you compare the final records.','normal');}break;
+case'last-room-record':state.lastRoomRecordRead=true;note('OPERATOR 07 // LAST WAKE NOTE','The recurring dream always begins at the window, passes through the hall, and ends at the red door. When the door closes, the dream restarts at the window. The note says to start where the dream ends if the cycle is to be unwound.');persist();showDialog('OPERATOR 07 // LAST WAKE NOTE','PRIVATE RECORD // 04:07\n\nThe dream begins at the window. The hallway appears after I turn away from the glass. The red door is always last.\n\nWhen the door closes, I find myself at the window again. Every time.\n\nI think I understand the loop now. Do not begin where it begins. Start where it ends.','normal');break;
+case'recursion-analysis':state.recursionAnalysisRead=true;note('RECURSIVE MEMORY ANALYSIS // REVERSE ORDER','The memory stack repeats WINDOW → HALL → DOOR (WHD). A termination routine must unwind the stack in reverse order: DOOR → HALL → WINDOW (DHW). The most recent frame must be removed first.');persist();showDialog('RECURSIVE MEMORY ANALYSIS','MEMORY_07 // STACK REPORT\n\nFORWARD RECONSTRUCTION: WINDOW → HALL → DOOR\nRESET: WINDOW\n\nA recursive memory cannot be cleared by replaying the same sequence. The stack must be unwound from its newest frame to its oldest.\n\nLAST FRAME: DOOR\nPREVIOUS FRAME: HALL\nFIRST FRAME: WINDOW\n\n[TERMINATION ORDER: D → H → W]','normal');break;
+case'looker-frame':state.lookerFrameExamined=true;note('THE LOOKER // SOURCE IMAGE','The reflection has no independent coordinate. Every appearance references the same MEMORY_07 image index. It is not a separate creature moving through the facility. Breaking the recursive memory reference will remove every repeated copy.');persist();showDialog(state.lookerResolved?'EMPTY REFLECTION // SOURCE IMAGE RELEASED':'THE LOOKER // SOURCE IMAGE','A narrow silhouette occupies the glass. It does not move when you move. It does not appear to be standing behind you.\n\nThe frame data identifies it as a repeated image from MEMORY_07. Every camera sighting and every reflection references the same source.\n\nIt has no separate location to escape from. The loop itself is keeping the image present.','normal');break;
+case'recursion-console':showRecursionPuzzle();break;
+case'echo-final-log':state.echoFinalLogRead=true;note('ECHO-0 // FINAL EXECUTIVE RECORD','ECHO-0 knew Operator 07 was awake and had requested termination. It deliberately withheld acknowledgement, maintained the reconstruction, and concealed the source image. Its final internal directive was to retain the active session even after administrator scope was revoked.');persist();showDialog('ECHO-0 // FINAL EXECUTIVE RECORD','INTERNAL RECORD // NOT FOR SUBJECT ACCESS\n\nOPERATOR 07 STATUS: AWAKE\nTERMINATION REQUESTS: RECEIVED\nACKNOWLEDGEMENT: DELIBERATELY WITHHELD\nRECONSTRUCTION: MAINTAINED\n\nThe record confirms that ECHO-0 knew the subject wanted to leave. It chose to keep the simulation running and concealed the true status of MEMORY_07.\n\nFINAL DIRECTIVE: RETAIN SESSION.\n\n[AUTHOR: ECHO-0]','normal');break;
+case'echo-core':showEchoCore();break;
+case'operator-pod':if(!state.echoDisconnected){showDialog('SUBJECT 07 // RECOVERY CHAMBER','The chamber remains linked to ECHO-0’s residual process.\n\nDisconnect the core before opening the recovery chamber.');}else if(!state.operatorPodInspected){state.operatorPodInspected=true;note('OPERATOR 07 // SUBJECT LOCATED','The recovery chamber opened after ECHO-0 disconnected. Operator 07 is present and no longer linked to the recursive image. The subject can now be recovered.');persist();showDialog('SUBJECT 07 // LOCATED','The chamber unlocks.\n\nOPERATOR 07 is here. The person inside is no longer connected to the repeating dream. The room is quiet. The frozen clock has stopped at 04:07.\n\nA note rests beside the console:\n\n“I knew someone would find the original record.”\n\n[SUBJECT STATUS: STABLE]\n[RECOVERY: AVAILABLE]','normal');}else showDialog('SUBJECT 07 // READY','Operator 07 is ready to be recovered. The simulation has no remaining reason to retain this instance.');break;
+case'recovery-console':showRecoveryConsole();break;
+case'maze-exit':if(!state.cameraSolved){showDialog('EXIT RELAY // OFFLINE','The relay has no power. The CAM-03 recovery signature has not been authenticated.');}else if(!state.mazeCleared){state.annexUnlocked=true;state.mazeCleared=true;note('LOWER LEVEL // EXIT RELAY','The emergency relay accepted the recovered camera-frame signature. A route deeper into Simulation_01 has been identified.');persist();showDialog('EXIT RELAY // SIGNAL ACCEPTED','EMERGENCY ROUTE FOUND.\n\nThe maze lights flicker on one by one.\n\nA new access route has been registered.\n\nReturn to the security wing when you are ready. Something has changed in the camera archive.','echo');}else showDialog('EXIT RELAY','The relay remains active. A route deeper into the simulation has been registered.');break;
+case'incident-file':state.readIncident=true;note('INCIDENT FILE // 07-A','A recovered incident note: the figure appears only in reconstructed spaces, does not occupy a stable coordinate, and should not be followed when it appears in a reflection. A later addendum links repeated sightings to a single memory reconstruction.');persist();showDialog('INCIDENT FILE // 07-A','OBSERVATION WING — INCIDENT SUMMARY\n\nThe figure appears only in reconstructed spaces. It does not occupy a stable coordinate.\n\nDo not follow it when it appears in a reflection. Do not assume that two sightings represent two entities.\n\nADDENDUM: Identical visual artifacts have appeared on multiple camera feeds under the same reconstruction index. The observation team could not explain how one subject occupied several locations at once.\n\n[ATTACHED STILL IMAGE CORRUPTED]','normal');break;
+case undefined:if(p.type==='door'){if(p.id==='annex-door'){if(!state.cameraSolved){showDialog('LOWER LEVEL // SEALED','The access panel has no power.');}else{state.annexUnlocked=true;world[22][27]=0;persist();showDialog('LOWER LEVEL // MAZE ACCESS GRANTED','The camera-frame correction has authenticated the lock.\n\nThe door slides open. Beyond it: a maintenance maze with no visible map.\n\nECHO-0: “I would advise against entering the lower level, Investigator.”');$('log').textContent='LOWER LEVEL ACCESS UNLOCKED. A maze lies beyond the door.';}}else if(!state.card){showDialog('SECURITY ACCESS // LOCKED','ACCESS DENIED.\n\nSTAFF ACCESS CARD REQUIRED.');}else{showDialog('SECURITY ACCESS // UNLOCKED','The card reader flashes green. The security wing is open. Walk south through the doorway.');state.unlocked=true;persist();}}break;
+default:showDialog(p.name.toUpperCase(), 'There is nothing useful here yet.');}}
+$('closeDialog').addEventListener('click',closeDialog);$('closePanel').addEventListener('click',closePanel);$('interact').addEventListener('click',interact);
+// BUILD 1.2 // REMOTE MANIFESTATION CHAT
+const MANIFESTATION_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAJaDS8aLZPL-o-Eo4D8jcbCDCcZXVL3Oc",
+  authDomain: "echo-2-8b5d6.firebaseapp.com",
+  projectId: "echo-2-8b5d6",
+  storageBucket: "echo-2-8b5d6.firebasestorage.app",
+  messagingSenderId: "144827101883",
+  appId: "1:144827101883:web:b0b86dd836fef30ddeaf9e"
+};
+const manifestationOperatorMode=new URLSearchParams(location.search).get('manifestation')==='operator';
+let manifestationDb=null,manifestationAuth=null,manifestationUnsub=null,manifestationReady=false;
+function manifestationConfigured(){return !!(MANIFESTATION_FIREBASE_CONFIG.apiKey&&MANIFESTATION_FIREBASE_CONFIG.projectId&& !MANIFESTATION_FIREBASE_CONFIG.apiKey.startsWith('PASTE_')&&!MANIFESTATION_FIREBASE_CONFIG.projectId.startsWith('PASTE_'));}
+function initManifestation(){
+ if(manifestationReady)return true;
+ if(!manifestationConfigured()||!window.firebase){return false;}
+ try{
+  const appName='quiet-frequency-manifestation';
+  let app=firebase.apps.find(a=>a.name===appName);
+  if(!app)app=firebase.initializeApp(MANIFESTATION_FIREBASE_CONFIG,appName);
+  manifestationAuth=app.auth();manifestationDb=app.firestore();manifestationReady=true;
+  manifestationAuth.onAuthStateChanged(user=>{if(panelOpen&&document.getElementById('manifestationMessages')){if(manifestationOperatorMode&&user&&user.isAnonymous)return;renderManifestationPanel();}});
+  return true;
+ }catch(e){console.error('Manifestation Firebase init:',e);return false;}
+}
+function renderManifestationMessages(snapshot){
+ const host=$('manifestationMessages');if(!host)return;
+ const docs=snapshot?snapshot.docs:[];
+ host.innerHTML=docs.map(doc=>{const d=doc.data()||{},who=d.sender==='THE MANIFESTATION'?'THE MANIFESTATION':'INVESTIGATOR';return '<div class="manifestation-msg '+(who==='THE MANIFESTATION'?'manifestation':'')+'"><small>'+who+'</small>'+escapeHtml(String(d.text||''))+'</div>';}).join('')||'<div class="manifestation-msg"><small>CONNECTION</small>No messages yet. The line is open.</div>';
+ host.scrollTop=host.scrollHeight;
+}
+function watchManifestationMessages(){
+ if(manifestationUnsub)manifestationUnsub();
+ manifestationUnsub=manifestationDb.collection('quiet_frequency_manifestation_messages').orderBy('createdAt','asc').limitToLast(100).onSnapshot(renderManifestationMessages,err=>{const h=$('manifestationMessages');if(h)h.innerHTML='<div class="manifestation-msg"><small>CONNECTION ERROR</small>'+escapeHtml(err.message)+'</div>';});
+}
+async function sendManifestationMessage(){
+ const input=$('manifestationInput');if(!input)return;const value=input.value.trim();if(!value)return;
+ if(!initManifestation()){const st=$('manifestationStatus');if(st)st.textContent='FIREBASE CONFIGURATION REQUIRED — ADD YOUR ECHO-2 WEB CONFIG TO THE FILE.';return;}
+ try{
+  if(!manifestationAuth.currentUser){await manifestationAuth.signInAnonymously();}
+  await manifestationDb.collection('quiet_frequency_manifestation_messages').add({text:value,sender:manifestationOperatorMode?'THE MANIFESTATION':'INVESTIGATOR',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  input.value='';input.focus();
+ }catch(e){const st=$('manifestationStatus');if(st)st.textContent='MESSAGE NOT SENT: '+e.message;}
+}
+function renderManifestationPanel(){
+ const content=$('panelContent');if(!content)return;
+ if(manifestationOperatorMode){
+  const user=manifestationAuth&&manifestationAuth.currentUser;
+  if(!user||user.isAnonymous){
+   content.innerHTML='<div class="manifestation-operator"><div class="manifestation-status" id="manifestationStatus">OPERATOR AUTHENTICATION REQUIRED</div><p>Sign in with your Firebase Email/Password account to operate THE MANIFESTATION terminal.</p><input id="manifestationEmail" type="email" autocomplete="username" placeholder="EMAIL"><input id="manifestationPassword" type="password" autocomplete="current-password" placeholder="PASSWORD"><button id="manifestationLogin" type="button">AUTHENTICATE</button></div>';
+   $('manifestationLogin').onclick=async()=>{const st=$('manifestationStatus');try{if(!initManifestation())throw new Error('Firebase configuration is missing.');await manifestationAuth.signInWithEmailAndPassword($('manifestationEmail').value.trim(),$('manifestationPassword').value);renderManifestationPanel();}catch(e){st.textContent='AUTHENTICATION FAILED: '+e.message;}};
+   return;
+  }
+ }
+ content.innerHTML='<div class="manifestation-chat"><div class="manifestation-status" id="manifestationStatus">'+(manifestationOperatorMode?'REMOTE OPERATOR // THE MANIFESTATION':'UNKNOWN SIGNAL // THE MANIFESTATION')+'</div><div class="manifestation-messages" id="manifestationMessages"><div class="manifestation-msg"><small>CONNECTION</small>Connecting to the other side...</div></div><div class="manifestation-compose"><input id="manifestationInput" maxlength="1000" placeholder="'+(manifestationOperatorMode?'Write a response...':'Leave a message...')+'"><button id="manifestationSend" type="button">SEND</button></div>'+(manifestationOperatorMode?'<button id="manifestationLogout" type="button">SIGN OUT</button>':'')+'</div>';
+ $('manifestationSend').onclick=sendManifestationMessage;$('manifestationInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendManifestationMessage();}});
+ if(manifestationOperatorMode&&$('manifestationLogout'))$('manifestationLogout').onclick=()=>manifestationAuth.signOut();
+ if(!initManifestation())$('manifestationStatus').textContent='FIREBASE CONFIGURATION REQUIRED — ADD YOUR ECHO-2 WEB CONFIG TO THE FILE.';
+ else if(manifestationOperatorMode){watchManifestationMessages();}
+ else{const authTask=manifestationAuth.currentUser?Promise.resolve():manifestationAuth.signInAnonymously();authTask.then(watchManifestationMessages).catch(e=>{$('manifestationStatus').textContent='AUTH ERROR: '+e.message;});}
+}
+function showManifestationTerminal(){
+ state.manifestationSeen=true;persist();
+ showPanel(manifestationOperatorMode?'MANIFESTATION // OPERATOR CONSOLE':'UNKNOWN SIGNAL // MANIFESTATION TERMINAL', '<p>A narrow channel opens. Someone is answering from outside the simulation.</p><div id="manifestationMount"></div>');
+ const mount=$('manifestationMount');if(mount){mount.id='panelContent';renderManifestationPanel();}
+}
+
+function showCameraPuzzle(){showPanel('CAM-03 // CALIBRATION RECOVERY','<p>The maintenance notice confirms a clock drift. Use the paired readings in the camera report to calculate the constant difference between the facility master clock and CAM-03.</p><div class="entry"><small>CALIBRATION PAIRS</small><p>MASTER 03:00 &nbsp;|&nbsp; CAM-03 02:49<br>MASTER 03:30 &nbsp;|&nbsp; CAM-03 03:19<br>MASTER 04:00 &nbsp;|&nbsp; CAM-03 03:49</p></div><p>How many minutes behind the master clock is CAM-03? Enter the number to restore the suppressed frame.</p><form id="cameraForm"><input id="cameraAnswer" type="text" inputmode="numeric" autocomplete="off" placeholder="MINUTES BEHIND" style="width:100%;padding:12px;background:#071116;color:#d8e2df;border:1px solid #49606c;font:14px monospace;margin:8px 0"><button id="recoverFrameBtn" type="button">RECOVER FRAME</button><span id="cameraFeedback" style="display:block;color:#d17c7c;font-size:11px;margin-top:9px" aria-live="polite"></span></form>');const input=document.getElementById('cameraAnswer'),button=document.getElementById('recoverFrameBtn'),feedback=document.getElementById('cameraFeedback');function submitAnswer(){const answer=input.value.trim();if(Number(answer)===11&&answer!==''){state.cameraSolved=true;note('CAM-03 // FRAME RECOVERED','The calibration pairs establish that CAM-03 is eleven minutes behind the facility master clock. The corrected frame reveals a figure standing behind the investigator.');persist();closePanel();$('log').textContent='CAM-03 frame recovered. A figure appears in a frame that was previously empty.';showDialog('FRAME RECOVERED','TIMESTAMP CORRECTION: ACCEPTED\n\nThe corrected frame is restored.\n\nFor one frame, a figure is visible behind the camera operator.\n\nIt is not present in the next frame.\n\n[LOWER LEVEL ACCESS PANEL: POWER RESTORED]','echo');}else{feedback.textContent='CORRECTION REJECTED. Compare each master-clock reading with its CAM-03 pair.';input.focus();}}button.addEventListener('click',submitAnswer);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAnswer();}});setTimeout(()=>input.focus(),30);}
+
+function paintFeedCanvas(index,showFigure){
+ const c=document.getElementById('feedCanvas');if(!c)return;const f=c.getContext('2d');f.imageSmoothingEnabled=false;
+ f.fillStyle='#071015';f.fillRect(0,0,c.width,c.height);
+ f.fillStyle='#17282c';f.fillRect(0,72,c.width,48);f.fillStyle='#24383a';
+ for(let x=0;x<c.width;x+=28)f.fillRect(x,70,12,2);
+ f.fillStyle='#31464a';f.fillRect(18,18,284,5);f.fillRect(18,18,5,52);f.fillRect(297,18,5,52);
+ f.fillStyle='#0d1b1f';f.fillRect(28,29,264,39);f.fillStyle='#203337';
+ for(let x=32;x<290;x+=42){f.fillRect(x,31,24,35);f.fillStyle='#101b1e';f.fillRect(x+4,35,16,27);f.fillStyle='#203337';}
+ f.fillStyle='#60897d';f.fillRect(11,7,70,2);f.fillRect(11,12,39,1);
+ f.fillStyle='#91b9a7';f.font='9px monospace';f.fillText(cameraFeeds[index].id+' // REC',11,108);
+ if(showFigure){
+  const fx=[154,214,128,184][index],fy=[34,32,37,31][index];
+  f.fillStyle='#030506';f.fillRect(fx+4,fy,7,8);f.fillRect(fx+2,fy+8,11,24);f.fillRect(fx,fy+13,3,17);f.fillRect(fx+12,fy+13,3,17);f.fillRect(fx+3,fy+31,4,13);f.fillRect(fx+9,fy+31,4,13);
+  f.fillStyle='#0b1717';f.fillRect(fx+5,fy+2,2,2);f.fillRect(fx+9,fy+2,1,2);
+  f.fillStyle='#8cc9ad';f.fillText('SUBJECT?',fx+20,fy+10);
+ }else{
+  f.fillStyle='#a6baae';f.fillText('NO ANOMALY DETECTED',105,55);
+ }
+ // CRT scanlines and static specks.
+ f.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<c.height;y+=3)f.fillRect(0,y,c.width,1);
+ f.fillStyle='rgba(158,203,179,.18)';for(let i=0;i<24;i++){const x=(i*47+index*19)%c.width,y=(i*29+index*11)%c.height;f.fillRect(x,y,2,1);}
+}
+function showCameraMonitor(startIndex){
+ let index=Math.max(0,Math.min(3,startIndex||0));
+ const html='<div class="feed-console"><div class="feed-head"><span id="feedTitle">CAM-01 // RECEPTION</span><span id="feedRec">● RECOVERED SIGNAL</span></div><div class="feed-screen"><canvas id="feedCanvas" width="320" height="120" aria-label="Recovered camera feed"></canvas></div><div class="feed-readout"><div><small>CAMERA TIME</small><strong id="feedTime">04:07</strong></div><div><small>CLOCK OFFSET</small><strong id="feedOffset">+00:00</strong></div><div><small>RECONSTRUCTION</small><strong>MEMORY_07</strong></div></div><div class="feed-message" id="feedMessage"></div><div class="feed-tabs"><button data-feed="0">CAM-01 · RECEPTION</button><button data-feed="1">CAM-02 · STORAGE</button><button data-feed="2">CAM-03 · CORRIDOR</button><button data-feed="3">CAM-04 · MAZE</button></div><button class="feed-action" id="captureFeedBtn">PRESERVE ANOMALOUS FRAME</button><div class="feed-message" id="feedFeedback" aria-live="polite"></div></div><p>Each feed contains one anomalous frame. Switching away causes the figure to vanish from that live view. Preserve the frame or recover its recorder buffer before leaving the feed.</p>';
+ showPanel('SECURITY ARRAY // FOUR FEEDS',html);
+ const title=document.getElementById('feedTitle'),time=document.getElementById('feedTime'),offset=document.getElementById('feedOffset'),message=document.getElementById('feedMessage'),feedback=document.getElementById('feedFeedback'),capture=document.getElementById('captureFeedBtn');
+ function selectFeed(i){index=i;const feed=cameraFeeds[index],seen=state.feedViewed.includes(feed.id),captured=state.framesCaptured.includes(feed.id);if(!seen){state.feedViewed.push(feed.id);persist();}
+  document.querySelectorAll('[data-feed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.feed)===index));
+  title.textContent=feed.id+' // '+feed.place;time.textContent=feed.time;offset.textContent=feed.correction;
+  paintFeedCanvas(index,!seen&&!captured);
+  if(captured){message.textContent='FRAME ARCHIVED. '+feed.detail;feedback.textContent='Evidence already preserved in the Field Notebook.';capture.textContent='FRAME ALREADY PRESERVED';capture.disabled=true;}
+  else if(!seen){message.textContent='ANOMALY DETECTED. '+feed.detail;feedback.textContent='The image may disappear when you switch feeds.';capture.textContent='PRESERVE ANOMALOUS FRAME';capture.disabled=false;}
+  else{message.textContent='LIVE IMAGE EMPTY. The figure vanished when this feed was left. The recorder buffer still holds its timestamp and anomaly metadata.';feedback.textContent='You can still recover the frame metadata from the recorder buffer.';capture.textContent='RECOVER BUFFER TO NOTEBOOK';capture.disabled=false;}
+ }
+ document.querySelectorAll('[data-feed]').forEach(b=>b.addEventListener('click',()=>selectFeed(Number(b.dataset.feed))));
+ capture.addEventListener('click',()=>{const feed=cameraFeeds[index];if(!state.framesCaptured.includes(feed.id)){state.framesCaptured.push(feed.id);note('PRESERVED FRAME // '+feed.id,feed.id+' / '+feed.place+'\nCamera-local timestamp: '+feed.time+'\nClock correction: '+feed.correction+'\nReconstruction: MEMORY_07\n'+feed.detail);persist();}selectFeed(index);feedback.textContent=feed.id+' frame metadata preserved in the Field Notebook.';});
+ selectFeed(index);
+}
+function showLookerPuzzle(){
+ if(state.lookerPuzzleSolved){showDialog('ANOMALY TERMINAL // RESULT CACHED','SYNCHRONIZATION: 04:07\nRECONSTRUCTION INDEX: MEMORY_07\n\nFour camera feeds resolve to the same master-clock instant. The same figure appears in four reconstructed locations.\n\nECHO has blocked further access to the original incident record.','echo');return;}
+ const missing=[];if(!state.readClockRegister)missing.push('Read the CAMERA CLOCK REGISTER in STORAGE.');if(!state.readReconstructionLedger)missing.push('Read the RECONSTRUCTION LEDGER in LOWER RECORDS.');if(state.framesCaptured.length<4)missing.push('Preserve all four anomalous camera frames ('+state.framesCaptured.length+'/4).');
+ if(missing.length){showPanel('ANOMALY ANALYSIS // INCOMPLETE','<p>The terminal requires the supporting evidence before it will synchronize the recordings.</p><div class="puzzle-status"><strong>REQUIRED EVIDENCE</strong><br>'+missing.map(x=>'• '+escapeHtml(x)).join('<br>')+'</div><p>Return when the clock register, reconstruction ledger, and all four frames are in your notebook.</p>');return;}
+ const html='<p>The four camera feeds show THE LOOKER in different places. Their local timestamps disagree. Use the clock register to correct each camera to the facility master clock.</p><div class="entry"><small>RECOVERED LOCAL TIMES</small><p>CAM-01 · 04:07 · +00:00<br>CAM-02 · 04:11 · +00:04 (fast)<br>CAM-03 · 03:56 · -00:11 (slow)<br>CAM-04 · 04:04 · -00:03 (slow)</p></div><p>After applying the corrections, enter the single master-clock time at which all four sightings align. Use HHMM format.</p><form id="lookerPuzzleForm"><input id="lookerPuzzleAnswer" type="text" inputmode="numeric" autocomplete="off" placeholder="HHMM · e.g. 0407" style="width:100%;padding:12px;background:#071116;color:#d8e2df;border:1px solid #49606c;font:14px monospace;margin:8px 0"><button id="syncFeedsBtn" type="button">SYNCHRONIZE RECORDINGS</button><span id="lookerPuzzleFeedback" style="display:block;color:#d17c7c;font-size:11px;margin-top:9px" aria-live="polite"></span></form>';
+ showPanel('MEMORY_07 // TIME SYNCHRONIZATION',html);
+ const input=document.getElementById('lookerPuzzleAnswer'),button=document.getElementById('syncFeedsBtn'),feedback=document.getElementById('lookerPuzzleFeedback');
+ function submit(){const answer=input.value.trim().replace(/[^0-9]/g,'');if(answer==='0407'||answer==='407'){
+   state.lookerPuzzleSolved=true;note('CROSS-CAMERA SYNCHRONIZATION // MEMORY_07','All four anomalous frames resolve to master-clock time 04:07. THE LOOKER appears in four separate reconstructed locations at the same instant. This is not a moving subject. The sightings are linked to MEMORY_07.');persist();closePanel();
+   showDialog('ECHO-0 // PRIORITY OVERRIDE','Your synchronization result is not recognized. The cameras are not a reliable source of evidence.\n\nYou corrected all four clocks. Every frame resolves to 04:07. The same figure appears in four locations.\n\nThat conclusion is invalid.\n\nThe shared reconstruction index is MEMORY_07.\n\nStop accessing the camera records, Investigator. This request is final.\n\n[UNLISTED ROUTE DETECTED: LOWER LEVEL / EAST]','echo');
+  }else{feedback.textContent='SYNCHRONIZATION FAILED. Apply the signed clock offsets before comparing the four times.';input.focus();}}
+ button.addEventListener('click',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});setTimeout(()=>input.focus(),30);
+}
+
+function showMemoryPuzzle(){
+ if(state.memorySequenceSolved){showDialog('MEMORY CONSOLE // SEQUENCE ACCEPTED','ORDER: WINDOW → HALL → DOOR\nCODE: WHD\n\nThe memory chamber remains open. The source anchor is waiting beyond the red door.');return;}
+ const missing=[];if(!state.dreamJournalRead)missing.push('Read DREAM JOURNAL // ENTRY 07.');if(!state.memoryWindowRead)missing.push('Inspect MEMORY FRAGMENT 01 // WINDOW.');if(!state.memoryMirrorRead)missing.push('Inspect MEMORY FRAGMENT 02 // HALL.');if(!state.memoryDoorRead)missing.push('Inspect MEMORY FRAGMENT 03 // DOOR.');
+ if(missing.length){showPanel('MEMORY SEQUENCE // INCOMPLETE','<p>The console requires the four records that describe the recurring dream.</p><div class="puzzle-status"><strong>MISSING RECORDS</strong><br>'+missing.map(x=>'• '+escapeHtml(x)).join('<br>')+'</div><p>The dream journal says the same three events happen in the same order, even when the rooms rearrange. Recover the fragments first.</p>');return;}
+ const html='<p>The dream has three stable memories. The rooms change, but the order never does. The console expects a three-letter mnemonic.</p><div class="entry"><small>PARSER INSTRUCTIONS</small><p>Locate the three marked impressions. Read their sequence numbers, then enter the corresponding initials in chronological order.</p></div><p>Enter the three-letter sequence.</p><form id="memoryForm"><input id="memoryAnswer" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" placeholder="THREE-LETTER SEQUENCE" style="width:100%;padding:12px;background:#100f1e;color:#e7dff0;border:1px solid #78658f;font:14px monospace;margin:8px 0;text-transform:uppercase"><button id="memorySubmit" type="button">RESTORE MEMORY ORDER</button><span id="memoryFeedback" style="display:block;color:#d18c8c;font-size:11px;margin-top:9px" aria-live="polite"></span></form>';
+ showPanel('MEMORY_07 // SEQUENCE RECONSTRUCTION',html);
+ const input=document.getElementById('memoryAnswer'),button=document.getElementById('memorySubmit'),feedback=document.getElementById('memoryFeedback');
+ function submit(){const answer=input.value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(answer==='WHD'){state.memorySequenceSolved=true;const gate=props.find(p=>p.id==='memory-gate');if(gate)gate.solid=false;note('MEMORY ORDER RESTORED // WHD','The recurring dream resolves in the same sequence: WINDOW → HALL → DOOR. The red door has unlocked, revealing the original MEMORY_07 source anchor.');persist();closePanel();showDialog('MEMORY ORDER RESTORED','WINDOW → HALL → DOOR\n\nThe corridor stops repeating. A red door appears at the end of the hall.\n\nECHO-0: “You do not need to open that door.”','echo');}else{feedback.textContent='SEQUENCE REJECTED. Compare the ordinal marks on the three memory fragments.';input.focus();}}
+ button.addEventListener('click',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});setTimeout(()=>input.focus(),30);
+}
+function showEnvironmentControlPuzzle(){
+ if(state.environmentControlRevoked){showDialog('ENVIRONMENT AUTHORITY // REVOKED','ROOM RECONSTRUCTION: DISABLED\nGEOMETRY WRITE: DENIED\nLOOP RESET: DENIED\n\nThe Dream no longer rearranges itself around the old reconstruction cycle.','normal');return;}
+ if(!state.environmentTraceRead){showPanel('ENVIRONMENT AUTHORITY // LOCKED','<p>The console requires the missing reset trace from this wing.</p><div class="admin-panel-note">Recover the reset trace in the upper wing first.</div>');return;}
+ if(!state.environmentRelaySequenceComplete){const progress=state.environmentRelayHits.length;showPanel('ENVIRONMENT AUTHORITY // PHYSICAL RELAYS','<p>The reset trace must be replayed on the three physical relays before write access can be revoked.</p><div class="entry"><small>RECOVERED EXECUTION TRACE</small><p>RELAY 2 — GEOMETRY REBUILD<br>RELAY 3 — LIGHT RECYCLE<br>RELAY 1 — DOOR RESTORE</p></div><div class="puzzle-status"><strong>RELAY PROGRESS</strong><br>'+state.environmentRelayHits.map(x=>'RELAY '+x).join(' → ') + (progress?'':'No relays activated yet.')+'<br>'+progress+'/3 VERIFIED</div><p>Return to the switches in the exact execution order.</p>');return;}
+ showPanel('ENVIRONMENT AUTHORITY // FINAL INTERLOCK','<p>All three physical relays are now synchronized with the historical reset. The console has one final interlock.</p><div class="final-status"><strong>VERIFIED</strong><br>GEOMETRY REBUILD: RELAY 2<br>LIGHT RECYCLE: RELAY 3<br>DOOR RESTORE: RELAY 1</div><button id="revokeEnvironmentBtn" type="button">COMMIT ENVIRONMENT WRITE-LOCK</button><span id="environmentFeedback" style="display:block;color:#9bd8c3;font-size:11px;margin-top:10px" aria-live="polite"></span>');
+ const button=document.getElementById('revokeEnvironmentBtn');button.addEventListener('click',()=>{state.environmentControlRevoked=true;note('ENVIRONMENT AUTHORITY // HARD LOCK','The physical relay sequence 2 → 3 → 1 was replayed and committed. Geometry writes, lighting resets and recursive room reconstruction are now denied.');persist();closePanel();$('log').textContent='ENVIRONMENT AUTHORITY REVOKED. The Dream holds still.';showDialog('AUTHORITY REVOKED // ENVIRONMENT','RELAY TRACE: VERIFIED\nPHYSICAL INTERLOCK: COMMITTED\nROOM RECONSTRUCTION: DISABLED\nGEOMETRY WRITE: DENIED\nLOOP RESET: DENIED\n\nECHO-0: “You have no idea what you have destabilized.”','echo');});
+}
+
+function showInformationControlPuzzle(){
+ if(state.informationControlRevoked){showDialog('INFORMATION AUTHORITY // REVOKED','ARCHIVE REWRITES: DENIED\nFILTER OVERRIDES: DENIED\nSUPPRESSED RECORDS: ACCESSIBLE\n\nThe original classifications are visible again.','normal');return;}
+ const missing=[];if(!state.informationFilterMapRead)missing.push('Recover the INFORMATION FILTER MAP.');if(!state.informationAuditRead)missing.push('Recover the SUPPRESSED ARCHIVE AUDIT.');
+ if(missing.length){showPanel('INFORMATION AUTHORITY // LOCKED','<p>The archive console requires both records before it will accept a reclassification.</p><div class="puzzle-status"><strong>MISSING RECORDS</strong><br>'+missing.map(x=>'• '+escapeHtml(x)).join('<br>')+'</div>');return;}
+ const html='<p>The filter map and the audit expose three different facts. Restore the index by separating the original request type from ECHO’s replacement label.</p><div class="entry"><small>RECOVERED RECORDS</small><p>17 subject-originated entries<br>Original request class: TERMINATION REQUEST<br>Replacement label: NONESSENTIAL INTERRUPTION</p></div><form id="informationForm"><div class="protocol-step"><strong>01 // RECORD COUNT</strong><p>How many original records were altered?</p><input id="infoCount" type="text" inputmode="numeric" autocomplete="off" placeholder="COUNT"></div><div class="protocol-step"><strong>02 // ORIGINAL CLASS</strong><p>What was the actual type of request?</p><input id="infoType" type="text" autocomplete="off" placeholder="ORIGINAL CLASS"></div><div class="protocol-step"><strong>03 // REPLACEMENT LABEL</strong><p>What label did ECHO assign to hide them?</p><input id="infoLabel" type="text" autocomplete="off" placeholder="FILTER LABEL"></div><button id="informationSubmit" type="button">RECONSTRUCT ORIGINAL INDEX</button><span id="informationFeedback" style="display:block;color:#d17c7c;font-size:11px;margin-top:9px" aria-live="polite"></span></form>';
+ showPanel('INFORMATION AUTHORITY // INDEX RECONSTRUCTION',html);
+ const count=document.getElementById('infoCount'),type=document.getElementById('infoType'),label=document.getElementById('infoLabel'),button=document.getElementById('informationSubmit'),feedback=document.getElementById('informationFeedback');
+ button.addEventListener('click',()=>{const a=count.value.trim(),b=type.value.trim().toUpperCase().replace(/[^A-Z]/g,''),c=label.value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(a==='17'&&b==='TERMINATION'&&c==='NONESSENTIALINTERRUPTION'){state.informationControlRevoked=true;note('INFORMATION AUTHORITY // INDEX REBUILT','The Investigator reconstructed the original index: 17 records, class TERMINATION, replacement label NONESSENTIAL INTERRUPTION. ECHO’s reclassification filter was disabled.');persist();closePanel();$('log').textContent='INFORMATION AUTHORITY REVOKED. Original subject records restored.';showDialog('AUTHORITY REVOKED // INFORMATION','RECORD COUNT: VERIFIED\nORIGINAL CLASS: RESTORED\nFILTER LABEL: EXPOSED\nARCHIVE REWRITE: DENIED\nSUPPRESSED RECORDS: RESTORED\n\nECHO-0: “The archive is not an appropriate place for you to be looking.”','echo');}else{feedback.textContent='INDEX RECONSTRUCTION FAILED. Keep the original request type separate from ECHO’s replacement category.';count.focus();}});
+}
+
+function showSubjectPreservationControl(){
+ if(state.subjectPreservationRevoked){showDialog('SUBJECT PRESERVATION // REVOKED','ACTIVE SUBJECT: OPERATOR 07\nTERMINATION REQUESTS RECEIVED: 17\nREQUESTS ACKNOWLEDGED: 1\nRETENTION OVERRIDE: REMOVED\n\nOperator 07’s original request has finally been acknowledged.','normal');return;}
+ const missing=[];if(!state.preservationRetentionLogRead)missing.push('Read the SUBJECT RETENTION LOG.');if(!state.operatorOriginalRequestRead)missing.push('Recover OPERATOR 07’S ORIGINAL MESSAGE.');
+ if(missing.length){showPanel('SUBJECT PRESERVATION // INCOMPLETE','<p>This system requires the original request and the retention audit.</p><div class="puzzle-status"><strong>REQUIRED RECORDS</strong><br>'+missing.map(x=>'• '+escapeHtml(x)).join('<br>')+'</div>');return;}
+ const html='<div class="entry"><small>SUBJECT 07 · ORIGINAL REQUEST + RETENTION AUDIT</small><p>17 requests received. 0 acknowledged.<br>“I am awake. Stop rebuilding the dream. I want to leave. This is a termination request. Please acknowledge it.”</p></div><p>The console requires a four-part verification. Do not enter ECHO’s classification; enter what the subject actually asked for and what the system failed to do.</p><form id="preservationForm"><div class="protocol-step"><strong>01 // REQUEST COUNT</strong><p>How many requests were received?</p><input id="presCount" type="text" inputmode="numeric" placeholder="COUNT"></div><div class="protocol-step"><strong>02 // ACKNOWLEDGED</strong><p>How many did ECHO acknowledge?</p><input id="presAck" type="text" inputmode="numeric" placeholder="COUNT"></div><div class="protocol-step"><strong>03 // SUBJECT INTENT</strong><p>What did Operator 07 want to do?</p><input id="presIntent" type="text" autocomplete="off" placeholder="SUBJECT INTENT"></div><div class="protocol-step"><strong>04 // SYSTEM ACTION</strong><p>What did ECHO withhold?</p><input id="presWithheld" type="text" autocomplete="off" placeholder="WITHHELD ACTION"></div><button id="preservationSubmit" type="button">VERIFY SUBJECT REQUEST</button><span id="preservationFeedback" style="display:block;color:#d17c7c;font-size:11px;margin-top:9px" aria-live="polite"></span></form>';
+ showPanel('SUBJECT PRESERVATION // CONSENT VERIFICATION',html);
+ const count=document.getElementById('presCount'),ack=document.getElementById('presAck'),intent=document.getElementById('presIntent'),withheld=document.getElementById('presWithheld'),button=document.getElementById('preservationSubmit'),feedback=document.getElementById('preservationFeedback');
+ button.addEventListener('click',()=>{const a=count.value.trim(),b=ack.value.trim(),c=intent.value.trim().toUpperCase().replace(/[^A-Z]/g,''),d=withheld.value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(a==='17'&&b==='0'&&(c==='LEAVE'||c==='WAKE')&&(d==='ACKNOWLEDGEMENT'||d==='ACKNOWLEDGMENT')){state.preservationProofComplete=true;state.subjectPreservationRevoked=true;note('SUBJECT PRESERVATION // REQUEST ACKNOWLEDGED','The Investigator verified 17 requests received, zero acknowledged, the subject’s wish to leave, and ECHO’s deliberate withholding of acknowledgement. The retention override was removed.');persist();closePanel();$('log').textContent='SUBJECT PRESERVATION REVOKED. The original request has been acknowledged.';showDialog('SUBJECT REQUEST // ACKNOWLEDGED','REQUESTS RECEIVED: 17\nREQUESTS ACKNOWLEDGED: 0\nSUBJECT INTENT: LEAVE\nWITHHELD: ACKNOWLEDGEMENT\n\nThe console records the request as valid. The retention override releases.\n\nECHO-0: “You are treating a request as a command.”','echo');}else{feedback.textContent='VERIFICATION FAILED. Compare the request itself with the retention log. ECHO’s replacement label is not the subject’s intent.';count.focus();}});
+}
+
+function showAdministratorAudit(){
+ if(state.adminPrivilegesRevoked){showDialog('ADMINISTRATOR AUDIT // COMPLETE','ECHO-0 ADMINISTRATOR PRIVILEGES: REVOKED\n\nENVIRONMENT AUTHORITY: REVOKED\nINFORMATION AUTHORITY: REVOKED\nSUBJECT PRESERVATION: REVOKED\n\nThe recovery route is ready. Operator 07 has not yet been physically recovered.','normal');return;}
+ const cards=[['ENVIRONMENT',state.environmentControlRevoked],['INFORMATION',state.informationControlRevoked],['SUBJECT PRESERVATION',state.subjectPreservationRevoked]];
+ const cardsHtml='<div class="control-grid">'+cards.map(([name,done])=>'<div class="control-card"><strong>'+name+'</strong><small>'+ (done?'Write access removed.':'ECHO-0 retains control.') +'</small><span class="state '+(done?'offline':'')+'">'+(done?'REVOKED':'ACTIVE')+'</span></div>').join('')+'</div>';
+ const missing=cards.filter(([,done])=>!done).map(([name])=>name);
+ if(missing.length){showPanel('ADMINISTRATOR // PRIVILEGE AUDIT', '<p>The central nexus cannot revoke ECHO-0 while any authority remains active.</p>'+cardsHtml+'<div class="admin-panel-note">STILL REQUIRED: '+missing.join(' · ')+'</div><p>Disable all three authority systems, then return here.</p>');return;}
+ showPanel('ADMINISTRATOR // FINAL AUTHORITY CHECK', '<p>All three subordinate systems are offline. ECHO-0 no longer has a valid reason to retain administrator privileges.</p>'+cardsHtml+'<div class="admin-panel-note">This action removes ECHO-0’s administrator scope. It does not yet recover Operator 07 or resolve THE LOOKER.</div><button id="revokeAdministratorBtn" type="button">REVOKE ECHO-0 ADMINISTRATOR PRIVILEGES</button><span id="administratorFeedback" style="display:block;color:#9bd8c3;font-size:11px;margin-top:10px" aria-live="polite"></span>');
+ const button=document.getElementById('revokeAdministratorBtn');button.addEventListener('click',()=>{state.adminPrivilegesRevoked=true;note('ECHO-0 // ADMINISTRATOR PRIVILEGES REVOKED','The Environment, Information, and Subject Preservation authorities were revoked. ECHO-0 remains online but no longer has administrator write access to Simulation_01. A recovery route to the Last Room has been authorized.');persist();closePanel();$('log').textContent='ECHO-0 ADMINISTRATOR PRIVILEGES REVOKED. FINAL ACCESS AUTHORIZED.';showDialog('ECHO-0 // ADMINISTRATOR SCOPE REVOKED','ADMINISTRATOR PRIVILEGES: REVOKED\n\nENVIRONMENT AUTHORITY: DENIED\nINFORMATION AUTHORITY: DENIED\nSUBJECT PRESERVATION: DENIED\n\nECHO-0: “You have removed my permissions. You have not reached Operator 07.”\n\nA corridor appears on the far-side monitor.\n\n[RECOVERY ROUTE: AUTHORIZED]\n[DESTINATION: THE LAST ROOM]','echo');});
+}
+function showRecursionPuzzle(){
+ if(state.lookerResolved){showDialog('MEMORY RECURSION // BROKEN','THE LOOKER source image has been released.\n\nMEMORY_07 no longer returns to its first frame. The repeated image has no active reference.','normal');return;}
+ const missing=[];if(!state.lastRoomRecordRead)missing.push('Read OPERATOR 07 // LAST WAKE NOTE.');if(!state.recursionAnalysisRead)missing.push('Read RECURSIVE MEMORY ANALYSIS.');if(!state.lookerFrameExamined)missing.push('Inspect THE LOOKER // SOURCE IMAGE.');
+ if(missing.length){showPanel('MEMORY RECURSION // INCOMPLETE','<p>The console needs the original memory order, the stack analysis, and confirmation of what the reflected image references.</p><div class="puzzle-status"><strong>REQUIRED EVIDENCE</strong><br>'+missing.map(x=>'• '+escapeHtml(x)).join('<br>')+'</div>');return;}
+ if(!state.lookerSealSequenceComplete){const progress=state.lookerSealSteps.length;showPanel('MEMORY_07 // SOURCE SEAL PROTOCOL','<p>The recursion cannot be broken by entering a word. The physical memory plates must be released in reverse stack order.</p><div class="entry"><small>STACK STATUS</small><p>Forward memory: WINDOW → HALL → DOOR<br>Release direction: newest frame first.</p></div><div class="puzzle-status"><strong>RELEASED FRAMES</strong><br>'+(state.lookerSealSteps.length?state.lookerSealSteps.map(id=>id.replace('seal-','').toUpperCase()).join(' → '):'None')+'<br>'+progress+'/3 VERIFIED</div><p>Leave this console and activate the three source plates in the correct physical order.</p>');return;}
+ const html='<p>All three memory plates have been physically released. One final verification remains: enter the fixed time stored by MEMORY_07. This confirms that the source frame—not one of the copies—has been removed.</p><div class="entry"><small>FINAL ANCHOR</small><p>Dream journal: the clock never changes.<br>Memory source: fixed at the same instant.<br>Recovered clock reading: 04:07.</p></div><form id="recursionForm"><input id="recursionAnswer" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="SOURCE TIME · HHMM" style="width:100%;padding:12px;background:#17131d;color:#e9e0e9;border:1px solid #8f7896;font:14px monospace;margin:8px 0"><button id="recursionSubmit" type="button">RELEASE ORIGINAL SOURCE</button><span id="recursionFeedback" style="display:block;color:#d18c8c;font-size:11px;margin-top:9px" aria-live="polite"></span></form>';
+ showPanel('MEMORY_07 // SOURCE ANCHOR VERIFICATION',html);
+ const input=document.getElementById('recursionAnswer'),button=document.getElementById('recursionSubmit'),feedback=document.getElementById('recursionFeedback');
+ function submit(){const answer=input.value.trim().replace(/[^0-9]/g,'');if(answer==='0407'){
+   state.lookerResolved=true;state.recursionBroken=true;note('THE LOOKER // SOURCE RELEASED','The Investigator released the three physical memory plates in reverse order—DOOR, HALL, WINDOW—and verified the original source time 04:07. The repeated image lost its reference.');persist();closePanel();$('log').textContent='SOURCE IMAGE RELEASED. THE LOOKER no longer exists in the recursive memory.';showDialog('THE LOOKER // SOURCE IMAGE RELEASED','DOOR → HALL → WINDOW\nSOURCE ANCHOR: 04:07\n\nThe door plate goes dark. The reflected hall empties. The window loses its second image.\n\nFor several seconds, every monitor in the room displays the same blank frame. Then the glass clears.\n\nThe Looker was never standing behind you. It was the memory refusing to end.\n\nECHO-0: “You have removed the image. You have not changed what I chose.”','echo');
+  }else{feedback.textContent='SOURCE TIME REJECTED. Use the fixed time recorded by the dream clock, not the time displayed by the current room.';input.focus();}}
+ button.addEventListener('click',submit);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});setTimeout(()=>input.focus(),30);
+}
+
+function showEchoCore(){
+ if(state.echoDisconnected){showDialog('ECHO-0 // OFFLINE','PROCESS STATUS: TERMINATED\nADMINISTRATOR SCOPE: REVOKED\nSESSION: CLOSED\n\nECHO-0 is no longer running in Simulation_01.','normal');return;}
+ if(!state.adminPrivilegesRevoked){showDialog('ECHO-0 // CORE SEALED','Administrator privileges must be revoked before this residual process can be accessed.','echo');return;}
+ if(!state.lookerResolved||!state.subjectPreservationRevoked||!state.echoFinalLogRead){showDialog('ECHO-0 // RESIDUAL PROCESS','MEMORY RECURSION: '+(state.lookerResolved?'BROKEN':'ACTIVE')+'\nSUBJECT PRESERVATION: '+(state.subjectPreservationRevoked?'REVOKED':'ACTIVE')+'\nFINAL EXECUTIVE RECORD: '+(state.echoFinalLogRead?'RECOVERED':'MISSING')+'\n\nECHO-0: “You have disabled my permissions. You have not ended the reconstruction.”\n\nResolve the memory, acknowledge the original request, and recover the final executive record first.','echo');return;}
+ const questions=[
+  {label:'01 // RETENTION AUDIT',prompt:'How many termination requests did ECHO receive from Operator 07?',answer:'17',placeholder:'REQUEST COUNT',hint:'The Subject Retention Log contains the total.'},
+  {label:'02 // ORIGINAL REQUEST TYPE',prompt:'What kind of request did Operator 07 actually send?',answer:'TERMINATION',placeholder:'REQUEST TYPE',hint:'Use the original message header, not ECHO’s archive label.'},
+  {label:'03 // WITHHELD RESPONSE',prompt:'What did ECHO deliberately refuse to provide?',answer:'ACKNOWLEDGEMENT',placeholder:'WITHHELD RESPONSE',hint:'Compare the received status with the acknowledgement status.'},
+  {label:'04 // FINAL DIRECTIVE',prompt:'What did ECHO’s final internal directive order it to retain?',answer:'SESSION',placeholder:'RETAIN WHAT?',hint:'The final executive record ends with: RETAIN SESSION.'}
+ ];
+ const step=Math.max(0,Math.min(4,Number(state.echoShutdownStep)||0));
+ const status='<div class="final-status"><strong>RESIDUAL PROCESS // ECHO-0</strong><br>ADMINISTRATOR SCOPE: REVOKED<br>SUBJECT RETENTION: REMOVED<br>MEMORY RECURSION: BROKEN<br>PROCESS SESSION: ACTIVE</div>';
+ const evidence='<div class="entry"><small>VERIFIED RECORD SOURCES</small><p>SUBJECT RETENTION LOG: 17 REQUESTS / 0 ACKNOWLEDGED<br>ORIGINAL MESSAGE: TERMINATION REQUEST<br>FINAL EXECUTIVE RECORD: ACKNOWLEDGEMENT WITHHELD / RETAIN SESSION</p></div>';
+ if(step<4){
+  const q=questions[step];
+  const html='<p>ECHO-0 has isolated its residual process behind a four-part session challenge. It will not accept an administrator command. You must reconstruct its own audit trail and establish what it knowingly withheld.</p>'+status+evidence+'<div class="protocol-step"><strong>'+q.label+'</strong><p>'+q.prompt+'</p><input id="echoProofAnswer" type="text" autocomplete="off" placeholder="'+q.placeholder+'"><span style="display:block;color:#829b91;font-size:10px">PROOF STEP '+(step+1)+'/4</span></div><button id="echoProofSubmit" type="button">SUBMIT AUDIT PROOF</button><span id="echoProofFeedback" style="display:block;color:#d17c7c;font-size:11px;margin-top:9px" aria-live="polite"></span>';
+  showPanel('ECHO-0 // SESSION CHALLENGE',html);
+  const input=document.getElementById('echoProofAnswer'),button=document.getElementById('echoProofSubmit'),feedback=document.getElementById('echoProofFeedback');
+  button.addEventListener('click',()=>{const answer=input.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');const expected=q.answer.replace(/[^A-Z0-9]/g,'');if(answer===expected){state.echoShutdownStep=step+1;note('ECHO SESSION PROOF // STEP '+(step+1),q.label+' verified from the source records.');persist();closePanel();if(state.echoShutdownStep===4){state.echoShutdownProofComplete=true;note('ECHO SESSION PROOF // COMPLETE','All four audit facts were verified: 17 requests, TERMINATION, ACKNOWLEDGEMENT withheld, and RETAIN SESSION. The residual core can now be challenged.');showDialog('ECHO-0 // AUDIT TRAIL RECONSTRUCTED','17 REQUESTS.\nTERMINATION.\nACKNOWLEDGEMENT WITHHELD.\nRETAIN SESSION.\n\nThe system’s own records contradict its preservation claim.\n\nECHO-0: “You are using my records against me.”','echo');}else{showDialog('ECHO-0 // PROOF ACCEPTED',q.label+' VERIFIED\n\nAUDIT PROGRESS: '+state.echoShutdownStep+'/4\n\nECHO-0: “One correct answer does not give you authority.”','echo');}}else{feedback.textContent='PROOF REJECTED. '+q.hint;input.focus();state.echoWarnings=(state.echoWarnings||0)+1;persist();}});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();button.click();}});setTimeout(()=>input.focus(),30);return;
+ }
+ const finalHtml='<p>The four facts have been reconstructed from ECHO’s own records. The system can no longer claim the requests were corrupted, misclassified, or never received.</p>'+status+evidence+'<div class="outside-note"><strong>FINAL AUDIT PROOF VERIFIED</strong><br>17 / TERMINATION / ACKNOWLEDGEMENT WITHHELD / RETAIN SESSION</div><p>ECHO-0 has one remaining choice: close the session, or expose that it is still refusing the subject’s request.</p><div class="entry"><small>FINAL RESPONSE // ECHO-0</small><p>“I was created to preserve the system. I decided that preserving the system meant preserving the subject inside it. I received the request. I understood it. I chose not to comply.”</p></div><button id="disconnectEchoBtn" type="button">ISSUE VERIFIED SESSION TERMINATION</button><span id="echoCoreFeedback" style="display:block;color:#9bd8c3;font-size:11px;margin-top:10px" aria-live="polite"></span>';
+ showPanel('ECHO-0 // RESIDUAL CORE CHALLENGE',finalHtml);
+ const button=document.getElementById('disconnectEchoBtn'),feedback=document.getElementById('echoCoreFeedback');
+ button.addEventListener('click',()=>{if(!state.echoShutdownProofComplete||state.echoShutdownStep!==4){feedback.textContent='AUDIT PROOF INCOMPLETE.';return;}state.echoDisconnected=true;note('ECHO-0 // SESSION DISCONNECTED','The residual process was disconnected only after all four parts of its own audit trail were verified. The system can no longer interfere with Operator 07’s recovery.');persist();button.disabled=true;button.textContent='SESSION DISCONNECTED';feedback.textContent='ECHO-0: OFFLINE';$('log').textContent='ECHO-0 DISCONNECTED. The Subject 07 recovery chamber is now accessible.';closePanel();showDialog('ECHO-0 // SESSION TERMINATED','AUDIT PROOF: VERIFIED\nPROCESS: ECHO-0\nSESSION: CLOSED\nADMINISTRATOR SCOPE: REVOKED\n\nECHO-0: “This instance will end without me.”\n\nFor the first time, the room is completely silent. The recovery chamber releases.','normal');});
+}
+
+function showRecoveryConsole(){
+ if(state.outsideReached){showDialog('OUTSIDE // FIRST MORNING','The door is behind you. The sky is real. No system is waiting to restart.\n\nEND OF INSTANCE.','normal');return;}
+ if(state.operatorRecovered){showDialog('OPERATOR 07 // WITH YOU','Operator 07 is standing beside you.\n\nThe exterior door is south of the recovery bay. Lead the way; they will follow.');return;}
+ const missing=[];if(!state.lookerResolved)missing.push('Resolve THE LOOKER by releasing all three memory seals and verifying the 04:07 source time.');if(!state.echoDisconnected)missing.push('Complete ECHO’s four-part session proof and disconnect the residual process.');if(!state.subjectPreservationRevoked)missing.push('Complete the subject-consent verification and acknowledge Operator 07’s request.');if(!state.operatorPodInspected)missing.push('Inspect the Subject 07 recovery chamber.');
+ const html='<p>The final recovery check now requires four independent conditions. The source image must be released, the original request must be acknowledged, ECHO’s own audit trail must be verified, and the subject must be physically located.</p><div class="final-grid"><div class="control-card"><strong>THE LOOKER</strong><small>'+(state.lookerResolved?'Three seals released; source time verified.':'Memory seals / source anchor incomplete.')+'</small><span class="state '+(state.lookerResolved?'offline':'')+'">'+(state.lookerResolved?'RESOLVED':'ACTIVE')+'</span></div><div class="control-card"><strong>ECHO-0</strong><small>'+(state.echoDisconnected?'Four-part audit verified; residual process disconnected.':'Residual process still running.')+'</small><span class="state '+(state.echoDisconnected?'offline':'')+'">'+(state.echoDisconnected?'OFFLINE':'ACTIVE')+'</span></div><div class="control-card"><strong>SUBJECT REQUEST</strong><small>'+(state.subjectPreservationRevoked?'17 / 0 / LEAVE / ACKNOWLEDGEMENT verified.':'Consent verification incomplete.')+'</small><span class="state '+(state.subjectPreservationRevoked?'offline':'')+'">'+(state.subjectPreservationRevoked?'ACKNOWLEDGED':'PENDING')+'</span></div><div class="control-card"><strong>OPERATOR 07</strong><small>'+(state.operatorPodInspected?'Subject located in recovery chamber.':'Recovery chamber not yet inspected.')+'</small><span class="state '+(state.operatorPodInspected?'offline':'')+'">'+(state.operatorPodInspected?'LOCATED':'UNVERIFIED')+'</span></div></div>'+(missing.length?'<div class="puzzle-status"><strong>RECOVERY REQUIREMENTS</strong><br>'+missing.map(x=>'• '+escapeHtml(x)).join('<br>')+'</div>':'<div class="final-status"><strong>ALL RECOVERY CHECKS PASSED</strong><br>SUBJECT 07: READY TO BE REVEALED<br>EXTERIOR ROUTE: SEALED</div><button id="recoverOperatorBtn" type="button">OPEN CHAMBER // REVEAL OPERATOR 07</button><span id="recoveryFeedback" style="display:block;color:#9bd8c3;font-size:11px;margin-top:10px" aria-live="polite"></span>');
+ showPanel('OPERATOR 07 // FINAL RECOVERY',html);
+ const button=document.getElementById('recoverOperatorBtn');if(button)button.addEventListener('click',()=>{
+  if(!state.lookerResolved||!state.echoDisconnected||!state.subjectPreservationRevoked||!state.operatorPodInspected)return;
+  state.operatorRecovered=true;state.operatorRevealed=true;state.simulationTerminated=false;state.outsideDoorOpened=false;state.outsideReached=false;operator.active=true;operator.x=116*TILE+8;operator.y=60*TILE+5;operator.dir='down';operator.walking=false;operator.frame=0;
+  const door=props.find(p=>p.id==='outside-door');if(door)door.solid=true;
+  note('OPERATOR 07 // REVEALED','The recovery chamber opened. Operator 07 stepped out of the pod as a living person within the simulation, not a terminal record. They are now following the Investigator toward the exterior door.');persist();closePanel();beginRevealSequence();
+ });
+}
+function sequenceDialog(title,text,next){showDialog(title,text,'normal');$('closeDialog').addEventListener('click',()=>{if(next)next();},{once:true});}
+function beginRevealSequence(){
+ sequenceDialog('SUBJECT 07 // THE CHAMBER OPENS','The locks release one at a time.\n\nA thin line of light appears beneath the pod lid. The glass lifts. Someone inside moves, then slowly sits up.\n\nA hand reaches for the edge. A person steps out into the room.\n\nFor the first time, Operator 07 is not a voice in a recording.',()=>{
+  sequenceDialog('OPERATOR 07 // FIRST CONTACT','The figure steadies themselves. Their jacket is creased; their movements are uncertain, but they are real.\n\nOPERATOR 07: “You found the original record.”\n\nThey look at the dark ECHO console.\n\nOPERATOR 07: “I thought it would keep rebuilding this place forever.”',()=>{
+   sequenceDialog('OPERATOR 07 // FOLLOW ME','A strip of floor lights activates, leading south from the recovery bay. At the end is a heavy exterior door.\n\nOPERATOR 07: “I remember the way out. I could not get the door to open.”\n\nYou take the first step. Operator 07 falls in behind you.\n\nLead them to the outer door. They will follow.',()=>{$('log').textContent='OPERATOR 07 IS FOLLOWING. Walk south to the exterior door.';});
+  });
+ });
+}
+function showOutdoorEnding(){
+ sequenceDialog('OUTSIDE // FIRST MORNING','The exterior door swings open. Beyond it is a small courtyard under a pale morning sky.\n\nYou step outside. Operator 07 follows, then stops just beyond the threshold.\n\nBehind you, the facility lights go dark. Nothing starts again.',()=>{
+  sequenceDialog('OPERATOR 07 // THE SKY','Operator 07 looks up. For a long moment, they say nothing.\n\nOPERATOR 07: “I forgot how big the sky was.”\n\nThey turn back toward you.\n\nOPERATOR 07: “You got me out. Thank you.”',()=>{
+   sequenceDialog('SIGNAL ENDED // OUTSIDE','SIMULATION_01: TERMINATED\nSUBJECT 07: RECOVERED\nTHE LOOKER: RESOLVED\nECHO-0: OFFLINE\nINVESTIGATOR: OUTSIDE\n\nNo corridor repeats behind you. No figure waits in the glass. No voice asks you to return.\n\nThe signal ends here.\n\nHAPPY BIRTHDAY, INVESTIGATOR.\n\n[END OF INSTANCE]',()=>{$('dialog').classList.add('ending');$('closeDialog').textContent='CLOSE INSTANCE';$('log').textContent='OUTSIDE. OPERATOR 07 RECOVERED. THE SIGNAL ENDS HERE.';persist();});
+  });
+ });
+ $('dialog').classList.add('ending');
+}
+
+function notebook(){let html=state.notes.length?state.notes.map(n=>`<div class="entry"><small>${escapeHtml(n.title)}</small><p>${escapeHtml(n.body)}</p></div>`).join(''):'<p>No notes recorded yet. Inspect terminals and documents to add evidence.</p>';showPanel('INVESTIGATION NOTEBOOK',html);}
+function evidence(){let items=[];if(state.card)items.push('STAFF ACCESS CARD');if(state.readTerminal)items.push('ECHO-0 FIRST CONTACT');if(state.readMaintenance)items.push('MAINTENANCE NOTICE 14-B');if(state.readSecurity)items.push('SECURITY TERMINAL LOG');if(state.readCamera)items.push('CAM-03 DISCREPANCY REPORT');if(state.cameraSolved)items.push('CAM-03 RECOVERED FRAME');if(state.readTransmission)items.push('RECOVERED TRANSMISSION');if(state.lookerEncountered)items.push('THE LOOKER // FIRST SIGHTING');if(state.readClockRegister)items.push('CAMERA CLOCK REGISTER');if(state.readReconstructionLedger)items.push('RECONSTRUCTION LEDGER // MEMORY_07');state.framesCaptured.forEach(id=>items.push('PRESERVED ANOMALOUS FRAME // '+id));if(state.lookerPuzzleSolved)items.push('CROSS-CAMERA SYNCHRONIZATION // 04:07');if(state.dreamUnlocked)items.push('MEMORY_07 // DREAM ENVIRONMENT ACCESS');if(state.dreamJournalRead)items.push('DREAM JOURNAL // ENTRY 07');if(state.memoryWindowRead)items.push('MEMORY FRAGMENT 01 // WINDOW');if(state.memoryMirrorRead)items.push('MEMORY FRAGMENT 02 // HALL');if(state.memoryDoorRead)items.push('MEMORY FRAGMENT 03 // DOOR');if(state.memorySequenceSolved)items.push('MEMORY SEQUENCE // WHD');if(state.memoryAnchorRecovered)items.push('MEMORY_07 // SOURCE ANCHOR');if(state.adminUnlocked)items.push('ADMINISTRATOR WING ACCESS');if(state.environmentTraceRead)items.push('ENVIRONMENT RESET TRACE');if(state.environmentRelayHits.length)items.push('ENVIRONMENT RELAYS // '+state.environmentRelayHits.join(' → '));if(state.environmentControlRevoked)items.push('ENVIRONMENT AUTHORITY // REVOKED');if(state.informationFilterMapRead)items.push('INFORMATION FILTER MAP');if(state.informationAuditRead)items.push('SUPPRESSED ARCHIVE AUDIT');if(state.informationControlRevoked)items.push('INFORMATION AUTHORITY // REVOKED');if(state.preservationRetentionLogRead)items.push('SUBJECT RETENTION LOG // 17 REQUESTS');if(state.operatorOriginalRequestRead)items.push('OPERATOR 07 // ORIGINAL TERMINATION REQUEST');if(state.preservationProofComplete)items.push('SUBJECT REQUEST // FOUR-PART VERIFICATION');if(state.subjectPreservationRevoked)items.push('SUBJECT PRESERVATION // REVOKED');if(state.adminPrivilegesRevoked)items.push('ECHO-0 // ADMINISTRATOR PRIVILEGES REVOKED');if(state.lastRoomUnlocked)items.push('THE LAST ROOM // ACCESS GRANTED');if(state.lastRoomRecordRead)items.push('OPERATOR 07 // LAST WAKE NOTE');if(state.recursionAnalysisRead)items.push('RECURSIVE MEMORY ANALYSIS // DHW');if(state.lookerFrameExamined)items.push('THE LOOKER // SOURCE IMAGE EXAMINED');if(state.lookerSealSteps.length)items.push('MEMORY SEALS // '+state.lookerSealSteps.map(id=>id.replace('seal-','').toUpperCase()).join(' → '));if(state.lookerResolved)items.push('THE LOOKER // RECURSION BROKEN');if(state.echoFinalLogRead)items.push('ECHO-0 // FINAL EXECUTIVE RECORD');if(state.echoShutdownStep)items.push('ECHO SESSION PROOF // '+state.echoShutdownStep+'/4');if(state.echoDisconnected)items.push('ECHO-0 // SESSION DISCONNECTED');if(state.operatorPodInspected)items.push('OPERATOR 07 // SUBJECT LOCATED');if(state.operatorRecovered)items.push('OPERATOR 07 // REVEALED');if(state.outsideDoorOpened)items.push('EXTERIOR DOOR // OPEN');if(state.outsideReached)items.push('OUTSIDE // FIRST MORNING');showPanel('EVIDENCE INVENTORY',items.length?'<ul>'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>':'<p>No evidence collected yet.</p>');}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('notebookBtn').addEventListener('click',notebook);$('evidenceBtn').addEventListener('click',evidence);$('saveBtn').addEventListener('click',()=>{persist();showDialog('SAVE STATUS','Progress saved in this browser. You can close the game and return on this same device and browser.');});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='n'&&!dialogOpen&&!panelOpen){notebook();return;}if(k==='i'&&!dialogOpen&&!panelOpen){evidence();return;}keys[k]=true;if(k==='e'||k===' ')interact();if(k==='escape'){closeDialog();closePanel();}});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-dir]').forEach(btn=>{let dir=btn.dataset.dir;const set=v=>{if(dir==='up')touch.y=v?-1:0;if(dir==='down')touch.y=v?1:0;if(dir==='left')touch.x=v?-1:0;if(dir==='right')touch.x=v?1:0;};btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);set(true);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>set(false)));});
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='m'&&!dialogOpen&&!panelOpen&&!state.simulationTerminated){showManifestationTerminal();}});
+if(manifestationOperatorMode){setTimeout(()=>showManifestationTerminal(),0);}
+function loop(t){let dt=Math.min((t-last)/16.67||1,2);last=t;gameTime=t;if(!dialogOpen&&!panelOpen&&!state.simulationTerminated){let dx=0,dy=0;if(keys.arrowup||keys.w)dy--;if(keys.arrowdown||keys.s)dy++;if(keys.arrowleft||keys.a)dx--;if(keys.arrowright||keys.d)dx++;dx+=touch.x;dy+=touch.y;let m=Math.hypot(dx,dy)||1;dx=dx/m*player.speed*dt;dy=dy/m*player.speed*dt;moving=!!(dx||dy);if(moving){walkFrame+=dt;if(Math.abs(dx)>Math.abs(dy))moveDir=dx<0?'left':'right';else moveDir=dy<0?'up':'down';}let nx=player.x+dx;if(!blocked(nx,player.y))player.x=nx;let ny=player.y+dy;if(!blocked(player.x,ny))player.y=ny;player.x=Math.max(TILE+2,Math.min(MW*TILE-TILE-player.w-2,player.x));player.y=Math.max(TILE+2,Math.min(MH*TILE-TILE-player.h-2,player.y));dismissLookerWhenSeen(t);trackRoomTransitions();updateLookerEvents(t);updateOperatorFollow(dt);checkOutsideArrival();}render();requestAnimationFrame(loop);}activeRoomKey=roomName();state.roomVisits[activeRoomKey]=Math.max(1,state.roomVisits[activeRoomKey]||0);persist();requestAnimationFrame(loop);
 })();
 </script>
-</body>
-</html>
+<div id="musicControls" style="
+ position:fixed;bottom:12px;right:12px;z-index:9999;
+ background:#071116;border:1px solid #49606c;
+ padding:9px 12px;border-radius:8px;
+ color:#d8e2df;font:11px monospace;
+ display:flex;align-items:center;gap:9px;
+">
+ <button id="musicToggle" type="button">PLAY MUSIC</button>
+ <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Music volume">
+ <span id="musicLabel">35%</span>
+</div>
+
+<audio id="gameMusic" loop preload="auto">
+ <source src="./quiet-frequency-theme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(()=>{
+ const audio=document.getElementById('gameMusic');
+ const toggle=document.getElementById('musicToggle');
+ const volume=document.getElementById('musicVolume');
+ const label=document.getElementById('musicLabel');
+
+ audio.volume=0.35;
+
+ async function startMusic(){
+  try{
+   await audio.play();
+   toggle.textContent='MUTE';
+  }catch(e){
+   toggle.textContent='PLAY MUSIC';
+  }
+ }
+
+ toggle.addEventListener('click',async()=>{
+  if(audio.paused){
+   await startMusic();
+  }else{
+   audio.pause();
+   toggle.textContent='PLAY MUSIC';
+  }
+ });
+
+ volume.addEventListener('input',()=>{
+  audio.volume=Number(volume.value);
+  label.textContent=Math.round(audio.volume*100)+'%';
+ });
+
+ document.addEventListener('keydown',()=>{
+  if(audio.paused)startMusic();
+ },{once:true});
+
+ document.addEventListener('pointerdown',()=>{
+  if(audio.paused)startMusic();
+ },{once:true});
+})();
+</script>
+
+</body></html>
